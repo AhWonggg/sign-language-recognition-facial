@@ -4,6 +4,13 @@ Wraps MediaPipe's FaceLandmarker task and converts raw 3D landmarks into a
 small set of interpretable facial-expression features (eyebrows, eyes,
 mouth, head pose) intended as LSTM input for sign-language non-manual
 markers.
+
+FeatureExtractor works from two entry points:
+  - extract(result): live/video-mode MediaPipe results (see capture.py).
+  - extract_from_array(landmarks, transformation_matrix=None): raw landmark
+    arrays already saved to disk (see src/preprocessing/extract_facial_features.py),
+    where no transformation matrix is available and head pose is estimated
+    from landmark geometry instead.
 """
 
 from __future__ import annotations
@@ -24,11 +31,13 @@ FEATURE_COLUMNS = [
     "eye_left_ratio",
     "eye_right_ratio",
     "eye_avg_ratio",
+    "eye_avg_velocity",
     "blink_left",
     "blink_right",
     "mouth_opening",
     "mouth_width",
     "mouth_velocity",
+    "mouth_width_velocity",
     "head_pitch",
     "head_yaw",
     "head_roll",
@@ -80,9 +89,21 @@ class FaceLandmarkerModel:
         self.close()
 
 
-def _xyz(landmarks, index: int) -> np.ndarray:
-    lm = landmarks[index]
-    return np.array([lm.x, lm.y, lm.z])
+def landmarks_to_array(mp_landmarks) -> np.ndarray:
+    """Converts one frame of MediaPipe NormalizedLandmark objects into a
+    (478, 3) float32 array of (x, y, z) coordinates - the same raw format
+    saved by the Phase 2 landmark-extraction pipeline."""
+    return np.array([[lm.x, lm.y, lm.z] for lm in mp_landmarks], dtype=np.float32)
+
+
+def is_valid_frame(landmarks: np.ndarray) -> bool:
+    """A Phase 2 zeros(478, 3) row marks a frame with no detected face."""
+    return bool(np.any(landmarks != 0))
+
+
+def _xyz(landmarks: np.ndarray, index: int) -> np.ndarray:
+    """landmarks is a (478, 3) array; row `index` is that landmark's (x, y, z)."""
+    return np.asarray(landmarks[index], dtype=np.float64)
 
 
 def _dist(landmarks, i: int, j: int) -> float:
@@ -150,11 +171,41 @@ def head_pose_euler_angles(transformation_matrix) -> tuple[float, float, float]:
     return float(pitch), float(yaw), float(roll)
 
 
+def estimate_head_pose_from_landmarks(landmarks: np.ndarray, scale: float) -> tuple[float, float, float]:
+    """Approximates (pitch, yaw, roll) in degrees directly from landmark
+    geometry, for use when no facial_transformation_matrix is available -
+    e.g. when recomputing features from raw landmarks that Phase 2 already
+    saved to disk (only coordinates were persisted, not the matrix).
+
+    This is a coarse, uncalibrated approximation - not a full solvePnP/6DoF
+    pose like head_pose_euler_angles() - but it captures the same
+    qualitative signal (tilt, turn, nod) needed for relative head-movement
+    features:
+      - roll:  tilt of the line between the outer eye corners, in-image.
+      - yaw:   left/right depth (z) asymmetry between the outer eye corners.
+      - pitch: tilt of the nose-bridge-to-chin line in the (y, z) plane.
+    Always prefer head_pose_euler_angles() when the transformation matrix
+    is available; only fall back to this when it isn't.
+    """
+    left_eye = _xyz(landmarks, config.LEFT_EYE_OUTER_CORNER)
+    right_eye = _xyz(landmarks, config.RIGHT_EYE_OUTER_CORNER)
+    nose_bridge = _xyz(landmarks, config.NOSE_BRIDGE)
+    chin = _xyz(landmarks, config.CHIN)
+
+    roll = np.degrees(np.arctan2(left_eye[1] - right_eye[1], left_eye[0] - right_eye[0]))
+    yaw = np.degrees(np.arctan2(right_eye[2] - left_eye[2], scale + 1e-6))
+    pitch = np.degrees(np.arctan2(chin[2] - nose_bridge[2], chin[1] - nose_bridge[1] + 1e-6))
+
+    return float(pitch), float(yaw), float(roll)
+
+
 @dataclass
 class _PrevState:
     eyebrow_left: float | None = None
     eyebrow_right: float | None = None
+    eye_avg_ratio: float | None = None
     mouth_opening: float | None = None
+    mouth_width: float | None = None
     head_angles: np.ndarray | None = None
 
 
@@ -167,12 +218,38 @@ class FeatureExtractor:
         self._prev = _PrevState()
 
     def extract(self, result) -> dict[str, float] | None:
-        """Returns a dict of FEATURE_COLUMNS -> value, or None if no face
-        was detected in this frame."""
+        """Live/video-mode entry point: returns a dict of FEATURE_COLUMNS ->
+        value, or None if no face was detected in this frame."""
         if not result.face_landmarks:
             return None
 
-        landmarks = result.face_landmarks[0]
+        landmarks = landmarks_to_array(result.face_landmarks[0])
+        transformation_matrix = (
+            result.facial_transformation_matrixes[0]
+            if result.facial_transformation_matrixes
+            else None
+        )
+        return self.extract_from_array(landmarks, transformation_matrix)
+
+    def extract_from_array(
+        self, landmarks: np.ndarray, transformation_matrix: np.ndarray | None = None
+    ) -> dict[str, float]:
+        """Computes one feature row from a single frame's (478, 3) landmark
+        array, given directly (offline, e.g. Phase 3 reading Phase 2's saved
+        .npy files) or converted from a live MediaPipe result by extract().
+
+        Returns an all-zero row - and leaves velocity state untouched - when
+        `landmarks` is a Phase 2 missing-detection placeholder (zeros(478, 3)),
+        so callers get exactly one row per input frame without dividing by a
+        zero interocular distance.
+
+        When `transformation_matrix` is None (always true for saved raw
+        landmarks, since Phase 2 only persisted coordinates), head pose falls
+        back to estimate_head_pose_from_landmarks().
+        """
+        if not is_valid_frame(landmarks):
+            return dict.fromkeys(FEATURE_COLUMNS, 0.0)
+
         scale = interocular_distance(landmarks)
 
         eb_left = eyebrow_raise(landmarks, config.LEFT_EYEBROW, config.LEFT_EYE, scale)
@@ -181,28 +258,29 @@ class FeatureExtractor:
 
         ear_left = eye_aspect_ratio(landmarks, config.LEFT_EYE)
         ear_right = eye_aspect_ratio(landmarks, config.RIGHT_EYE)
+        eye_avg = (ear_left + ear_right) / 2.0
 
         mouth_open = mouth_opening(landmarks, scale)
         mouth_w = mouth_width(landmarks, scale)
 
-        if result.facial_transformation_matrixes:
-            pitch, yaw, roll = head_pose_euler_angles(
-                result.facial_transformation_matrixes[0]
-            )
+        if transformation_matrix is not None:
+            pitch, yaw, roll = head_pose_euler_angles(transformation_matrix)
         else:
-            pitch = yaw = roll = 0.0
+            pitch, yaw, roll = estimate_head_pose_from_landmarks(landmarks, scale)
         angles = np.array([pitch, yaw, roll])
 
         eb_left_vel = self._velocity(eb_left, self._prev.eyebrow_left)
         eb_right_vel = self._velocity(eb_right, self._prev.eyebrow_right)
+        eye_avg_vel = self._velocity(eye_avg, self._prev.eye_avg_ratio)
         mouth_vel = self._velocity(mouth_open, self._prev.mouth_opening)
+        mouth_width_vel = self._velocity(mouth_w, self._prev.mouth_width)
         head_vel = (
             0.0
             if self._prev.head_angles is None
             else float(np.linalg.norm(angles - self._prev.head_angles) * self._fps)
         )
 
-        self._prev = _PrevState(eb_left, eb_right, mouth_open, angles)
+        self._prev = _PrevState(eb_left, eb_right, eye_avg, mouth_open, mouth_w, angles)
 
         return {
             "eyebrow_left_raise": eb_left,
@@ -212,12 +290,14 @@ class FeatureExtractor:
             "eyebrow_right_velocity": eb_right_vel,
             "eye_left_ratio": ear_left,
             "eye_right_ratio": ear_right,
-            "eye_avg_ratio": (ear_left + ear_right) / 2.0,
+            "eye_avg_ratio": eye_avg,
+            "eye_avg_velocity": eye_avg_vel,
             "blink_left": float(ear_left < EAR_BLINK_THRESHOLD),
             "blink_right": float(ear_right < EAR_BLINK_THRESHOLD),
             "mouth_opening": mouth_open,
             "mouth_width": mouth_w,
             "mouth_velocity": mouth_vel,
+            "mouth_width_velocity": mouth_width_vel,
             "head_pitch": pitch,
             "head_yaw": yaw,
             "head_roll": roll,
