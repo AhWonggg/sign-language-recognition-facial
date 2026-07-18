@@ -223,13 +223,24 @@ __marimo__/
 
 # Raw facial video/images dataset
 data/raw/
+data/annotations/
 data/processed/
+data/metadata/
+
+# Video files (How2Sign clips etc.)
+*.mp4
+*.avi
+*.mov
+
+# Extracted feature tensors
+*.npy
+*.npz
 
 # Extracted temporary features
 features/
 
-# Training outputs
-outputs/
+# Training outputs / preprocessing reports
+reports/
 
 # Trained AI models
 models/*.pth
