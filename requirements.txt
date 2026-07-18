@@ -1,0 +1,12 @@
+opencv-python
+mediapipe
+numpy
+pandas
+scikit-learn
+matplotlib
+jupyter
+ipykernel
+pytest
+ruff
+tqdm
+pyyaml

@@ -216,3 +216,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==============================
+# Sign Language Recognition Project
+# ==============================
+
+# Raw facial video/images dataset
+data/raw/
+data/processed/
+
+# Extracted temporary features
+features/
+
+# Training outputs
+outputs/
+
+# Trained AI models
+models/*.pth
+models/*.pt
+models/*.h5
+models/*.keras
+models/*.onnx
+
+# Keep MediaPipe face model
+!models/face_landmarker.task
+
+# Environment variables
+.env
+
+# VS Code settings
+.vscode/
