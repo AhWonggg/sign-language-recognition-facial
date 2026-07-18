@@ -31,6 +31,7 @@ from tqdm import tqdm
 
 from src import config
 from src.face_features import FaceLandmarkerModel, landmarks_to_array
+from src.frame_preprocessing import prepare_detection_frame
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -65,13 +66,21 @@ class ExtractionResult:
     error: str = field(default="")
 
 
-def extract_landmarks_from_video(video_path: Path) -> tuple[np.ndarray, int, int]:
+def extract_landmarks_from_video(
+    video_path: Path, crop_enabled: bool | None = None
+) -> tuple[np.ndarray, int, int]:
     """Runs FaceLandmarker over every frame of a video.
 
     Returns (landmarks, total_frames, detected_frames) where landmarks has
     shape (total_frames, 478, 3). Frames with no detected face are filled
     with zeros(478, 3) so the array keeps exactly one row per video frame
     (required for later syncing against fixed-fps sequences).
+
+    Each frame is cropped/resized via prepare_detection_frame() before being
+    handed to MediaPipe (see src/frame_preprocessing.py) - this only changes
+    what the detector sees, not the landmark array's format. `crop_enabled`
+    defaults to config.FACE_CROP_ENABLED; pass it explicitly to override
+    (used by the before/after comparison script).
     """
     capture = cv2.VideoCapture(str(video_path))
     if not capture.isOpened():
@@ -89,7 +98,8 @@ def extract_landmarks_from_video(video_path: Path) -> tuple[np.ndarray, int, int
             # VIDEO mode requires a monotonically increasing timestamp per
             # frame; the container's own presentation timestamp satisfies that.
             timestamp_ms = int(capture.get(cv2.CAP_PROP_POS_MSEC))
-            rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            detection_frame, _crop_box = prepare_detection_frame(frame, enabled=crop_enabled)
+            rgb = cv2.cvtColor(detection_frame, cv2.COLOR_BGR2RGB)
             result = model.detect(rgb, timestamp_ms)
 
             if result.face_landmarks:

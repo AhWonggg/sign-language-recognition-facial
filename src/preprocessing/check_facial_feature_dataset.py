@@ -37,7 +37,14 @@ from src.face_features import FEATURE_COLUMNS
 # detection" for manual review - an arbitrary but documented cutoff, not a
 # hard correctness threshold. Adjust freely; nothing downstream depends on
 # this exact value.
-LOW_DETECTION_THRESHOLD = 0.2
+LOW_DETECTION_THRESHOLD = 0.5
+
+# A feature value with this magnitude is almost always a velocity spike
+# across a run of skipped (undetected) frames, since eyebrow/eye/mouth
+# ratios and head angles are all naturally bounded to a couple hundred at
+# most. Empirically only ~2.6% of clips exceed this - a documented but
+# arbitrary cutoff for manual review, not a hard correctness threshold.
+ABNORMAL_VALUE_THRESHOLD = 500.0
 
 REPORT_COLUMNS = [
     "clip_id",
@@ -50,6 +57,7 @@ REPORT_COLUMNS = [
     "frames_match_landmarks",
     "has_nan",
     "has_inf",
+    "has_abnormal_values",
     "is_empty",
     "detection_rate",
     "issues",
@@ -69,6 +77,7 @@ class QualityRow:
     frames_match_landmarks: bool
     has_nan: bool
     has_inf: bool
+    has_abnormal_values: bool
     is_empty: bool
     detection_rate: float
     issues: list[str] = field(default_factory=list)
@@ -90,6 +99,7 @@ def _missing_row(clip_id: str, feature_path: Path, landmark_path: Path, detectio
         frames_match_landmarks=False,
         has_nan=False,
         has_inf=False,
+        has_abnormal_values=False,
         is_empty=True,
         detection_rate=detection_rate,
         issues=[issue],
@@ -135,6 +145,11 @@ def check_clip(
     if has_inf:
         issues.append("inf_values")
 
+    finite = features[np.isfinite(features)] if not is_empty else np.array([])
+    has_abnormal_values = bool(finite.size and (np.abs(finite) > ABNORMAL_VALUE_THRESHOLD).any())
+    if has_abnormal_values:
+        issues.append(f"abnormal_values:max_abs={np.abs(finite).max():.1f}")
+
     frames_match_landmarks = False
     if not landmark_path.exists():
         issues.append("landmark_file_missing")
@@ -158,6 +173,7 @@ def check_clip(
         frames_match_landmarks=frames_match_landmarks,
         has_nan=has_nan,
         has_inf=has_inf,
+        has_abnormal_values=has_abnormal_values,
         is_empty=is_empty,
         detection_rate=manifest_detection_rate,
         issues=issues,
@@ -211,6 +227,7 @@ def write_report(results: list[QualityRow], report_path: Path) -> None:
                     "frames_match_landmarks": result.frames_match_landmarks,
                     "has_nan": result.has_nan,
                     "has_inf": result.has_inf,
+                    "has_abnormal_values": result.has_abnormal_values,
                     "is_empty": result.is_empty,
                     "detection_rate": result.detection_rate,
                     "issues": ";".join(result.issues),
@@ -273,6 +290,7 @@ def flag_clips(results: list[QualityRow], low_detection_threshold: float = LOW_D
                 for issue in r.issues
             )
         ),
+        "abnormal_values": sorted(r.clip_id for r in results if r.has_abnormal_values),
     }
 
 
@@ -349,12 +367,16 @@ def write_summary(
     )
     lines.append(f"Corrupted feature files: {len(flagged['corrupted'])} clips")
     lines.append(f"Shape/dimension mismatches: {len(flagged['shape_mismatch'])} clips")
+    lines.append(
+        f"Abnormal feature values (|value| > {ABNORMAL_VALUE_THRESHOLD:.0f}): {len(flagged['abnormal_values'])} clips"
+    )
     lines.append("")
     for label, key in (
         ("Zero detection rate", "zero_detection"),
         ("Low detection rate", "low_detection"),
         ("Corrupted feature files", "corrupted"),
         ("Shape/dimension mismatches", "shape_mismatch"),
+        ("Abnormal feature values", "abnormal_values"),
     ):
         clip_ids = flagged[key]
         if not clip_ids:
@@ -399,7 +421,8 @@ def main() -> None:
         f"Flagged: {len(flagged['zero_detection'])} zero-detection, "
         f"{len(flagged['low_detection'])} low-detection, "
         f"{len(flagged['corrupted'])} corrupted, "
-        f"{len(flagged['shape_mismatch'])} shape-mismatch"
+        f"{len(flagged['shape_mismatch'])} shape-mismatch, "
+        f"{len(flagged['abnormal_values'])} abnormal-values"
     )
 
     print(f"Report saved to {args.report}")

@@ -44,6 +44,13 @@ FEATURE_COLUMNS = [
     "head_velocity",
 ]
 
+# Appended by src/preprocessing/clean_facial_features.py: 1.0 when the frame
+# had a real MediaPipe detection, 0.0 for a Phase 2 zero-filled placeholder -
+# lets a downstream model distinguish "no facial data" from "genuinely
+# neutral expression" (both would otherwise look like a near-all-zero row).
+FACE_DETECTED_COLUMN = "face_detected"
+CLEAN_FEATURE_COLUMNS = FEATURE_COLUMNS + [FACE_DETECTED_COLUMN]
+
 # EAR below this value is treated as an eye closure/blink. Soukupova & Cech
 # (2016) report ~0.2 as a typical threshold; re-tune against your own footage.
 EAR_BLINK_THRESHOLD = 0.21
