@@ -1,148 +1,87 @@
-"""Project-wide paths and MediaPipe Face Landmarker index groups."""
+"""Project-wide paths and MediaPipe landmark index groups.
+
+Migrated from the How2Sign Milestone 3/4 project
+(D:\\School\\SLR Interpret\\sign-language-recognition-facial). Landmark
+selection, feature-engineering constants, velocity/normalization formulas,
+and binary-flag handling are unchanged from the original - only paths (and
+FACE_CROP_ENABLED's default, see below) were retargeted for WLASL's layout.
+"""
 
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-MODEL_PATH = PROJECT_ROOT / "models" / "face_landmarker.task"
-DATA_RAW_DIR = PROJECT_ROOT / "data" / "raw"
-DATA_RAW_VIDEOS_DIR = DATA_RAW_DIR / "videos"
-DATA_RAW_TMP_DIR = DATA_RAW_DIR / "_tmp"
-DATA_ANNOTATIONS_DIR = PROJECT_ROOT / "data" / "annotations"
-DATA_PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
-DATA_CLIPS_DIR = DATA_PROCESSED_DIR / "clips"
-DATA_METADATA_DIR = PROJECT_ROOT / "data" / "metadata"
-DATA_LABELS_DIR = PROJECT_ROOT / "data" / "labels"
-DATA_FEATURES_DIR = PROJECT_ROOT / "data" / "features"
-FACIAL_LANDMARKS_DIR = DATA_FEATURES_DIR / "facial_landmarks"
+
+# --- Models -------------------------------------------------------------
+MODELS_DIR = PROJECT_ROOT / "models"
+MODEL_PATH = MODELS_DIR / "face_landmarker.task"
+HAND_MODEL_PATH = MODELS_DIR / "hand_landmarker.task"
+POSE_MODEL_PATH = MODELS_DIR / "pose_landmarker.task"
+
+# --- Dataset (WLASL) ------------------------------------------------------
+# OLD (How2Sign): DATA_CLIPS_DIR = data/processed/clips
+DATASET_DIR = PROJECT_ROOT / "dataset"
+DATA_VIDEOS_DIR = DATASET_DIR / "videos"
+DATA_METADATA_DIR = DATASET_DIR / "metadata"
+WLASL_METADATA_CSV = DATA_METADATA_DIR / "wlasl_metadata.csv"
+WLASL_JSON_PATH = PROJECT_ROOT / "start_kit" / "WLASL_v0.3.json"
+
+DATA_PROCESSED_DIR = DATASET_DIR / "processed"
+
+# Raw MediaPipe landmarks (intermediate stage, not the final feature
+# vectors) - kept out of dataset/processed/{face,hand,pose} so those
+# directories hold only the final engineered (frames, N) feature arrays.
+DATA_LANDMARKS_DIR = DATA_PROCESSED_DIR / "landmarks"
+FACIAL_LANDMARKS_DIR = DATA_LANDMARKS_DIR / "face"
+HAND_LANDMARKS_DIR = DATA_LANDMARKS_DIR / "hand"
+POSE_LANDMARKS_DIR = DATA_LANDMARKS_DIR / "pose"
+
+# Final engineered feature vectors - required output layout.
+FACIAL_FEATURES_DIR = DATA_PROCESSED_DIR / "face"
+HAND_FEATURES_DIR = DATA_PROCESSED_DIR / "hand"
+POSE_FEATURES_DIR = DATA_PROCESSED_DIR / "pose"
+LABELS_DIR = DATA_PROCESSED_DIR / "labels"
+
+# --- Manifests / reports --------------------------------------------------
 FACIAL_LANDMARK_MANIFEST_PATH = DATA_METADATA_DIR / "facial_landmark_manifest.csv"
-FACIAL_FEATURES_DIR = DATA_FEATURES_DIR / "facial"
 FACIAL_FEATURE_MANIFEST_PATH = DATA_METADATA_DIR / "facial_feature_manifest.csv"
-FACIAL_CLEAN_FEATURES_DIR = DATA_FEATURES_DIR / "facial_clean"
-FACIAL_CLEAN_FEATURE_MANIFEST_PATH = DATA_METADATA_DIR / "facial_clean_feature_manifest.csv"
+HAND_LANDMARK_MANIFEST_PATH = DATA_METADATA_DIR / "hand_landmark_manifest.csv"
+POSE_LANDMARK_MANIFEST_PATH = DATA_METADATA_DIR / "pose_landmark_manifest.csv"
+HAND_FEATURE_MANIFEST_PATH = DATA_METADATA_DIR / "hand_feature_manifest.csv"
+POSE_FEATURE_MANIFEST_PATH = DATA_METADATA_DIR / "pose_feature_manifest.csv"
+
 REPORTS_DIR = PROJECT_ROOT / "reports"
 PREPROCESSING_REPORTS_DIR = REPORTS_DIR / "preprocessing"
-DATASET_REPORT_DIR = PREPROCESSING_REPORTS_DIR / "dataset_analysis"
 FACIAL_LANDMARK_ERRORS_PATH = PREPROCESSING_REPORTS_DIR / "facial_landmark_errors.csv"
 FACIAL_FEATURE_ERRORS_PATH = PREPROCESSING_REPORTS_DIR / "facial_feature_errors.csv"
-FACIAL_FEATURE_QUALITY_REPORT_PATH = PREPROCESSING_REPORTS_DIR / "facial_feature_quality_report.csv"
-FACIAL_FEATURE_SUMMARY_PATH = PREPROCESSING_REPORTS_DIR / "facial_feature_summary.txt"
-FACIAL_CLEANING_REPORT_PATH = PREPROCESSING_REPORTS_DIR / "facial_cleaning_report.csv"
-FACIAL_CLEANING_SUMMARY_PATH = PREPROCESSING_REPORTS_DIR / "facial_cleaning_summary.txt"
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
-LANDMARK_VISUALIZATION_DIR = OUTPUTS_DIR / "landmark_visualization"
-FACE_CROP_DEBUG_DIR = OUTPUTS_DIR / "face_crop_debug"
+HAND_LANDMARK_ERRORS_PATH = PREPROCESSING_REPORTS_DIR / "hand_landmark_errors.csv"
+POSE_LANDMARK_ERRORS_PATH = PREPROCESSING_REPORTS_DIR / "pose_landmark_errors.csv"
+HAND_FEATURE_ERRORS_PATH = PREPROCESSING_REPORTS_DIR / "hand_feature_errors.csv"
+POSE_FEATURE_ERRORS_PATH = PREPROCESSING_REPORTS_DIR / "pose_feature_errors.csv"
 
-CLIP_MANIFEST_PATH = DATA_METADATA_DIR / "clip_manifest.csv"
+OUTPUTS_DIR = PROJECT_ROOT / "outputs"
+DEBUG_DIR = OUTPUTS_DIR / "debug"
 
 FPS_DEFAULT = 30
 
-# --- Milestone 3: facial feature dataset preparation ------------------------
-DOCS_DIR = PROJECT_ROOT / "docs"
-MODELS_DIR = PROJECT_ROOT / "models"
-MODELS_PREPROCESSING_DIR = MODELS_DIR / "preprocessing"
-OUTPUTS_MILESTONE3_DIR = OUTPUTS_DIR / "milestone3"
-DATA_PROCESSED_FACIAL_SEQUENCES_DIR = DATA_PROCESSED_DIR / "facial_sequences"
-DATA_PROCESSED_MILESTONE3_DIR = DATA_PROCESSED_DIR / "milestone3"
-
-# Phase 2: master dataset manifest joining every Milestone 1/2 manifest.
-FACIAL_DATASET_MANIFEST_PATH = DATA_METADATA_DIR / "facial_dataset_manifest.csv"
-DATASET_MANIFEST_SUMMARY_PATH = PREPROCESSING_REPORTS_DIR / "facial_dataset_manifest_summary.txt"
-
-# Phase 3: per-sample validation.
-MILESTONE3_VALIDATION_REPORT_PATH = PREPROCESSING_REPORTS_DIR / "milestone3_validation_report.csv"
-MILESTONE3_VALIDATION_SUMMARY_PATH = PREPROCESSING_REPORTS_DIR / "milestone3_validation_summary.txt"
-EXCLUDED_SAMPLES_PATH = DATA_METADATA_DIR / "excluded_samples.csv"
-
-# Physiologically-implausible value bounds for the continuous (non-velocity,
-# non-binary) feature columns, used by Phase 3 validation. Velocities already
-# have their own tighter limits enforced in clean_facial_features.py
-# (VELOCITY_LIMITS); these are looser sanity bounds applied post-cleaning.
-FEATURE_VALUE_BOUNDS: dict[str, tuple[float, float]] = {
-    "eyebrow_left_raise": (-2.0, 2.0),
-    "eyebrow_right_raise": (-2.0, 2.0),
-    "eyebrow_distance": (0.0, 3.0),
-    "eye_left_ratio": (0.0, 1.0),
-    "eye_right_ratio": (0.0, 1.0),
-    "eye_avg_ratio": (0.0, 1.0),
-    "mouth_opening": (0.0, 3.0),
-    "mouth_width": (0.0, 3.0),
-    "head_pitch": (-180.0, 180.0),
-    "head_yaw": (-180.0, 180.0),
-    "head_roll": (-180.0, 180.0),
-}
-
-# Phase 4: facial-detection quality analysis. Bands are checked low-to-high;
-# a sample falls in the first band whose lower bound it meets.
-DETECTION_QUALITY_BANDS: list[tuple[str, float]] = [
-    ("excellent", 0.95),
-    ("good", 0.85),
-    ("moderate", 0.70),
-    ("poor", 0.50),
-    ("critical", 0.0),
-]
-# Below this detection rate a sample is flagged "warning" (still usable, but
-# reviewed) rather than "valid" in Phase 3 validation.
-MIN_DETECTION_RATE = 0.70
-# Below this detection rate AND with fewer than MIN_USABLE_DETECTED_FRAMES
-# real detections, a sample is excluded outright (Phase 3/4 documented rule -
-# detection quality alone never triggers exclusion; both conditions must hold).
-CRITICAL_DETECTION_RATE = 0.30
-MIN_USABLE_DETECTED_FRAMES = 8
-
-FACIAL_DETECTION_QUALITY_ANALYSIS_PATH = PREPROCESSING_REPORTS_DIR / "facial_detection_quality_analysis.csv"
-FACIAL_DETECTION_QUALITY_SUMMARY_PATH = PREPROCESSING_REPORTS_DIR / "facial_detection_quality_summary.txt"
-
-# Phase 5: facial-expression taxonomy.
-FACIAL_EXPRESSION_CATEGORIES_PATH = DATA_METADATA_DIR / "facial_expression_categories.csv"
-FACIAL_EXPRESSION_LABEL_DOC_PATH = DOCS_DIR / "facial_expression_label_definition.md"
-
-# Phase 6/7: label mapping and encoding.
-FEATURE_LABEL_MAPPING_PATH = DATA_METADATA_DIR / "feature_label_mapping.csv"
-LABEL_TO_ID_PATH = DATA_METADATA_DIR / "label_to_id.json"
-ID_TO_LABEL_PATH = DATA_METADATA_DIR / "id_to_label.json"
-LABEL_ENCODING_REPORT_PATH = PREPROCESSING_REPORTS_DIR / "label_encoding_report.txt"
-UNKNOWN_LABEL_ID = -1  # reserved id for labels never seen during encoder fitting
-RARE_CLASS_THRESHOLD = 20  # a class with fewer samples than this is flagged "rare"
-
-# Phase 8: missing-frame handling.
-FACIAL_PREPROCESSING_MANIFEST_PATH = DATA_METADATA_DIR / "facial_preprocessing_manifest.csv"
-MAX_INTERPOLATION_GAP = 5  # frames; longer internal face_detected=0 runs are left un-interpolated
-
-# Phase 9: feature scaling.
-FACIAL_FEATURE_SCALER_PATH = MODELS_PREPROCESSING_DIR / "facial_feature_scaler.pkl"
-FACIAL_FEATURE_SCALER_PARAMS_PATH = MODELS_PREPROCESSING_DIR / "facial_feature_scaler_parameters.json"
-FACIAL_FEATURE_ORDER_PATH = DATA_METADATA_DIR / "facial_feature_order.json"
-FEATURE_SCALING_METHOD = "standard"  # "standard" (z-score) or "robust" (median/IQR)
-# Never z-score these - they are binary flags, not continuous measurements.
-BINARY_FEATURE_COLUMNS = ["blink_left", "blink_right", "face_detected"]
-
-# Phase 10: sequence-length normalization.
-SEQUENCE_NORMALIZATION_METHOD = "pad_and_mask"  # pad short sequences, truncate the long tail, boolean mask
-SEQUENCE_LENGTH_PERCENTILE = 95  # target length = this percentile of TRAIN split's sequence lengths
-TARGET_SEQUENCE_LENGTH = None  # resolved at runtime from the training split; set to override
-
-# Phase 11: dataset split.
-RANDOM_SEED = 42
-TRAIN_RATIO = 0.70
-VALIDATION_RATIO = 0.15
-TEST_RATIO = 0.15
-TRAIN_MANIFEST_PATH = DATA_METADATA_DIR / "train_manifest.csv"
-VALIDATION_MANIFEST_PATH = DATA_METADATA_DIR / "validation_manifest.csv"
-TEST_MANIFEST_PATH = DATA_METADATA_DIR / "test_manifest.csv"
-DATASET_SPLIT_SUMMARY_PATH = DATA_METADATA_DIR / "dataset_split_summary.csv"
-
 # --- Crop-before-detect (MediaPipe Face Landmarker) --------------------------
 # How2Sign clips are 1280x720 with the signer framed from the waist up, so
-# the face occupies too little of the frame for MediaPipe's face detector to
-# reliably find it. Cropping to the upper-center region where the face
-# actually sits, then resizing to a fixed square, restores the face's
-# relative size in the image MediaPipe sees. This only changes the frame
-# passed to detection - saved landmarks, features, and manifests are
-# unaffected. See src/frame_preprocessing.py.
-FACE_CROP_ENABLED = True
+# cropping to the upper-center region improved MediaPipe's face detection
+# rate there. WLASL clips (checked: dataset/videos/69241.mp4, also
+# 1280x720, same waist-up framing) were empirically re-tested rather than
+# assuming the old setting carries over: FaceLandmarker detected the face in
+# 75/75 frames on the *raw* frame, identical to 75/75 with the crop applied
+# (see outputs/debug/69241_frame_original.jpg vs _frame_crop.jpg). Cropping
+# gave no measurable benefit on this sample, so it defaults OFF for WLASL -
+# the crop utility (src/frame_preprocessing.py) is kept unchanged and can be
+# re-enabled per-run if a future video needs it.
+FACE_CROP_ENABLED = False
 FACE_CROP_TOP_RATIO = 0.55  # keep the top 55% of the frame's height
 FACE_CROP_WIDTH_RATIO = 0.50  # keep the center 50% of the frame's width
 FACE_CROP_SIZE = 640  # resize the crop to FACE_CROP_SIZE x FACE_CROP_SIZE
+
+# Unlike face detection, hand/pose detection is run on the *full* frame, not
+# the upper-center face crop - unchanged from the original project.
+HAND_POSE_CROP_ENABLED = False
 
 # --- Canonical 468-point face mesh index groups -----------------------------
 # "left"/"right" follow MediaPipe's convention: the SUBJECT's own left/right,
@@ -179,38 +118,7 @@ CHIN = 152
 RIGHT_EYE_OUTER_CORNER = 33
 LEFT_EYE_OUTER_CORNER = 263
 
-# --- Milestone 4: multimodal (face + hand + pose) dataset preparation -------
-# Model files, obtained the same way as models/face_landmarker.task (MediaPipe
-# Tasks API, downloaded from https://storage.googleapis.com/mediapipe-models/).
-# Kept as separate HandLandmarker/PoseLandmarker tasks rather than the legacy
-# `mp.solutions.holistic.Holistic` API, which this MediaPipe version
-# (0.10.35) no longer ships - see docs/milestone4_feasibility_assessment.md
-# Section 3 for the rationale.
-HAND_MODEL_PATH = MODELS_DIR / "hand_landmarker.task"
-POSE_MODEL_PATH = MODELS_DIR / "pose_landmarker.task"
-
-HAND_LANDMARKS_DIR = DATA_FEATURES_DIR / "hand_landmarks"
-HAND_LANDMARK_MANIFEST_PATH = DATA_METADATA_DIR / "hand_landmark_manifest.csv"
-HAND_LANDMARK_ERRORS_PATH = PREPROCESSING_REPORTS_DIR / "hand_landmark_errors.csv"
-
-POSE_LANDMARKS_DIR = DATA_FEATURES_DIR / "pose_landmarks"
-POSE_LANDMARK_MANIFEST_PATH = DATA_METADATA_DIR / "pose_landmark_manifest.csv"
-POSE_LANDMARK_ERRORS_PATH = PREPROCESSING_REPORTS_DIR / "pose_landmark_errors.csv"
-
-BODY_FEATURES_DIR = DATA_FEATURES_DIR / "body"  # engineered hand+pose features
-BODY_FEATURE_MANIFEST_PATH = DATA_METADATA_DIR / "body_feature_manifest.csv"
-BODY_FEATURE_ERRORS_PATH = PREPROCESSING_REPORTS_DIR / "body_feature_errors.csv"
-
-MULTIMODAL_FEATURES_DIR = DATA_FEATURES_DIR / "multimodal"  # face + hand + pose fused
-MULTIMODAL_FEATURE_MANIFEST_PATH = DATA_METADATA_DIR / "multimodal_feature_manifest.csv"
-MULTIMODAL_FUSION_SUMMARY_PATH = PREPROCESSING_REPORTS_DIR / "multimodal_fusion_summary.txt"
-
-# Unlike face detection, hand/pose detection is run on the *full* frame, not
-# the upper-center face crop (FACE_CROP_*) - How2Sign clips frame the signer
-# from the waist up specifically so hands and arms stay in view, and the
-# face crop region would clip off hands whenever they move away from the face.
-HAND_POSE_CROP_ENABLED = False
-
+# --- Hand / pose landmark index groups (Milestone 4) ------------------------
 # MediaPipe HandLandmarker: 21 points per hand, (x, y, z) each.
 NUM_HAND_LANDMARKS = 21
 HAND_WRIST = 0

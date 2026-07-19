@@ -7,6 +7,9 @@ the raw landmark coordinates themselves (normalised for translation/scale)
 plus a handful of movement/velocity summaries - full hand shape is the signal
 that matters for manual sign features, not a reduced set of named measurements.
 
+Migrated unchanged from the How2Sign Milestone 4 project - landmark
+selection, normalization formulas, and velocity calculations are identical.
+
 BodyFeatureExtractor works from one entry point:
   - extract_from_array(left_hand, right_hand, pose): raw landmark arrays
     already saved to disk by

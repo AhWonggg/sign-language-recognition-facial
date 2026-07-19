@@ -1,18 +1,32 @@
 """Facial region feature engineering: converts raw (frames, 478, 3) landmark
-arrays into engineered (frames, num_features) expression-feature arrays
-using the eyebrow/eye/mouth/head-pose measures defined in face_features.py.
+arrays into engineered (frames, 20) expression-feature arrays using the
+eyebrow/eye/mouth/head-pose measures defined in face_features.py.
+
+Migrated from the How2Sign Milestone 3 project - I/O paths changed
+(data/features/facial_landmarks -> dataset/processed/landmarks/face,
+data/features/facial -> dataset/processed/face). The feature computation
+itself (FeatureExtractor, 19 columns) is unchanged.
+
+One addition versus the original: the old project only appended the
+`face_detected` binary flag (FACE_DETECTED_COLUMN / CLEAN_FEATURE_COLUMNS
+in face_features.py) during its later Phase 8 cleaning/interpolation stage.
+WLASL's target output is the full 20-dim vector (19 engineered features +
+face_detected) per video without waiting for that later stage, so this
+script appends the flag directly from the same per-frame detection check
+(is_valid_frame) the landmark stage already used - no interpolation or
+gap-filling logic is pulled in, just the flag.
 
 This stage does NOT re-run MediaPipe or touch the source videos - it only
-reads what Phase 2 already saved, and does not compute a facial
-transformation matrix, so head pose is estimated from landmark geometry
-(see face_features.estimate_head_pose_from_landmarks).
+reads what the landmark-extraction stage already saved, and does not compute
+a facial transformation matrix, so head pose is estimated from landmark
+geometry (see face_features.estimate_head_pose_from_landmarks).
 
-Input:  data/features/facial_landmarks/*.npy
-Output: data/features/facial/<clip_id>.npy
-        data/metadata/facial_feature_manifest.csv
+Input:  dataset/processed/landmarks/face/*.npy
+Output: dataset/processed/face/<video_id>.npy   shape (frames, 20)
+        dataset/metadata/facial_feature_manifest.csv
 
 Usage:
-    python -m src.preprocessing.extract_facial_features --landmarks data/features/facial_landmarks/xxx.npy
+    python -m src.preprocessing.extract_facial_features --landmarks dataset/processed/landmarks/face/69241.npy
     python -m src.preprocessing.extract_facial_features --limit 5
     python -m src.preprocessing.extract_facial_features --limit 5 --overwrite
 """
@@ -29,7 +43,7 @@ import numpy as np
 from tqdm import tqdm
 
 from src import config
-from src.face_features import FEATURE_COLUMNS, FeatureExtractor, is_valid_frame
+from src.face_features import CLEAN_FEATURE_COLUMNS, FeatureExtractor, is_valid_frame
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -61,8 +75,8 @@ class FeatureResult:
 
 def _detection_rate(landmarks: np.ndarray) -> float:
     """Fraction of frames with a real (non-zero-filled) detection, recomputed
-    directly from the raw landmarks so it doesn't depend on Phase 2's
-    manifest staying in sync with what's actually on disk."""
+    directly from the raw landmarks so it doesn't depend on the landmark
+    stage's manifest staying in sync with what's actually on disk."""
     total = landmarks.shape[0]
     if total == 0:
         return 0.0
@@ -73,10 +87,14 @@ def _detection_rate(landmarks: np.ndarray) -> float:
 def compute_features_for_clip(landmarks: np.ndarray, fps: float = config.FPS_DEFAULT) -> np.ndarray:
     """Runs the engineered-feature pipeline over every frame of one clip's
     raw landmarks, in original frame order, so velocity features see a
-    consistent sequence. Returns a (frames, len(FEATURE_COLUMNS)) array."""
+    consistent sequence. Appends the face_detected flag (1.0 for a real
+    detection, 0.0 for a zero-filled missing frame - see is_valid_frame)
+    as the 20th column. Returns a (frames, len(CLEAN_FEATURE_COLUMNS)) array."""
     extractor = FeatureExtractor(fps=fps)
     rows = [extractor.extract_from_array(frame) for frame in landmarks]
-    return np.array([[row[col] for col in FEATURE_COLUMNS] for row in rows], dtype=np.float32)
+    for row, frame in zip(rows, landmarks):
+        row["face_detected"] = 1.0 if is_valid_frame(frame) else 0.0
+    return np.array([[row[col] for col in CLEAN_FEATURE_COLUMNS] for row in rows], dtype=np.float32)
 
 
 def save_features(features: np.ndarray, output_path: Path) -> None:
@@ -121,7 +139,7 @@ def process_single_landmark_file(
     with status="error"."""
     landmark_path = Path(landmark_path)
     clip_id = landmark_path.stem
-    video_path = config.DATA_CLIPS_DIR / f"{clip_id}.mp4"
+    video_path = config.DATA_VIDEOS_DIR / f"{clip_id}.mp4"
     output_path = Path(output_dir) / f"{clip_id}.npy"
 
     if output_path.exists() and not overwrite:
@@ -216,10 +234,10 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--limit",
         type=int,
-        help="Process only the first N files from data/features/facial_landmarks (for small-batch testing)",
+        help="Process only the first N files from dataset/processed/landmarks/face (for small-batch testing)",
     )
     parser.add_argument("--overwrite", action="store_true", help="Reprocess and overwrite existing .npy files")
-    parser.add_argument("--all", action="store_true", help="Process every landmark file in data/features/facial_landmarks (Phase 6 full batch run)")
+    parser.add_argument("--all", action="store_true", help="Process every landmark file in dataset/processed/landmarks/face (full batch run)")
     return parser.parse_args()
 
 

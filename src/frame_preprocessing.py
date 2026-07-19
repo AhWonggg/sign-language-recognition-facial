@@ -1,16 +1,25 @@
 """Frame preprocessing for MediaPipe Face Landmarker detection input.
 
-How2Sign clips are 1280x720 with the signer framed from the waist up, so the
-face occupies too little of the frame for MediaPipe's face detector to
-reliably find it. Cropping to the upper-center region where the face
-actually sits, then resizing to a fixed square, restores the face's
-relative size in the image MediaPipe sees.
+Migrated unchanged from the How2Sign Milestone 3 project. How2Sign clips
+are 1280x720 with the signer framed from the waist up, so the face occupies
+too little of the frame for MediaPipe's face detector to reliably find it in
+that dataset; cropping to the upper-center region where the face actually
+sits, then resizing to a fixed square, restored the face's relative size in
+the image MediaPipe sees.
+
+WLASL clips (checked: dataset/videos/69241.mp4, same 1280x720 waist-up
+framing) were empirically re-tested rather than assuming the crop still
+helps: FaceLandmarker detected the face in 75/75 raw frames, identical to
+75/75 with the crop applied. No measurable benefit was found, so
+config.FACE_CROP_ENABLED defaults to False for WLASL - this module (and its
+ratios) are kept unchanged so cropping can still be enabled per-run if a
+future video needs it.
 
 This module only decides what frame gets *handed to the detector*. It does
 not touch landmark extraction, feature engineering, or anything saved to
 disk elsewhere in the pipeline - callers still receive normalized landmark
 coordinates exactly as before, just detected against a cropped/resized
-frame instead of the full one.
+frame instead of the full one when enabled.
 """
 
 from __future__ import annotations

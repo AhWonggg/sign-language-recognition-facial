@@ -1,4 +1,4 @@
-"""Milestone 4, Stage 1: raw hand + pose landmark extraction.
+"""Raw hand + pose landmark extraction.
 
 MediaPipe HandLandmarker (2 hands) and PoseLandmarker (1 person) -> per-frame
 raw arrays saved as .npy, plus a CSV manifest of detection stats. Mirrors
@@ -6,22 +6,27 @@ src/preprocessing/extract_facial_landmarks.py's structure and does NOT
 engineer movement features - see src/hand_pose_features.py /
 extract_hand_pose_features.py for that.
 
+Migrated from the How2Sign Milestone 4 project - only the I/O paths changed
+(data/processed/clips -> dataset/videos, data/features/hand_landmarks ->
+dataset/processed/landmarks/hand, data/features/pose_landmarks ->
+dataset/processed/landmarks/pose). Detection logic unchanged.
+
 Unlike face detection, hand/pose detection runs on the *full* video frame,
 not the upper-center face crop used by FaceLandmarker (config.FACE_CROP_*) -
 see config.HAND_POSE_CROP_ENABLED.
 
-Input:  data/processed/clips/*.mp4
-Output: data/features/hand_landmarks/<clip_id>.npy  shape (frames, 2, 21, 3)
-                                                      axis 1: [left, right]
-        data/features/pose_landmarks/<clip_id>.npy  shape (frames, 33, 4)
-                                                      (x, y, z, visibility)
-        data/metadata/hand_landmark_manifest.csv
-        data/metadata/pose_landmark_manifest.csv
+Input:  dataset/videos/*.mp4
+Output: dataset/processed/landmarks/hand/<video_id>.npy  shape (frames, 2, 21, 3)
+                                                           axis 1: [left, right]
+        dataset/processed/landmarks/pose/<video_id>.npy  shape (frames, 33, 4)
+                                                           (x, y, z, visibility)
+        dataset/metadata/hand_landmark_manifest.csv
+        dataset/metadata/pose_landmark_manifest.csv
         reports/preprocessing/hand_landmark_errors.csv (only if failures occur)
         reports/preprocessing/pose_landmark_errors.csv (only if failures occur)
 
 Usage:
-    python -m src.preprocessing.extract_hand_pose_landmarks --video data/processed/clips/xxx.mp4
+    python -m src.preprocessing.extract_hand_pose_landmarks --video dataset/videos/69241.mp4
     python -m src.preprocessing.extract_hand_pose_landmarks --limit 5
     python -m src.preprocessing.extract_hand_pose_landmarks --limit 5 --overwrite
 """
@@ -31,7 +36,7 @@ from __future__ import annotations
 import argparse
 import csv
 import logging
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import cv2
@@ -355,15 +360,15 @@ def process_videos(
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Extract raw hand + pose landmarks from How2Sign clips")
+    parser = argparse.ArgumentParser(description="Extract raw hand + pose landmarks from WLASL clips")
     parser.add_argument("--video", help="Process a single video file (for testing one clip)")
     parser.add_argument(
         "--limit",
         type=int,
-        help="Process only the first N clips from data/processed/clips (for small-batch testing)",
+        help="Process only the first N clips from dataset/videos (for small-batch testing)",
     )
     parser.add_argument("--overwrite", action="store_true", help="Reprocess and overwrite existing .npy files")
-    parser.add_argument("--all", action="store_true", help="Process every clip in data/processed/clips")
+    parser.add_argument("--all", action="store_true", help="Process every clip in dataset/videos")
     return parser.parse_args()
 
 
@@ -373,9 +378,9 @@ def main() -> None:
     if args.video:
         video_paths = [Path(args.video)]
     elif args.limit:
-        video_paths = sorted(config.DATA_CLIPS_DIR.glob("*.mp4"))[: args.limit]
+        video_paths = sorted(config.DATA_VIDEOS_DIR.glob("*.mp4"))[: args.limit]
     elif args.all:
-        video_paths = sorted(config.DATA_CLIPS_DIR.glob("*.mp4"))
+        video_paths = sorted(config.DATA_VIDEOS_DIR.glob("*.mp4"))
     else:
         raise SystemExit(
             "Pass --video <path> to process one clip, --limit N for a small batch, "

@@ -221,13 +221,16 @@ __marimo__/
 # Sign Language Recognition Project
 # ==============================
 
-# Raw facial video/images dataset
-data/raw/
-data/annotations/
-data/processed/
-data/metadata/
+# WLASL dataset (videos, extracted landmarks/features, metadata manifests)
+dataset/videos/
+dataset/processed/
+dataset/metadata/
 
-# Video files (How2Sign clips etc.)
+# Archived How2Sign dataset/code, kept on disk for history but not tracked
+_archive_how2sign/data/
+_archive_how2sign/**/__pycache__/
+
+# Video files
 *.mp4
 *.avi
 *.mov
@@ -249,8 +252,10 @@ models/*.h5
 models/*.keras
 models/*.onnx
 
-# Keep MediaPipe face model
+# Keep MediaPipe landmarker models (face, hand, pose)
 !models/face_landmarker.task
+!models/hand_landmarker.task
+!models/pose_landmarker.task
 
 # Environment variables
 .env

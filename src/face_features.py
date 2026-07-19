@@ -5,6 +5,9 @@ small set of interpretable facial-expression features (eyebrows, eyes,
 mouth, head pose) intended as LSTM input for sign-language non-manual
 markers.
 
+Migrated unchanged from the How2Sign Milestone 3 project - landmark
+selection, feature formulas, and velocity calculations are identical.
+
 FeatureExtractor works from two entry points:
   - extract(result): live/video-mode MediaPipe results (see capture.py).
   - extract_from_array(landmarks, transformation_matrix=None): raw landmark

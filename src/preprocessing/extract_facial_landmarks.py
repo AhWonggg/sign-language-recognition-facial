@@ -1,18 +1,24 @@
 """Raw facial landmark extraction: MediaPipe FaceLandmarker -> per-frame
 (478, 3) xyz arrays saved as .npy, plus a CSV manifest of detection stats.
 
+Migrated from the How2Sign Milestone 3 project - only the video source and
+output paths changed (data/processed/clips -> dataset/videos,
+data/features/facial_landmarks -> dataset/processed/landmarks/face). The
+detection loop, zero-fill-on-missing-detection convention, and manifest/error
+logging are unchanged.
+
 This stage intentionally does NOT engineer expression features (eyebrow,
 eye, mouth, head-pose measures) - see face_features.py for that. It only
 produces a clean raw-landmark dataset that later feature engineering builds
 on top of.
 
-Input:  data/processed/clips/*.mp4
-Output: data/features/facial_landmarks/<clip_id>.npy
-        data/metadata/facial_landmark_manifest.csv
+Input:  dataset/videos/*.mp4
+Output: dataset/processed/landmarks/face/<video_id>.npy
+        dataset/metadata/facial_landmark_manifest.csv
         reports/preprocessing/facial_landmark_errors.csv (only if failures occur)
 
 Usage:
-    python -m src.preprocessing.extract_facial_landmarks --video data/processed/clips/xxx.mp4
+    python -m src.preprocessing.extract_facial_landmarks --video dataset/videos/69241.mp4
     python -m src.preprocessing.extract_facial_landmarks --limit 5
     python -m src.preprocessing.extract_facial_landmarks --limit 5 --overwrite
 """
@@ -22,7 +28,7 @@ from __future__ import annotations
 import argparse
 import csv
 import logging
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import cv2
@@ -79,8 +85,8 @@ def extract_landmarks_from_video(
     Each frame is cropped/resized via prepare_detection_frame() before being
     handed to MediaPipe (see src/frame_preprocessing.py) - this only changes
     what the detector sees, not the landmark array's format. `crop_enabled`
-    defaults to config.FACE_CROP_ENABLED; pass it explicitly to override
-    (used by the before/after comparison script).
+    defaults to config.FACE_CROP_ENABLED (False for WLASL; see
+    frame_preprocessing.py docstring); pass it explicitly to override.
     """
     capture = cv2.VideoCapture(str(video_path))
     if not capture.isOpened():
@@ -249,15 +255,15 @@ def process_videos(
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Extract raw facial landmarks from How2Sign clips")
+    parser = argparse.ArgumentParser(description="Extract raw facial landmarks from WLASL clips")
     parser.add_argument("--video", help="Process a single video file (for testing one clip)")
     parser.add_argument(
         "--limit",
         type=int,
-        help="Process only the first N clips from data/processed/clips (for small-batch testing)",
+        help="Process only the first N clips from dataset/videos (for small-batch testing)",
     )
     parser.add_argument("--overwrite", action="store_true", help="Reprocess and overwrite existing .npy files")
-    parser.add_argument("--all", action="store_true", help="Process every clip in data/processed/clips (Phase 6 full batch run)")
+    parser.add_argument("--all", action="store_true", help="Process every clip in dataset/videos (full batch run)")
     return parser.parse_args()
 
 
@@ -267,9 +273,9 @@ def main() -> None:
     if args.video:
         video_paths = [Path(args.video)]
     elif args.limit:
-        video_paths = sorted(config.DATA_CLIPS_DIR.glob("*.mp4"))[: args.limit]
+        video_paths = sorted(config.DATA_VIDEOS_DIR.glob("*.mp4"))[: args.limit]
     elif args.all:
-        video_paths = sorted(config.DATA_CLIPS_DIR.glob("*.mp4"))
+        video_paths = sorted(config.DATA_VIDEOS_DIR.glob("*.mp4"))
     else:
         # --video/--limit/--all must be explicit, so an accidental
         # no-argument run can't silently churn through the whole dataset.
