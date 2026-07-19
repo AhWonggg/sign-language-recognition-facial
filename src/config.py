@@ -174,3 +174,85 @@ MULTIMODAL_FUSION_MANIFEST_PATH = DATA_METADATA_DIR / "multimodal_fusion_manifes
 MULTIMODAL_SEQUENCE_LENGTH_REPORT_PATH = PREPROCESSING_REPORTS_DIR / "multimodal_sequence_length_report.txt"
 MULTIMODAL_VALIDATION_REPORT_PATH = PREPROCESSING_REPORTS_DIR / "multimodal_dataset_validation_report.csv"
 MULTIMODAL_VALIDATION_SUMMARY_PATH = PREPROCESSING_REPORTS_DIR / "multimodal_dataset_validation_summary.txt"
+
+# --- Milestone 6: column layout within the 184-dim fused feature vector -----
+# Matches the concatenation order in src/preprocessing/build_multimodal_features.py:
+# face[0:20] + hand[20:152] + pose[152:184]. Hand+pose is a contiguous slice
+# because hand and pose were concatenated adjacently.
+MULTIMODAL_FACE_SLICE = slice(0, 20)
+MULTIMODAL_HAND_POSE_SLICE = slice(20, 184)
+
+# --- Raw facial landmark ablation: dataset/processed/raw_face/<id>.npy -----
+# Flattened (frames, 478, 3) MediaPipe face mesh -> (frames, 1434), padded/
+# truncated to the same target_length as the engineered multimodal dataset
+# (config.MULTIMODAL_SEQUENCE_STATS_PATH) since both are derived 1:1 from the
+# same per-frame landmark stream - see src/preprocessing/build_raw_face_dataset.py.
+RAW_FACE_FEATURES_DIR = DATA_PROCESSED_DIR / "raw_face"
+RAW_FACE_FEATURE_DIM = 478 * 3
+
+# --- Milestone 6: baseline / multimodal model training outputs --------------
+MODELS_OUTPUT_DIR = OUTPUTS_DIR / "models"
+BASELINE_OUTPUT_DIR = MODELS_OUTPUT_DIR / "baseline_hand_pose"
+MULTIMODAL_MODEL_OUTPUT_DIR = MODELS_OUTPUT_DIR / "multimodal_face_hand_pose"
+FACE_ONLY_OUTPUT_DIR = MODELS_OUTPUT_DIR / "face_only"
+RAW_FACE_OUTPUT_DIR = MODELS_OUTPUT_DIR / "raw_face_multimodal"
+
+# --- WLASL300: controlled-experiment re-run of Milestone 6 on the larger,
+# 299-class corpus (docs/wlasl300_migration_report.md). Per-modality engineered
+# features (dataset/processed/wlasl300/{face,hand,pose}/<video_id>.npy) and the
+# signer-safe split (wlasl300_split.csv) already exist from the migration; this
+# block adds the fused/padded training-ready tensors this milestone builds on
+# top of them, kept in a fully separate tree from WLASL100's so neither
+# dataset's files are read, written, or overwritten by the other's pipeline.
+WLASL300_PROCESSED_DIR = DATA_PROCESSED_DIR / "wlasl300"
+WLASL300_FACE_FEATURES_DIR = WLASL300_PROCESSED_DIR / "face"
+WLASL300_HAND_FEATURES_DIR = WLASL300_PROCESSED_DIR / "hand"
+WLASL300_POSE_FEATURES_DIR = WLASL300_PROCESSED_DIR / "pose"
+# Raw (frames, 478, 3) MediaPipe face mesh, pre-flattening.
+WLASL300_FACIAL_LANDMARKS_DIR = WLASL300_PROCESSED_DIR / "landmarks" / "face"
+# Already flattened to (target_length, 1434) and padded/truncated at
+# migration time (src/preprocessing/build_raw_face_dataset.py run against the
+# WLASL300 tree) - target_length fixed at 117, see
+# WLASL300_SEQUENCE_STATS_PATH. Treated as read-only input here.
+WLASL300_RAW_FACE_FEATURES_DIR = WLASL300_PROCESSED_DIR / "raw_face"
+
+WLASL300_SPLIT_PATH = DATA_METADATA_DIR / "wlasl300_split.csv"
+WLASL300_SEQUENCE_STATS_PATH = DATA_METADATA_DIR / "wlasl300_sequence_length_stats.json"
+WLASL300_LABEL_TO_ID_PATH = DATA_METADATA_DIR / "wlasl300_label_to_id.json"
+WLASL300_ID_TO_LABEL_PATH = DATA_METADATA_DIR / "wlasl300_id_to_label.json"
+
+# Engineered face+hand+pose fusion, same 184-dim column order as WLASL100's
+# MULTIMODAL_FACE_SLICE/MULTIMODAL_HAND_POSE_SLICE (face[0:20]+hand+pose[20:184]).
+WLASL300_MULTIMODAL_DIR = WLASL300_PROCESSED_DIR / "multimodal"
+WLASL300_MULTIMODAL_FEATURES_DIR = WLASL300_MULTIMODAL_DIR / "features"
+WLASL300_MULTIMODAL_MASKS_DIR = WLASL300_MULTIMODAL_DIR / "masks"
+WLASL300_MULTIMODAL_LABELS_DIR = WLASL300_MULTIMODAL_DIR / "labels"
+WLASL300_MULTIMODAL_FUSION_MANIFEST_PATH = DATA_METADATA_DIR / "wlasl300_multimodal_fusion_manifest.csv"
+WLASL300_FEATURE_DIM = 184
+WLASL300_FACE_SLICE = slice(0, 20)
+WLASL300_HAND_POSE_SLICE = slice(20, 184)
+# Hand alone (Experiment 1, "hand only") - the hand sub-slice of WLASL300_HAND_POSE_SLICE.
+WLASL300_HAND_ONLY_SLICE = slice(20, 152)
+
+# Raw-facial ablation: raw face landmarks (1434) + hand (132) + pose (32),
+# column order raw_face[0:1434] + hand[1434:1566] + pose[1566:1598]. Reuses
+# WLASL300_MULTIMODAL_MASKS_DIR/LABELS_DIR - identical target_length, split,
+# and per-video frame counts as the engineered fusion above, so a second mask/
+# label set would be redundant (see src/preprocessing/build_wlasl300_raw_face_hand_pose.py).
+WLASL300_RAW_FACE_HAND_POSE_DIR = WLASL300_PROCESSED_DIR / "raw_face_hand_pose"
+WLASL300_RAW_FACE_HAND_POSE_DIM = 478 * 3 + 132 + 32  # 1598
+WLASL300_RAW_FACE_SLICE = slice(0, 478 * 3)
+WLASL300_RAW_HAND_POSE_SLICE = slice(478 * 3, 478 * 3 + 132 + 32)
+
+WLASL300_BASELINE_OUTPUT_DIR = MODELS_OUTPUT_DIR / "wlasl300_baseline_hand_pose"
+WLASL300_MULTIMODAL_MODEL_OUTPUT_DIR = MODELS_OUTPUT_DIR / "wlasl300_multimodal_face_hand_pose"
+WLASL300_RAW_FACE_HAND_POSE_OUTPUT_DIR = MODELS_OUTPUT_DIR / "wlasl300_raw_face_hand_pose"
+# Model 4: deep facial encoder (normalization + movement features + BiLSTM)
+# gated-fused with hand+pose - see src/models/deep_facial_gated_model.py.
+WLASL300_DEEP_FACIAL_GATED_OUTPUT_DIR = MODELS_OUTPUT_DIR / "wlasl300_deep_facial_gated"
+# Experiment 1: hand-only (132-dim) BiLSTM ablation.
+WLASL300_HAND_ONLY_OUTPUT_DIR = MODELS_OUTPUT_DIR / "wlasl300_hand_only"
+# Experiment 6: Transformer-branch + cross-modal/joint-transformer fusion
+# candidates and their regularization/augmentation iterations - see
+# scripts/train_wlasl300_hybrid.py, each run gets its own --run-name subdir.
+WLASL300_HYBRID_OUTPUT_DIR = MODELS_OUTPUT_DIR / "wlasl300_hybrid"

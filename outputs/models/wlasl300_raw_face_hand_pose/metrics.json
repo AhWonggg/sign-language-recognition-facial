@@ -1,0 +1,48 @@
+{
+  "model": "wlasl300_raw_face_hand_pose",
+  "params": 488969,
+  "best_epoch": 7,
+  "epochs_run": 17,
+  "training_time_seconds": 408.2276682853699,
+  "train": {
+    "loss": 4.7996452561046565,
+    "accuracy": 0.027804410354745925,
+    "top5_accuracy": 0.13231064237775647,
+    "macro_f1": 0.00429074286713054,
+    "macro_precision": 0.0026380852338263637,
+    "macro_recall": 0.018790218790218794
+  },
+  "val": {
+    "loss": 5.409051583545042,
+    "accuracy": 0.01485148514851485,
+    "top5_accuracy": 0.06435643564356436,
+    "macro_f1": 0.003638253638253638,
+    "macro_precision": 0.002387387387387387,
+    "macro_recall": 0.010135135135135136
+  },
+  "test": {
+    "loss": 5.47221897761027,
+    "accuracy": 0.01,
+    "top5_accuracy": 0.06333333333333334,
+    "macro_f1": 0.0006743508214096448,
+    "macro_precision": 0.0003520244449765033,
+    "macro_recall": 0.010135135135135136
+  },
+  "overfitting_note": "No strong overfitting signs: train-val accuracy gap = 0.0130 (<= 0.10).",
+  "args": {
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "face_hidden_dim": 32,
+    "hand_pose_hidden_dim": 128,
+    "fusion_dim": 128,
+    "lstm_hidden_dim": 128,
+    "lstm_layers": 1,
+    "dropout": 0.3,
+    "patience": 10,
+    "seed": 42,
+    "num_workers": 0,
+    "output_dir": "D:\\School\\SLR Interpret\\sign-language-recognition-facial\\outputs\\models\\wlasl300_raw_face_hand_pose"
+  }
+}

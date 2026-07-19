@@ -272,6 +272,8 @@ def write_errors(results: list[BodyFeatureResult], errors_path: Path) -> None:
 
 def process_clips(
     clip_ids: list[str],
+    hand_landmark_dir: Path = config.HAND_LANDMARKS_DIR,
+    pose_landmark_dir: Path = config.POSE_LANDMARKS_DIR,
     hand_output_dir: Path = config.HAND_FEATURES_DIR,
     pose_output_dir: Path = config.POSE_FEATURES_DIR,
     hand_manifest_path: Path = config.HAND_FEATURE_MANIFEST_PATH,
@@ -281,7 +283,14 @@ def process_clips(
     overwrite: bool = False,
 ) -> list[BodyFeatureResult]:
     results = [
-        process_single_clip(clip_id, hand_output_dir=hand_output_dir, pose_output_dir=pose_output_dir, overwrite=overwrite)
+        process_single_clip(
+            clip_id,
+            hand_landmark_dir=hand_landmark_dir,
+            pose_landmark_dir=pose_landmark_dir,
+            hand_output_dir=hand_output_dir,
+            pose_output_dir=pose_output_dir,
+            overwrite=overwrite,
+        )
         for clip_id in tqdm(clip_ids, desc="Extracting hand+pose features", unit="clip")
     ]
     # One combined manifest covers both modalities (mirrors the old project's

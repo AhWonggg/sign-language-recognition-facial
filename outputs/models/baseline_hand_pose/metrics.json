@@ -1,0 +1,38 @@
+{
+  "model": "baseline_hand_pose",
+  "params": 397157,
+  "best_epoch": 12,
+  "epochs_run": 22,
+  "train": {
+    "loss": 1.8760839203278796,
+    "accuracy": 0.5251798561151079,
+    "top5_accuracy": 0.8968824940047961,
+    "macro_f1": 0.4646925150013385
+  },
+  "val": {
+    "loss": 3.7170434368981256,
+    "accuracy": 0.15555555555555556,
+    "top5_accuracy": 0.4444444444444444,
+    "macro_f1": 0.09899999999999999
+  },
+  "test": {
+    "loss": 4.0359341864492375,
+    "accuracy": 0.19607843137254902,
+    "top5_accuracy": 0.4411764705882353,
+    "macro_f1": 0.1533333333333333
+  },
+  "overfitting_note": "Likely overfitting: train-val accuracy gap = 0.3696 (> 0.20).",
+  "args": {
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "hidden_dim": 128,
+    "lstm_layers": 1,
+    "dropout": 0.3,
+    "patience": 10,
+    "seed": 42,
+    "num_workers": 0,
+    "output_dir": "D:\\School\\SLR Interpret\\sign-language-recognition-facial\\outputs\\models\\baseline_hand_pose"
+  }
+}

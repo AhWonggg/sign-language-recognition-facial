@@ -1,0 +1,48 @@
+{
+  "model": "wlasl300_multimodal_face_hand_pose",
+  "params": 443721,
+  "best_epoch": 5,
+  "epochs_run": 15,
+  "training_time_seconds": 367.6723802089691,
+  "train": {
+    "loss": 4.868767758458138,
+    "accuracy": 0.032598274209012464,
+    "top5_accuracy": 0.1457334611697028,
+    "macro_f1": 0.00865669423339361,
+    "macro_precision": 0.009903720514039911,
+    "macro_recall": 0.02290862290862291
+  },
+  "val": {
+    "loss": 5.558420568409533,
+    "accuracy": 0.009900990099009901,
+    "top5_accuracy": 0.054455445544554455,
+    "macro_f1": 0.000992063492063492,
+    "macro_precision": 0.0005474224224224224,
+    "macro_recall": 0.006756756756756757
+  },
+  "test": {
+    "loss": 5.679386037190755,
+    "accuracy": 0.0,
+    "top5_accuracy": 0.04,
+    "macro_f1": 0.0,
+    "macro_precision": 0.0,
+    "macro_recall": 0.0
+  },
+  "overfitting_note": "No strong overfitting signs: train-val accuracy gap = 0.0227 (<= 0.10).",
+  "args": {
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "face_hidden_dim": 32,
+    "hand_pose_hidden_dim": 128,
+    "fusion_dim": 128,
+    "lstm_hidden_dim": 128,
+    "lstm_layers": 1,
+    "dropout": 0.3,
+    "patience": 10,
+    "seed": 42,
+    "num_workers": 0,
+    "output_dir": "D:\\School\\SLR Interpret\\sign-language-recognition-facial\\outputs\\models\\wlasl300_multimodal_face_hand_pose"
+  }
+}
