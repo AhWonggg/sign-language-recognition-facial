@@ -149,3 +149,28 @@ POSE_UPPER_BODY_POINTS: dict[str, int] = {
     "left_hip": POSE_LEFT_HIP,
     "right_hip": POSE_RIGHT_HIP,
 }
+
+# --- Milestone 5: training-ready multimodal (face+hand+pose) dataset --------
+MULTIMODAL_DIR = DATA_PROCESSED_DIR / "multimodal"
+MULTIMODAL_FEATURES_DIR = MULTIMODAL_DIR / "features"
+MULTIMODAL_LABELS_DIR = MULTIMODAL_DIR / "labels"
+MULTIMODAL_MASKS_DIR = MULTIMODAL_DIR / "masks"
+MULTIMODAL_SPLIT_PATH = DATA_METADATA_DIR / "multimodal_split.csv"
+
+# 20 (face, CLEAN_FEATURE_COLUMNS) + 132 (hand, HAND_FEATURE_COLUMNS) + 32
+# (pose, POSE_FEATURE_COLUMNS), concatenated in that order.
+MULTIMODAL_FEATURE_DIM = 184
+
+# Padding length is derived from this percentile of TRAIN split sequence
+# lengths only - val/test are padded/truncated to that same number, never
+# influence it. Mirrors the archived Milestone 3 pipeline's
+# SEQUENCE_NORMALIZATION_METHOD/SEQUENCE_LENGTH_PERCENTILE precedent.
+MULTIMODAL_SEQUENCE_LENGTH_PERCENTILE = 95
+
+MULTIMODAL_SEQUENCE_STATS_PATH = DATA_METADATA_DIR / "multimodal_sequence_length_stats.json"
+MULTIMODAL_LABEL_TO_ID_PATH = DATA_METADATA_DIR / "multimodal_label_to_id.json"
+MULTIMODAL_ID_TO_LABEL_PATH = DATA_METADATA_DIR / "multimodal_id_to_label.json"
+MULTIMODAL_FUSION_MANIFEST_PATH = DATA_METADATA_DIR / "multimodal_fusion_manifest.csv"
+MULTIMODAL_SEQUENCE_LENGTH_REPORT_PATH = PREPROCESSING_REPORTS_DIR / "multimodal_sequence_length_report.txt"
+MULTIMODAL_VALIDATION_REPORT_PATH = PREPROCESSING_REPORTS_DIR / "multimodal_dataset_validation_report.csv"
+MULTIMODAL_VALIDATION_SUMMARY_PATH = PREPROCESSING_REPORTS_DIR / "multimodal_dataset_validation_summary.txt"

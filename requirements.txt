@@ -10,3 +10,4 @@ pytest
 ruff
 tqdm
 pyyaml
+torch
