@@ -36,11 +36,25 @@ def _sample_feature_paths() -> list[Path]:
     return paths
 
 
-def run_phase6c_test() -> None:
+def run_phase6c_test(tmp_path: Path) -> None:
     feature_paths = _sample_feature_paths()
     print(f"Sample clips: {[p.stem for p in feature_paths]}")
 
-    results = process_feature_files(feature_paths, overwrite=True)
+    # Every write below targets tmp_path, never config.FACIAL_CLEAN_FEATURES_DIR /
+    # config.FACIAL_CLEAN_FEATURE_MANIFEST_PATH / the cleaning report/summary -
+    # this test previously called process_feature_files(..., overwrite=True)
+    # with all-default (production) output paths, which truncated the real
+    # 872-row facial_clean_feature_manifest.csv down to 3 rows on every
+    # pytest run (Milestone 3 audit, Finding 6). landmarks_dir is left at its
+    # production default since it is only ever read here, never written.
+    results = process_feature_files(
+        feature_paths,
+        output_dir=tmp_path / "facial_clean",
+        manifest_path=tmp_path / "facial_clean_feature_manifest.csv",
+        report_path=tmp_path / "facial_cleaning_report.csv",
+        summary_path=tmp_path / "facial_cleaning_summary.txt",
+        overwrite=True,
+    )
 
     for result in results:
         assert result.status == "success", f"{result.clip_id}: {result.error}"
@@ -86,19 +100,22 @@ def run_phase6c_test() -> None:
 
         print(f"{result.clip_id}: {original.shape} -> {cleaned.shape}, outliers_fixed={result.outliers_fixed}")
 
-    assert Path(config.FACIAL_CLEAN_FEATURE_MANIFEST_PATH).exists(), "Clean feature manifest was not created"
-    assert Path(config.FACIAL_CLEANING_REPORT_PATH).exists(), "Cleaning report was not created"
-    assert Path(config.FACIAL_CLEANING_SUMMARY_PATH).exists(), "Cleaning summary was not created"
+    assert (tmp_path / "facial_clean_feature_manifest.csv").exists(), "Clean feature manifest was not created"
+    assert (tmp_path / "facial_cleaning_report.csv").exists(), "Cleaning report was not created"
+    assert (tmp_path / "facial_cleaning_summary.txt").exists(), "Cleaning summary was not created"
 
     print("Phase 6C test passed")
 
 
-def test_clean_facial_features() -> None:
-    run_phase6c_test()
+def test_clean_facial_features(tmp_path) -> None:
+    run_phase6c_test(tmp_path)
 
 
 def main() -> None:
-    run_phase6c_test()
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        run_phase6c_test(Path(tmp))
 
 
 if __name__ == "__main__":

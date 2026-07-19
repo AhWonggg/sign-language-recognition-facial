@@ -97,3 +97,15 @@ pytest tests/
 Same as Milestone 1 (`requirements.txt`): `opencv-python`, `mediapipe`,
 `numpy`, `pandas`, `tqdm` (progress bars), `pytest` (tests). No new
 dependencies were added for Milestone 2.
+
+## Milestone 4: Multimodal (Face + Hand + Pose) Dataset Preparation
+
+Adds a hand + pose feature pipeline alongside the unchanged facial pipeline,
+then fuses both into one `(frames, 184)` sequence per clip:
+`src/hand_pose_features.py`, `src/preprocessing/extract_hand_pose_landmarks.py`,
+`extract_hand_pose_features.py`, `build_multimodal_dataset.py`,
+`validate_multimodal_dataset.py`. See
+`docs/milestone4_feasibility_assessment.md` for the full gloss-annotation
+search findings, feature design rationale, and next-milestone recommendation
+- **no sign-gloss labels exist in this repository**, so this stage prepares
+the multimodal *input* representation only, not a gloss-recognition dataset.

@@ -18,7 +18,6 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src import config
 from src.preprocessing.extract_facial_landmarks import (
     NUM_COORDS,
     NUM_LANDMARKS,
@@ -27,12 +26,14 @@ from src.preprocessing.extract_facial_landmarks import (
 from tests.test_face_landmarker import _default_sample_video
 
 
-def run_extraction_test(video_path: Path) -> None:
+def run_extraction_test(video_path: Path, output_dir: Path) -> None:
     print(f"Video: {video_path.name}")
 
-    # overwrite=True keeps this test reproducible on repeated runs, unlike
-    # the production default of skipping clips that already have a .npy.
-    result = process_single_video(video_path, output_dir=config.FACIAL_LANDMARKS_DIR, overwrite=True)
+    # Writes into an isolated tmp_path directory, never config.FACIAL_LANDMARKS_DIR -
+    # a test must never overwrite the real production .npy files (Milestone 3
+    # audit, Finding 6). overwrite=True keeps this test reproducible on
+    # repeated runs within its own tmp directory.
+    result = process_single_video(video_path, output_dir=output_dir, overwrite=True)
     assert result.status == "success", f"Extraction failed: {result.error}"
 
     output_path = Path(result.output_path)
@@ -56,13 +57,16 @@ def run_extraction_test(video_path: Path) -> None:
     print("Phase 2 test passed")
 
 
-def test_landmark_extraction() -> None:
-    run_extraction_test(_default_sample_video())
+def test_landmark_extraction(tmp_path) -> None:
+    run_extraction_test(_default_sample_video(), output_dir=tmp_path)
 
 
 def main() -> None:
+    import tempfile
+
     video_path = Path(sys.argv[1]) if len(sys.argv) > 1 else _default_sample_video()
-    run_extraction_test(video_path)
+    with tempfile.TemporaryDirectory() as tmp:
+        run_extraction_test(video_path, output_dir=Path(tmp))
 
 
 if __name__ == "__main__":

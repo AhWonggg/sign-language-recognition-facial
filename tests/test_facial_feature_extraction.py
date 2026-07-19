@@ -35,13 +35,15 @@ def _ensure_landmark_file() -> Path:
     return Path(landmark_result.output_path)
 
 
-def run_feature_extraction_test(landmark_path: Path) -> None:
+def run_feature_extraction_test(landmark_path: Path, output_dir: Path) -> None:
     landmarks = np.load(landmark_path)
     print(f"Input landmark shape: {landmarks.shape}")
 
-    # overwrite=True keeps this test reproducible on repeated runs, unlike
-    # the production default of skipping clips that already have a .npy.
-    result = process_single_landmark_file(landmark_path, output_dir=config.FACIAL_FEATURES_DIR, overwrite=True)
+    # Writes into an isolated tmp_path directory, never config.FACIAL_FEATURES_DIR -
+    # a test must never overwrite the real production .npy files (Milestone 3
+    # audit, Finding 6). overwrite=True keeps this test reproducible on
+    # repeated runs within its own tmp directory.
+    result = process_single_landmark_file(landmark_path, output_dir=output_dir, overwrite=True)
     assert result.status == "success", f"Feature extraction failed: {result.error}"
 
     output_path = Path(result.feature_path)
@@ -63,13 +65,16 @@ def run_feature_extraction_test(landmark_path: Path) -> None:
     print("Phase 3 test passed")
 
 
-def test_facial_feature_extraction() -> None:
-    run_feature_extraction_test(_ensure_landmark_file())
+def test_facial_feature_extraction(tmp_path) -> None:
+    run_feature_extraction_test(_ensure_landmark_file(), output_dir=tmp_path)
 
 
 def main() -> None:
+    import tempfile
+
     landmark_path = Path(sys.argv[1]) if len(sys.argv) > 1 else _ensure_landmark_file()
-    run_feature_extraction_test(landmark_path)
+    with tempfile.TemporaryDirectory() as tmp:
+        run_feature_extraction_test(landmark_path, output_dir=Path(tmp))
 
 
 if __name__ == "__main__":
