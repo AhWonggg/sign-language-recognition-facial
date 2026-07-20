@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WLASL Sign Recognition Demo</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.5rem; margin-bottom: 0.1rem; }
+  .subtitle { color: #777; margin-top: 0; margin-bottom: 1.5rem; }
+  .card { border: 1px solid #ccc4; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .error { background: #fdecea; border: 1px solid #f5c6cb; color: #611a15; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+  .warning { background: #fff8e1; border: 1px solid #ffe082; color: #7a5b00; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+  input[type=file] { margin: 0.5rem 0; }
+  button { background: #2d5be3; color: white; border: none; padding: 0.55rem 1.1rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+  button.secondary { background: #888; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #ccc3; }
+  .bar-row { display: flex; align-items: center; gap: 0.6rem; margin: 0.3rem 0; }
+  .bar-label { width: 130px; font-weight: 600; }
+  .bar-track { flex: 1; background: #ccc3; border-radius: 4px; height: 14px; overflow: hidden; }
+  .bar-fill { background: #2d5be3; height: 100%; }
+  .bar-fill.top1 { background: #1a9e5c; }
+  .bar-pct { width: 55px; text-align: right; font-variant-numeric: tabular-nums; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; margin-top: 1rem; font-size: 0.88rem; color: #555; }
+  .stat-grid div b { display: block; color: inherit; font-size: 1.1rem; }
+  .note { font-size: 0.85rem; color: #777; margin-top: 2rem; border-top: 1px solid #ccc3; padding-top: 1rem; }
+  code { background: #ccc2; padding: 0.1rem 0.3rem; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>WLASL Isolated Sign Recognition — Demo</h1>
+  <p class="subtitle">Production model: <b>{{ model_name }}</b> &middot; upload a short clip of one sign</p>
+
+  {% if predictor_error %}
+    <div class="error"><b>Model failed to load:</b> {{ predictor_error }}</div>
+  {% endif %}
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <div class="card">
+    <form action="/predict" method="post" enctype="multipart/form-data">
+      <input type="file" name="video" accept=".mp4,.mov,.avi,.mkv,.webm" required>
+      <br>
+      <button type="submit" {% if predictor_error %}disabled{% endif %}>Run prediction</button>
+    </form>
+  </div>
+
+  {% if result %}
+  <div class="card">
+    <h3>Result: {{ result.source_name }}</h3>
+    {% if result.warning %}
+      <div class="warning">{{ result.warning }}</div>
+    {% endif %}
+    {% for gloss, conf in result.predictions %}
+      <div class="bar-row">
+        <div class="bar-label">{{ gloss }}</div>
+        <div class="bar-track"><div class="bar-fill {% if loop.first %}top1{% endif %}" style="width: {{ (conf * 100) | round(1) }}%"></div></div>
+        <div class="bar-pct">{{ (conf * 100) | round(1) }}%</div>
+      </div>
+    {% endfor %}
+    <div class="stat-grid">
+      <div><b>{{ result.num_frames }}</b>frames processed</div>
+      <div><b>{{ (result.hand_detection_rate * 100) | round(0) | int }}%</b>hand detection rate</div>
+      <div><b>{{ result.processing_fps | round(1) }}</b>processing FPS</div>
+      <div><b>{{ result.total_seconds | round(2) }}s</b>total time</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0;">Prediction history (this session)</h3>
+      <form action="/clear-history" method="post"><button type="submit" class="secondary">Clear</button></form>
+    </div>
+    {% if history %}
+    <table>
+      <tr><th>Time</th><th>File</th><th>Top-1</th><th>Confidence</th><th>FPS</th></tr>
+      {% for h in history %}
+      <tr>
+        <td>{{ h.timestamp }}</td>
+        <td>{{ h.source_name }}</td>
+        <td>{{ h.top1_gloss }}</td>
+        <td>{{ (h.top1_confidence * 100) | round(1) }}%</td>
+        <td>{{ h.processing_fps | round(1) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p style="color:#888;">No predictions yet.</p>
+    {% endif %}
+  </div>
+
+  <p class="note">
+    This model uses <b>hand landmarks only</b>. A separate research phase investigated
+    fusing facial (non-manual marker) landmarks; a controlled ablation found facial
+    input did not improve isolated single-sign recognition on this dataset and was not
+    used in the production model — see <code>docs/final_experiment_report.md</code>.
+  </p>
+</body>
+</html>

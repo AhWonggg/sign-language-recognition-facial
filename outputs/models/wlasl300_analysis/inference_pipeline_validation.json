@@ -1,0 +1,5414 @@
+{
+  "summary": {
+    "n_videos": 300,
+    "n_errors": 0,
+    "n_low_hand_detection": 0,
+    "top1_accuracy": 0.2733333333333333,
+    "top5_accuracy": 0.55,
+    "wall_clock_seconds": 503.42323994636536,
+    "reference_offline_top1_accuracy": 0.2733,
+    "reference_offline_top5_accuracy": 0.55
+  },
+  "results": [
+    {
+      "video_id": "69241",
+      "true_gloss": "book",
+      "top1_gloss": "graduate",
+      "top1_confidence": 0.15751765668392181,
+      "top5_glosses": [
+        "graduate",
+        "approve",
+        "person",
+        "money",
+        "fish"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5866666666666667,
+      "processing_fps": 49.45560913985223,
+      "warning": null
+    },
+    {
+      "video_id": "69302",
+      "true_gloss": "drink",
+      "top1_gloss": "blue",
+      "top1_confidence": 0.15939120948314667,
+      "top5_glosses": [
+        "blue",
+        "home",
+        "drink",
+        "water",
+        "woman"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7012987012987013,
+      "processing_fps": 36.07613808046503,
+      "warning": null
+    },
+    {
+      "video_id": "12319",
+      "true_gloss": "computer",
+      "top1_gloss": "bed",
+      "top1_confidence": 0.09525778889656067,
+      "top5_glosses": [
+        "bed",
+        "tall",
+        "brown",
+        "restaurant",
+        "police"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.725,
+      "processing_fps": 38.07181124110051,
+      "warning": null
+    },
+    {
+      "video_id": "12320",
+      "true_gloss": "computer",
+      "top1_gloss": "sunday",
+      "top1_confidence": 0.39290499687194824,
+      "top5_glosses": [
+        "sunday",
+        "computer",
+        "door",
+        "example",
+        "close"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5588235294117647,
+      "processing_fps": 55.85030584862935,
+      "warning": null
+    },
+    {
+      "video_id": "05729",
+      "true_gloss": "before",
+      "top1_gloss": "match",
+      "top1_confidence": 0.18537817895412445,
+      "top5_glosses": [
+        "match",
+        "share",
+        "room",
+        "before",
+        "sick"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7884615384615384,
+      "processing_fps": 47.10869479706637,
+      "warning": null
+    },
+    {
+      "video_id": "68019",
+      "true_gloss": "chair",
+      "top1_gloss": "chair",
+      "top1_confidence": 0.3195311427116394,
+      "top5_glosses": [
+        "chair",
+        "salt",
+        "train",
+        "call",
+        "clock"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8181818181818182,
+      "processing_fps": 47.32977866634452,
+      "warning": null
+    },
+    {
+      "video_id": "69345",
+      "true_gloss": "go",
+      "top1_gloss": "test",
+      "top1_confidence": 0.2092730849981308,
+      "top5_glosses": [
+        "test",
+        "go",
+        "different",
+        "glasses",
+        "catch"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.582089552238806,
+      "processing_fps": 53.730414461720635,
+      "warning": null
+    },
+    {
+      "video_id": "68024",
+      "true_gloss": "clothes",
+      "top1_gloss": "clothes",
+      "top1_confidence": 0.5485713481903076,
+      "top5_glosses": [
+        "clothes",
+        "dress",
+        "party",
+        "cheat",
+        "learn"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8888888888888888,
+      "processing_fps": 46.913043546372506,
+      "warning": null
+    },
+    {
+      "video_id": "63230",
+      "true_gloss": "who",
+      "top1_gloss": "who",
+      "top1_confidence": 0.4432106018066406,
+      "top5_glosses": [
+        "who",
+        "ugly",
+        "first",
+        "government",
+        "because"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5573770491803278,
+      "processing_fps": 45.938920364502415,
+      "warning": null
+    },
+    {
+      "video_id": "69534",
+      "true_gloss": "who",
+      "top1_gloss": "girl",
+      "top1_confidence": 0.11434592306613922,
+      "top5_glosses": [
+        "girl",
+        "who",
+        "government",
+        "thin",
+        "orange"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5873015873015873,
+      "processing_fps": 49.06997214424804,
+      "warning": null
+    },
+    {
+      "video_id": "08915",
+      "true_gloss": "candy",
+      "top1_gloss": "black",
+      "top1_confidence": 0.4112234115600586,
+      "top5_glosses": [
+        "black",
+        "ugly",
+        "who",
+        "hearing",
+        "first"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.30851063829787234,
+      "processing_fps": 66.72632757629265,
+      "warning": null
+    },
+    {
+      "video_id": "13633",
+      "true_gloss": "cousin",
+      "top1_gloss": "blue",
+      "top1_confidence": 0.18352749943733215,
+      "top5_glosses": [
+        "blue",
+        "drink",
+        "brown",
+        "cousin",
+        "water"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.3723404255319149,
+      "processing_fps": 58.31508608774299,
+      "warning": null
+    },
+    {
+      "video_id": "14887",
+      "true_gloss": "deaf",
+      "top1_gloss": "deaf",
+      "top1_confidence": 0.16112226247787476,
+      "top5_glosses": [
+        "deaf",
+        "restaurant",
+        "travel",
+        "thursday",
+        "who"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6935483870967742,
+      "processing_fps": 46.50801681987147,
+      "warning": null
+    },
+    {
+      "video_id": "21872",
+      "true_gloss": "fine",
+      "top1_gloss": "shirt",
+      "top1_confidence": 0.2777613699436188,
+      "top5_glosses": [
+        "shirt",
+        "hot",
+        "white",
+        "like",
+        "hat"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.4805194805194805,
+      "processing_fps": 56.4203542072685,
+      "warning": null
+    },
+    {
+      "video_id": "69364",
+      "true_gloss": "help",
+      "top1_gloss": "fish",
+      "top1_confidence": 0.46710219979286194,
+      "top5_glosses": [
+        "fish",
+        "please",
+        "feel",
+        "fat",
+        "improve"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.76,
+      "processing_fps": 45.761402002404104,
+      "warning": null
+    },
+    {
+      "video_id": "69411",
+      "true_gloss": "no",
+      "top1_gloss": "where",
+      "top1_confidence": 0.25538018345832825,
+      "top5_glosses": [
+        "where",
+        "mother",
+        "restaurant",
+        "no",
+        "father"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6865671641791045,
+      "processing_fps": 44.614093419448004,
+      "warning": null
+    },
+    {
+      "video_id": "57942",
+      "true_gloss": "thin",
+      "top1_gloss": "hearing",
+      "top1_confidence": 0.22865933179855347,
+      "top5_glosses": [
+        "hearing",
+        "white",
+        "thin",
+        "police",
+        "shirt"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6575342465753424,
+      "processing_fps": 52.26870525130509,
+      "warning": null
+    },
+    {
+      "video_id": "57933",
+      "true_gloss": "thin",
+      "top1_gloss": "thin",
+      "top1_confidence": 0.14811557531356812,
+      "top5_glosses": [
+        "thin",
+        "draw",
+        "inform",
+        "now",
+        "since"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4444444444444444,
+      "processing_fps": 62.04072629000645,
+      "warning": null
+    },
+    {
+      "video_id": "62158",
+      "true_gloss": "walk",
+      "top1_gloss": "dress",
+      "top1_confidence": 0.11121291667222977,
+      "top5_glosses": [
+        "dress",
+        "dance",
+        "mean",
+        "again",
+        "learn"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.2978723404255319,
+      "processing_fps": 69.41948399549942,
+      "warning": null
+    },
+    {
+      "video_id": "64209",
+      "true_gloss": "year",
+      "top1_gloss": "year",
+      "top1_confidence": 0.3333093225955963,
+      "top5_glosses": [
+        "year",
+        "last",
+        "friend",
+        "tomato",
+        "sign"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4857142857142857,
+      "processing_fps": 58.550673433136424,
+      "warning": null
+    },
+    {
+      "video_id": "69546",
+      "true_gloss": "yes",
+      "top1_gloss": "yes",
+      "top1_confidence": 0.22246906161308289,
+      "top5_glosses": [
+        "yes",
+        "south",
+        "pizza",
+        "bathroom",
+        "where"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6527777777777778,
+      "processing_fps": 47.709458936110146,
+      "warning": null
+    },
+    {
+      "video_id": "69206",
+      "true_gloss": "all",
+      "top1_gloss": "all",
+      "top1_confidence": 0.15118791162967682,
+      "top5_glosses": [
+        "all",
+        "good",
+        "easy",
+        "want",
+        "list"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7640449438202247,
+      "processing_fps": 43.4672868130347,
+      "warning": null
+    },
+    {
+      "video_id": "69236",
+      "true_gloss": "black",
+      "top1_gloss": "apple",
+      "top1_confidence": 0.2503374516963959,
+      "top5_glosses": [
+        "apple",
+        "hearing",
+        "russia",
+        "police",
+        "government"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5714285714285714,
+      "processing_fps": 48.49937916920876,
+      "warning": null
+    },
+    {
+      "video_id": "69281",
+      "true_gloss": "cool",
+      "top1_gloss": "disappear",
+      "top1_confidence": 0.16523580253124237,
+      "top5_glosses": [
+        "disappear",
+        "right",
+        "cereal",
+        "year",
+        "day"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5324675324675324,
+      "processing_fps": 54.08107370954397,
+      "warning": null
+    },
+    {
+      "video_id": "21944",
+      "true_gloss": "finish",
+      "top1_gloss": "dog",
+      "top1_confidence": 0.35389265418052673,
+      "top5_glosses": [
+        "dog",
+        "delicious",
+        "graduate",
+        "bowling",
+        "chat"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.8387096774193549,
+      "processing_fps": 33.58919632722756,
+      "warning": null
+    },
+    {
+      "video_id": "69368",
+      "true_gloss": "hot",
+      "top1_gloss": "hot",
+      "top1_confidence": 0.4110513925552368,
+      "top5_glosses": [
+        "hot",
+        "doctor",
+        "feel",
+        "purple",
+        "late"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.543859649122807,
+      "processing_fps": 47.41283939741349,
+      "warning": null
+    },
+    {
+      "video_id": "69389",
+      "true_gloss": "like",
+      "top1_gloss": "like",
+      "top1_confidence": 0.38743406534194946,
+      "top5_glosses": [
+        "like",
+        "white",
+        "shirt",
+        "police",
+        "please"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.559322033898305,
+      "processing_fps": 45.08589703961687,
+      "warning": null
+    },
+    {
+      "video_id": "69396",
+      "true_gloss": "many",
+      "top1_gloss": "new",
+      "top1_confidence": 0.15673083066940308,
+      "top5_glosses": [
+        "new",
+        "here",
+        "graduate",
+        "bring",
+        "cook"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.8426966292134831,
+      "processing_fps": 49.172205261865024,
+      "warning": null
+    },
+    {
+      "video_id": "69402",
+      "true_gloss": "mother",
+      "top1_gloss": "your",
+      "top1_confidence": 0.17960162460803986,
+      "top5_glosses": [
+        "your",
+        "hear",
+        "father",
+        "kill",
+        "yesterday"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.43902439024390244,
+      "processing_fps": 57.90014667750928,
+      "warning": null
+    },
+    {
+      "video_id": "69413",
+      "true_gloss": "now",
+      "top1_gloss": "want",
+      "top1_confidence": 0.16433657705783844,
+      "top5_glosses": [
+        "want",
+        "some",
+        "book",
+        "draw",
+        "easy"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.65,
+      "processing_fps": 49.74530404345795,
+      "warning": null
+    },
+    {
+      "video_id": "69422",
+      "true_gloss": "orange",
+      "top1_gloss": "cough",
+      "top1_confidence": 0.2186020016670227,
+      "top5_glosses": [
+        "cough",
+        "orange",
+        "thanksgiving",
+        "corn",
+        "apple"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6779661016949152,
+      "processing_fps": 39.7705522252073,
+      "warning": null
+    },
+    {
+      "video_id": "56556",
+      "true_gloss": "table",
+      "top1_gloss": "day",
+      "top1_confidence": 0.515657901763916,
+      "top5_glosses": [
+        "day",
+        "table",
+        "son",
+        "time",
+        "christmas"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6111111111111112,
+      "processing_fps": 36.85708761547908,
+      "warning": null
+    },
+    {
+      "video_id": "57628",
+      "true_gloss": "thanksgiving",
+      "top1_gloss": "new",
+      "top1_confidence": 0.19600163400173187,
+      "top5_glosses": [
+        "new",
+        "arrive",
+        "wait",
+        "paper",
+        "school"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7230769230769231,
+      "processing_fps": 41.78186408697937,
+      "warning": null
+    },
+    {
+      "video_id": "69531",
+      "true_gloss": "what",
+      "top1_gloss": "person",
+      "top1_confidence": 0.1948251575231552,
+      "top5_glosses": [
+        "person",
+        "graduate",
+        "what",
+        "here",
+        "bring"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.49206349206349204,
+      "processing_fps": 48.003452591923754,
+      "warning": null
+    },
+    {
+      "video_id": "68187",
+      "true_gloss": "woman",
+      "top1_gloss": "water",
+      "top1_confidence": 0.1867595762014389,
+      "top5_glosses": [
+        "water",
+        "woman",
+        "fine",
+        "blue",
+        "white"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7608695652173914,
+      "processing_fps": 38.401856112112576,
+      "warning": null
+    },
+    {
+      "video_id": "05630",
+      "true_gloss": "bed",
+      "top1_gloss": "close",
+      "top1_confidence": 0.2554394006729126,
+      "top5_glosses": [
+        "close",
+        "bed",
+        "halloween",
+        "beard",
+        "teacher"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5517241379310345,
+      "processing_fps": 36.35812147888726,
+      "warning": null
+    },
+    {
+      "video_id": "69238",
+      "true_gloss": "blue",
+      "top1_gloss": "give",
+      "top1_confidence": 0.34819215536117554,
+      "top5_glosses": [
+        "give",
+        "bad",
+        "hot",
+        "delicious",
+        "finish"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6612903225806451,
+      "processing_fps": 43.20259739607999,
+      "warning": null
+    },
+    {
+      "video_id": "07394",
+      "true_gloss": "bowling",
+      "top1_gloss": "bring",
+      "top1_confidence": 0.3365955948829651,
+      "top5_glosses": [
+        "bring",
+        "feel",
+        "here",
+        "bake",
+        "baby"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6122448979591837,
+      "processing_fps": 46.805435868531625,
+      "warning": null
+    },
+    {
+      "video_id": "69257",
+      "true_gloss": "can",
+      "top1_gloss": "drop",
+      "top1_confidence": 0.34065788984298706,
+      "top5_glosses": [
+        "drop",
+        "can",
+        "same",
+        "go",
+        "test"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6964285714285714,
+      "processing_fps": 42.3730480784489,
+      "warning": null
+    },
+    {
+      "video_id": "69298",
+      "true_gloss": "dog",
+      "top1_gloss": "give",
+      "top1_confidence": 0.2498665601015091,
+      "top5_glosses": [
+        "give",
+        "graduate",
+        "delicious",
+        "back",
+        "feel"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.4074074074074074,
+      "processing_fps": 51.92675173931915,
+      "warning": null
+    },
+    {
+      "video_id": "69316",
+      "true_gloss": "family",
+      "top1_gloss": "family",
+      "top1_confidence": 0.5206539034843445,
+      "top5_glosses": [
+        "family",
+        "beard",
+        "inform",
+        "finish",
+        "wait"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5529411764705883,
+      "processing_fps": 43.418682885303696,
+      "warning": null
+    },
+    {
+      "video_id": "69325",
+      "true_gloss": "fish",
+      "top1_gloss": "cereal",
+      "top1_confidence": 0.1515655517578125,
+      "top5_glosses": [
+        "cereal",
+        "write",
+        "week",
+        "change",
+        "run"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.48936170212765956,
+      "processing_fps": 53.56575247438485,
+      "warning": null
+    },
+    {
+      "video_id": "25322",
+      "true_gloss": "graduate",
+      "top1_gloss": "discuss",
+      "top1_confidence": 0.16170018911361694,
+      "top5_glosses": [
+        "discuss",
+        "graduate",
+        "medicine",
+        "approve",
+        "person"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8070175438596491,
+      "processing_fps": 40.823623040864206,
+      "warning": null
+    },
+    {
+      "video_id": "69359",
+      "true_gloss": "hat",
+      "top1_gloss": "tired",
+      "top1_confidence": 0.20978468656539917,
+      "top5_glosses": [
+        "tired",
+        "crash",
+        "disappear",
+        "cereal",
+        "sandwich"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.47959183673469385,
+      "processing_fps": 53.798828612755116,
+      "warning": null
+    },
+    {
+      "video_id": "26982",
+      "true_gloss": "hearing",
+      "top1_gloss": "black",
+      "top1_confidence": 0.43576306104660034,
+      "top5_glosses": [
+        "black",
+        "thin",
+        "white",
+        "green",
+        "ugly"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.2809917355371901,
+      "processing_fps": 62.04426945789562,
+      "warning": null
+    },
+    {
+      "video_id": "31749",
+      "true_gloss": "kiss",
+      "top1_gloss": "teacher",
+      "top1_confidence": 0.31221240758895874,
+      "top5_glosses": [
+        "teacher",
+        "teach",
+        "more",
+        "none",
+        "kiss"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.631578947368421,
+      "processing_fps": 38.987949440877316,
+      "warning": null
+    },
+    {
+      "video_id": "68084",
+      "true_gloss": "language",
+      "top1_gloss": "small",
+      "top1_confidence": 0.17344996333122253,
+      "top5_glosses": [
+        "small",
+        "person",
+        "plan",
+        "most",
+        "what"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7333333333333333,
+      "processing_fps": 47.81080309094061,
+      "warning": null
+    },
+    {
+      "video_id": "32325",
+      "true_gloss": "later",
+      "top1_gloss": "where",
+      "top1_confidence": 0.8389551639556885,
+      "top5_glosses": [
+        "where",
+        "hear",
+        "glasses",
+        "bathroom",
+        "right"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.2396694214876033,
+      "processing_fps": 61.54522877539289,
+      "warning": null
+    },
+    {
+      "video_id": "69395",
+      "true_gloss": "man",
+      "top1_gloss": "disappear",
+      "top1_confidence": 0.2922285795211792,
+      "top5_glosses": [
+        "disappear",
+        "cereal",
+        "right",
+        "year",
+        "join"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5263157894736842,
+      "processing_fps": 37.18992896737526,
+      "warning": null
+    },
+    {
+      "video_id": "51056",
+      "true_gloss": "shirt",
+      "top1_gloss": "clothes",
+      "top1_confidence": 0.28746113181114197,
+      "top5_glosses": [
+        "clothes",
+        "argue",
+        "blanket",
+        "day",
+        "full"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.45454545454545453,
+      "processing_fps": 60.45731377733461,
+      "warning": null
+    },
+    {
+      "video_id": "55362",
+      "true_gloss": "study",
+      "top1_gloss": "jump",
+      "top1_confidence": 0.17929214239120483,
+      "top5_glosses": [
+        "jump",
+        "study",
+        "learn",
+        "tea",
+        "read"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5963302752293578,
+      "processing_fps": 57.62088544608109,
+      "warning": null
+    },
+    {
+      "video_id": "56837",
+      "true_gloss": "tall",
+      "top1_gloss": "example",
+      "top1_confidence": 0.30294269323349,
+      "top5_glosses": [
+        "example",
+        "later",
+        "cow",
+        "tall",
+        "hour"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.48148148148148145,
+      "processing_fps": 53.70718039646875,
+      "warning": null
+    },
+    {
+      "video_id": "69533",
+      "true_gloss": "white",
+      "top1_gloss": "white",
+      "top1_confidence": 0.32872095704078674,
+      "top5_glosses": [
+        "white",
+        "shirt",
+        "like",
+        "thin",
+        "police"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5866666666666667,
+      "processing_fps": 49.33698979644089,
+      "warning": null
+    },
+    {
+      "video_id": "68189",
+      "true_gloss": "wrong",
+      "top1_gloss": "wrong",
+      "top1_confidence": 0.28397610783576965,
+      "top5_glosses": [
+        "wrong",
+        "before",
+        "past",
+        "accident",
+        "always"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8032786885245902,
+      "processing_fps": 41.62364135473022,
+      "warning": null
+    },
+    {
+      "video_id": "00626",
+      "true_gloss": "accident",
+      "top1_gloss": "run",
+      "top1_confidence": 0.3891690671443939,
+      "top5_glosses": [
+        "run",
+        "week",
+        "brother",
+        "change",
+        "room"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7272727272727273,
+      "processing_fps": 42.673995214514996,
+      "warning": null
+    },
+    {
+      "video_id": "69213",
+      "true_gloss": "apple",
+      "top1_gloss": "government",
+      "top1_confidence": 0.19426006078720093,
+      "top5_glosses": [
+        "government",
+        "ugly",
+        "first",
+        "who",
+        "deaf"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6043956043956044,
+      "processing_fps": 50.84184030940665,
+      "warning": null
+    },
+    {
+      "video_id": "69233",
+      "true_gloss": "bird",
+      "top1_gloss": "bird",
+      "top1_confidence": 0.34952986240386963,
+      "top5_glosses": [
+        "bird",
+        "south",
+        "theory",
+        "no",
+        "bar"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6309523809523809,
+      "processing_fps": 37.251163888462656,
+      "warning": null
+    },
+    {
+      "video_id": "09949",
+      "true_gloss": "change",
+      "top1_gloss": "change",
+      "top1_confidence": 0.1547037959098816,
+      "top5_glosses": [
+        "change",
+        "since",
+        "office",
+        "how",
+        "banana"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8026315789473685,
+      "processing_fps": 49.94864818961322,
+      "warning": null
+    },
+    {
+      "video_id": "69274",
+      "true_gloss": "color",
+      "top1_gloss": "sandwich",
+      "top1_confidence": 0.23510989546775818,
+      "top5_glosses": [
+        "sandwich",
+        "always",
+        "light",
+        "thin",
+        "father"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.40186915887850466,
+      "processing_fps": 57.75691883326026,
+      "warning": null
+    },
+    {
+      "video_id": "69282",
+      "true_gloss": "corn",
+      "top1_gloss": "russia",
+      "top1_confidence": 0.25596854090690613,
+      "top5_glosses": [
+        "russia",
+        "hearing",
+        "apple",
+        "police",
+        "green"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.9534883720930233,
+      "processing_fps": 44.27474062249831,
+      "warning": null
+    },
+    {
+      "video_id": "69283",
+      "true_gloss": "cow",
+      "top1_gloss": "cow",
+      "top1_confidence": 0.178476944565773,
+      "top5_glosses": [
+        "cow",
+        "none",
+        "headache",
+        "yesterday",
+        "cold"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.575,
+      "processing_fps": 50.87366295240532,
+      "warning": null
+    },
+    {
+      "video_id": "14625",
+      "true_gloss": "dance",
+      "top1_gloss": "pants",
+      "top1_confidence": 0.24935753643512726,
+      "top5_glosses": [
+        "pants",
+        "dance",
+        "doctor",
+        "jump",
+        "mean"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8076923076923077,
+      "processing_fps": 53.70208766934611,
+      "warning": null
+    },
+    {
+      "video_id": "69290",
+      "true_gloss": "dark",
+      "top1_gloss": "dark",
+      "top1_confidence": 0.18486391007900238,
+      "top5_glosses": [
+        "dark",
+        "friendly",
+        "list",
+        "sandwich",
+        "good"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5942028985507246,
+      "processing_fps": 52.43549977546231,
+      "warning": null
+    },
+    {
+      "video_id": "17016",
+      "true_gloss": "doctor",
+      "top1_gloss": "doctor",
+      "top1_confidence": 0.5305353403091431,
+      "top5_glosses": [
+        "doctor",
+        "pants",
+        "russia",
+        "party",
+        "walk"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.49523809523809526,
+      "processing_fps": 60.35823127559572,
+      "warning": null
+    },
+    {
+      "video_id": "69307",
+      "true_gloss": "eat",
+      "top1_gloss": "eat",
+      "top1_confidence": 0.29618528485298157,
+      "top5_glosses": [
+        "eat",
+        "white",
+        "color",
+        "thin",
+        "forget"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5409836065573771,
+      "processing_fps": 50.10948511808599,
+      "warning": null
+    },
+    {
+      "video_id": "19260",
+      "true_gloss": "enjoy",
+      "top1_gloss": "easy",
+      "top1_confidence": 0.20709924399852753,
+      "top5_glosses": [
+        "easy",
+        "cereal",
+        "some",
+        "good",
+        "how"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7906976744186046,
+      "processing_fps": 39.94027164586286,
+      "warning": null
+    },
+    {
+      "video_id": "68054",
+      "true_gloss": "forget",
+      "top1_gloss": "forget",
+      "top1_confidence": 0.17918746173381805,
+      "top5_glosses": [
+        "forget",
+        "wrong",
+        "eat",
+        "before",
+        "cute"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.9411764705882353,
+      "processing_fps": 42.521891687480746,
+      "warning": null
+    },
+    {
+      "video_id": "69343",
+      "true_gloss": "give",
+      "top1_gloss": "bring",
+      "top1_confidence": 0.23062337934970856,
+      "top5_glosses": [
+        "bring",
+        "baby",
+        "buy",
+        "bad",
+        "hot"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6739130434782609,
+      "processing_fps": 44.6611025729383,
+      "warning": null
+    },
+    {
+      "video_id": "68086",
+      "true_gloss": "last",
+      "top1_gloss": "office",
+      "top1_confidence": 0.16558560729026794,
+      "top5_glosses": [
+        "office",
+        "convince",
+        "change",
+        "inform",
+        "many"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7857142857142857,
+      "processing_fps": 40.63086970938616,
+      "warning": null
+    },
+    {
+      "video_id": "68099",
+      "true_gloss": "meet",
+      "top1_gloss": "meet",
+      "top1_confidence": 0.6161852478981018,
+      "top5_glosses": [
+        "meet",
+        "divorce",
+        "law",
+        "cold",
+        "change"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7333333333333333,
+      "processing_fps": 44.03560160917722,
+      "warning": null
+    },
+    {
+      "video_id": "69430",
+      "true_gloss": "pink",
+      "top1_gloss": "pink",
+      "top1_confidence": 0.3638452887535095,
+      "top5_glosses": [
+        "pink",
+        "tell",
+        "candy",
+        "red",
+        "always"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5882352941176471,
+      "processing_fps": 50.21038891387698,
+      "warning": null
+    },
+    {
+      "video_id": "69431",
+      "true_gloss": "pizza",
+      "top1_gloss": "wrong",
+      "top1_confidence": 0.2250749170780182,
+      "top5_glosses": [
+        "wrong",
+        "past",
+        "before",
+        "color",
+        "always"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.49333333333333335,
+      "processing_fps": 53.58488220453579,
+      "warning": null
+    },
+    {
+      "video_id": "69433",
+      "true_gloss": "play",
+      "top1_gloss": "play",
+      "top1_confidence": 0.07503924518823624,
+      "top5_glosses": [
+        "play",
+        "behind",
+        "game",
+        "match",
+        "help"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6438356164383562,
+      "processing_fps": 52.781551619113806,
+      "warning": null
+    },
+    {
+      "video_id": "69455",
+      "true_gloss": "school",
+      "top1_gloss": "doctor",
+      "top1_confidence": 0.24127115309238434,
+      "top5_glosses": [
+        "doctor",
+        "again",
+        "bake",
+        "pants",
+        "fat"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6666666666666666,
+      "processing_fps": 50.31881710757232,
+      "warning": null
+    },
+    {
+      "video_id": "50037",
+      "true_gloss": "secretary",
+      "top1_gloss": "write",
+      "top1_confidence": 0.2607995271682739,
+      "top5_glosses": [
+        "write",
+        "pencil",
+        "center",
+        "check",
+        "week"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.3697478991596639,
+      "processing_fps": 65.78324740630083,
+      "warning": null
+    },
+    {
+      "video_id": "51225",
+      "true_gloss": "short",
+      "top1_gloss": "name",
+      "top1_confidence": 0.5665524005889893,
+      "top5_glosses": [
+        "name",
+        "egg",
+        "hard",
+        "soon",
+        "delay"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5789473684210527,
+      "processing_fps": 57.80670059965688,
+      "warning": null
+    },
+    {
+      "video_id": "69511",
+      "true_gloss": "time",
+      "top1_gloss": "russia",
+      "top1_confidence": 0.6005861759185791,
+      "top5_glosses": [
+        "russia",
+        "doctor",
+        "time",
+        "cheat",
+        "walk"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7704918032786885,
+      "processing_fps": 44.17340799923998,
+      "warning": null
+    },
+    {
+      "video_id": "69524",
+      "true_gloss": "want",
+      "top1_gloss": "want",
+      "top1_confidence": 0.2152610719203949,
+      "top5_glosses": [
+        "want",
+        "now",
+        "bring",
+        "convince",
+        "book"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4927536231884058,
+      "processing_fps": 51.88660055580419,
+      "warning": null
+    },
+    {
+      "video_id": "63790",
+      "true_gloss": "work",
+      "top1_gloss": "work",
+      "top1_confidence": 0.4709189832210541,
+      "top5_glosses": [
+        "work",
+        "computer",
+        "movie",
+        "business",
+        "same"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4875,
+      "processing_fps": 50.82454566358491,
+      "warning": null
+    },
+    {
+      "video_id": "01384",
+      "true_gloss": "africa",
+      "top1_gloss": "short",
+      "top1_confidence": 0.14585071802139282,
+      "top5_glosses": [
+        "short",
+        "drink",
+        "your",
+        "later",
+        "east"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6307692307692307,
+      "processing_fps": 39.178290212423185,
+      "warning": null
+    },
+    {
+      "video_id": "69225",
+      "true_gloss": "basketball",
+      "top1_gloss": "basketball",
+      "top1_confidence": 0.26456910371780396,
+      "top5_glosses": [
+        "basketball",
+        "family",
+        "internet",
+        "house",
+        "finish"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5217391304347826,
+      "processing_fps": 48.85049994787875,
+      "warning": null
+    },
+    {
+      "video_id": "69252",
+      "true_gloss": "brown",
+      "top1_gloss": "drink",
+      "top1_confidence": 0.20117349922657013,
+      "top5_glosses": [
+        "drink",
+        "cat",
+        "brown",
+        "father",
+        "water"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5277777777777778,
+      "processing_fps": 46.32559532915982,
+      "warning": null
+    },
+    {
+      "video_id": "68016",
+      "true_gloss": "but",
+      "top1_gloss": "glasses",
+      "top1_confidence": 0.21295961737632751,
+      "top5_glosses": [
+        "glasses",
+        "test",
+        "different",
+        "catch",
+        "divorce"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.9166666666666666,
+      "processing_fps": 44.56853066206574,
+      "warning": null
+    },
+    {
+      "video_id": "10147",
+      "true_gloss": "cheat",
+      "top1_gloss": "cheat",
+      "top1_confidence": 0.08448999375104904,
+      "top5_glosses": [
+        "cheat",
+        "pull",
+        "mean",
+        "full",
+        "party"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.375,
+      "processing_fps": 61.40047315829669,
+      "warning": null
+    },
+    {
+      "video_id": "69269",
+      "true_gloss": "city",
+      "top1_gloss": "city",
+      "top1_confidence": 0.6445277333259583,
+      "top5_glosses": [
+        "city",
+        "house",
+        "war",
+        "dark",
+        "sandwich"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6263736263736264,
+      "processing_fps": 48.02163020856589,
+      "warning": null
+    },
+    {
+      "video_id": "13158",
+      "true_gloss": "cook",
+      "top1_gloss": "cook",
+      "top1_confidence": 0.19855956733226776,
+      "top5_glosses": [
+        "cook",
+        "bring",
+        "buy",
+        "money",
+        "some"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.611764705882353,
+      "processing_fps": 57.34122501469314,
+      "warning": null
+    },
+    {
+      "video_id": "15032",
+      "true_gloss": "decide",
+      "top1_gloss": "hurry",
+      "top1_confidence": 0.06958425790071487,
+      "top5_glosses": [
+        "hurry",
+        "office",
+        "language",
+        "join",
+        "order"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.582089552238806,
+      "processing_fps": 48.44383927426953,
+      "warning": null
+    },
+    {
+      "video_id": "23769",
+      "true_gloss": "full",
+      "top1_gloss": "full",
+      "top1_confidence": 0.5541166067123413,
+      "top5_glosses": [
+        "full",
+        "man",
+        "wife",
+        "husband",
+        "table"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5148514851485149,
+      "processing_fps": 55.17516859637971,
+      "warning": null
+    },
+    {
+      "video_id": "69370",
+      "true_gloss": "how",
+      "top1_gloss": "most",
+      "top1_confidence": 0.2971568703651428,
+      "top5_glosses": [
+        "most",
+        "behind",
+        "with",
+        "play",
+        "run"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.8333333333333334,
+      "processing_fps": 49.69116663911655,
+      "warning": null
+    },
+    {
+      "video_id": "68079",
+      "true_gloss": "jacket",
+      "top1_gloss": "jacket",
+      "top1_confidence": 0.36199137568473816,
+      "top5_glosses": [
+        "jacket",
+        "year",
+        "first",
+        "make",
+        "problem"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7692307692307693,
+      "processing_fps": 43.62424890818612,
+      "warning": null
+    },
+    {
+      "video_id": "68089",
+      "true_gloss": "letter",
+      "top1_gloss": "cold",
+      "top1_confidence": 0.3327748477458954,
+      "top5_glosses": [
+        "cold",
+        "glasses",
+        "headache",
+        "banana",
+        "catch"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7254901960784313,
+      "processing_fps": 47.49099044767645,
+      "warning": null
+    },
+    {
+      "video_id": "35454",
+      "true_gloss": "medicine",
+      "top1_gloss": "pencil",
+      "top1_confidence": 0.13318535685539246,
+      "top5_glosses": [
+        "pencil",
+        "write",
+        "student",
+        "what",
+        "medicine"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5192307692307693,
+      "processing_fps": 58.05408296021361,
+      "warning": null
+    },
+    {
+      "video_id": "37882",
+      "true_gloss": "need",
+      "top1_gloss": "where",
+      "top1_confidence": 0.2144373208284378,
+      "top5_glosses": [
+        "where",
+        "bird",
+        "deaf",
+        "glasses",
+        "hear"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5555555555555556,
+      "processing_fps": 51.79844190288504,
+      "warning": null
+    },
+    {
+      "video_id": "40837",
+      "true_gloss": "paint",
+      "top1_gloss": "draw",
+      "top1_confidence": 0.3607405722141266,
+      "top5_glosses": [
+        "draw",
+        "house",
+        "backpack",
+        "sandwich",
+        "hour"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6774193548387096,
+      "processing_fps": 55.73032037991241,
+      "warning": null
+    },
+    {
+      "video_id": "68127",
+      "true_gloss": "paper",
+      "top1_gloss": "sick",
+      "top1_confidence": 0.23951038718223572,
+      "top5_glosses": [
+        "sick",
+        "meat",
+        "movie",
+        "delay",
+        "cheese"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.9545454545454546,
+      "processing_fps": 46.25931739776252,
+      "warning": null
+    },
+    {
+      "video_id": "69439",
+      "true_gloss": "pull",
+      "top1_gloss": "bake",
+      "top1_confidence": 0.15740177035331726,
+      "top5_glosses": [
+        "bake",
+        "discuss",
+        "here",
+        "new",
+        "feel"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5798319327731093,
+      "processing_fps": 47.58209961408923,
+      "warning": null
+    },
+    {
+      "video_id": "69440",
+      "true_gloss": "purple",
+      "top1_gloss": "purple",
+      "top1_confidence": 0.4694600999355316,
+      "top5_glosses": [
+        "purple",
+        "hot",
+        "dress",
+        "cheat",
+        "green"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5333333333333333,
+      "processing_fps": 46.5814278299315,
+      "warning": null
+    },
+    {
+      "video_id": "68142",
+      "true_gloss": "right",
+      "top1_gloss": "name",
+      "top1_confidence": 0.18613433837890625,
+      "top5_glosses": [
+        "name",
+        "egg",
+        "careful",
+        "hard",
+        "coffee"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6545454545454545,
+      "processing_fps": 50.810445075804644,
+      "warning": null
+    },
+    {
+      "video_id": "49173",
+      "true_gloss": "same",
+      "top1_gloss": "same",
+      "top1_confidence": 0.33290931582450867,
+      "top5_glosses": [
+        "same",
+        "yes",
+        "stay",
+        "like",
+        "bar"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.43137254901960786,
+      "processing_fps": 54.67410827771209,
+      "warning": null
+    },
+    {
+      "video_id": "53270",
+      "true_gloss": "son",
+      "top1_gloss": "daughter",
+      "top1_confidence": 0.18975985050201416,
+      "top5_glosses": [
+        "daughter",
+        "country",
+        "son",
+        "shirt",
+        "table"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8478260869565217,
+      "processing_fps": 42.23800066641483,
+      "warning": null
+    },
+    {
+      "video_id": "57278",
+      "true_gloss": "tell",
+      "top1_gloss": "tell",
+      "top1_confidence": 0.251822829246521,
+      "top5_glosses": [
+        "tell",
+        "laugh",
+        "red",
+        "always",
+        "pink"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7402597402597403,
+      "processing_fps": 50.9847674730071,
+      "warning": null
+    },
+    {
+      "video_id": "58360",
+      "true_gloss": "thursday",
+      "top1_gloss": "black",
+      "top1_confidence": 0.2840316593647003,
+      "top5_glosses": [
+        "black",
+        "thin",
+        "white",
+        "ugly",
+        "who"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.30120481927710846,
+      "processing_fps": 56.027608785627415,
+      "warning": null
+    },
+    {
+      "video_id": "61805",
+      "true_gloss": "visit",
+      "top1_gloss": "since",
+      "top1_confidence": 0.17964017391204834,
+      "top5_glosses": [
+        "since",
+        "draw",
+        "visit",
+        "law",
+        "inform"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4794520547945205,
+      "processing_fps": 57.49295888515159,
+      "warning": null
+    },
+    {
+      "video_id": "62100",
+      "true_gloss": "wait",
+      "top1_gloss": "wait",
+      "top1_confidence": 0.29652169346809387,
+      "top5_glosses": [
+        "wait",
+        "want",
+        "inform",
+        "now",
+        "give"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5277777777777778,
+      "processing_fps": 59.724923592567954,
+      "warning": null
+    },
+    {
+      "video_id": "62502",
+      "true_gloss": "water",
+      "top1_gloss": "restaurant",
+      "top1_confidence": 0.2849557101726532,
+      "top5_glosses": [
+        "restaurant",
+        "water",
+        "mother",
+        "brown",
+        "father"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5869565217391305,
+      "processing_fps": 53.88255114903383,
+      "warning": null
+    },
+    {
+      "video_id": "63326",
+      "true_gloss": "wife",
+      "top1_gloss": "wife",
+      "top1_confidence": 0.20060741901397705,
+      "top5_glosses": [
+        "wife",
+        "husband",
+        "all",
+        "school",
+        "paper"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.31313131313131315,
+      "processing_fps": 62.70687727242504,
+      "warning": null
+    },
+    {
+      "video_id": "69545",
+      "true_gloss": "yellow",
+      "top1_gloss": "feel",
+      "top1_confidence": 0.34768131375312805,
+      "top5_glosses": [
+        "feel",
+        "fish",
+        "milk",
+        "yellow",
+        "please"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5846153846153846,
+      "processing_fps": 49.75025753413903,
+      "warning": null
+    },
+    {
+      "video_id": "04618",
+      "true_gloss": "backpack",
+      "top1_gloss": "country",
+      "top1_confidence": 0.5731226205825806,
+      "top5_glosses": [
+        "country",
+        "table",
+        "backpack",
+        "war",
+        "about"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7735849056603774,
+      "processing_fps": 43.32712420227112,
+      "warning": null
+    },
+    {
+      "video_id": "05086",
+      "true_gloss": "bar",
+      "top1_gloss": "theory",
+      "top1_confidence": 0.26008832454681396,
+      "top5_glosses": [
+        "theory",
+        "yesterday",
+        "south",
+        "bar",
+        "pizza"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5079365079365079,
+      "processing_fps": 36.51895945509366,
+      "warning": null
+    },
+    {
+      "video_id": "69251",
+      "true_gloss": "brother",
+      "top1_gloss": "last",
+      "top1_confidence": 0.12010590732097626,
+      "top5_glosses": [
+        "last",
+        "about",
+        "careful",
+        "letter",
+        "tomato"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.4675324675324675,
+      "processing_fps": 44.93798412270397,
+      "warning": null
+    },
+    {
+      "video_id": "69261",
+      "true_gloss": "cat",
+      "top1_gloss": "cat",
+      "top1_confidence": 0.269983172416687,
+      "top5_glosses": [
+        "cat",
+        "hair",
+        "your",
+        "drink",
+        "bed"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5522388059701493,
+      "processing_fps": 48.88551246408984,
+      "warning": null
+    },
+    {
+      "video_id": "10184",
+      "true_gloss": "check",
+      "top1_gloss": "headache",
+      "top1_confidence": 0.2629389762878418,
+      "top5_glosses": [
+        "headache",
+        "clock",
+        "chair",
+        "catch",
+        "salt"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5604395604395604,
+      "processing_fps": 59.83501972789272,
+      "warning": null
+    },
+    {
+      "video_id": "69270",
+      "true_gloss": "class",
+      "top1_gloss": "family",
+      "top1_confidence": 0.11814957857131958,
+      "top5_glosses": [
+        "family",
+        "inform",
+        "give",
+        "convince",
+        "book"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6666666666666666,
+      "processing_fps": 51.35261148373649,
+      "warning": null
+    },
+    {
+      "video_id": "14177",
+      "true_gloss": "cry",
+      "top1_gloss": "who",
+      "top1_confidence": 0.23459209501743317,
+      "top5_glosses": [
+        "who",
+        "because",
+        "red",
+        "restaurant",
+        "first"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6896551724137931,
+      "processing_fps": 49.98097276072705,
+      "warning": null
+    },
+    {
+      "video_id": "68034",
+      "true_gloss": "different",
+      "top1_gloss": "different",
+      "top1_confidence": 0.2834029495716095,
+      "top5_glosses": [
+        "different",
+        "test",
+        "divorce",
+        "glasses",
+        "catch"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5263157894736842,
+      "processing_fps": 55.0061693754136,
+      "warning": null
+    },
+    {
+      "video_id": "68038",
+      "true_gloss": "door",
+      "top1_gloss": "close",
+      "top1_confidence": 0.3072662949562073,
+      "top5_glosses": [
+        "close",
+        "door",
+        "finish",
+        "sunday",
+        "basketball"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8571428571428571,
+      "processing_fps": 45.542854561238975,
+      "warning": null
+    },
+    {
+      "video_id": "69353",
+      "true_gloss": "green",
+      "top1_gloss": "milk",
+      "top1_confidence": 0.27359724044799805,
+      "top5_glosses": [
+        "milk",
+        "dog",
+        "old",
+        "graduate",
+        "feel"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7619047619047619,
+      "processing_fps": 46.486656557741505,
+      "warning": null
+    },
+    {
+      "video_id": "68064",
+      "true_gloss": "hair",
+      "top1_gloss": "bed",
+      "top1_confidence": 0.26314279437065125,
+      "top5_glosses": [
+        "bed",
+        "hair",
+        "brown",
+        "soon",
+        "father"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7592592592592593,
+      "processing_fps": 43.944447057879685,
+      "warning": null
+    },
+    {
+      "video_id": "69360",
+      "true_gloss": "have",
+      "top1_gloss": "have",
+      "top1_confidence": 0.2877424955368042,
+      "top5_glosses": [
+        "have",
+        "tired",
+        "animal",
+        "crash",
+        "how"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4461538461538462,
+      "processing_fps": 56.13475588593428,
+      "warning": null
+    },
+    {
+      "video_id": "26834",
+      "true_gloss": "headache",
+      "top1_gloss": "cold",
+      "top1_confidence": 0.4876038432121277,
+      "top5_glosses": [
+        "cold",
+        "glasses",
+        "cry",
+        "rabbit",
+        "banana"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.671875,
+      "processing_fps": 40.96808611672677,
+      "warning": null
+    },
+    {
+      "video_id": "29647",
+      "true_gloss": "inform",
+      "top1_gloss": "want",
+      "top1_confidence": 0.18562108278274536,
+      "top5_glosses": [
+        "want",
+        "now",
+        "inform",
+        "book",
+        "many"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6363636363636364,
+      "processing_fps": 43.63763309487482,
+      "warning": null
+    },
+    {
+      "video_id": "31844",
+      "true_gloss": "knife",
+      "top1_gloss": "egg",
+      "top1_confidence": 0.1837262064218521,
+      "top5_glosses": [
+        "egg",
+        "hard",
+        "soon",
+        "delay",
+        "chair"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.8620689655172413,
+      "processing_fps": 40.5371139645121,
+      "warning": null
+    },
+    {
+      "video_id": "32377",
+      "true_gloss": "laugh",
+      "top1_gloss": "small",
+      "top1_confidence": 0.1491287648677826,
+      "top5_glosses": [
+        "small",
+        "always",
+        "with",
+        "secretary",
+        "far"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7254901960784313,
+      "processing_fps": 46.49348844968609,
+      "warning": null
+    },
+    {
+      "video_id": "32614",
+      "true_gloss": "learn",
+      "top1_gloss": "doctor",
+      "top1_confidence": 0.21688370406627655,
+      "top5_glosses": [
+        "doctor",
+        "pants",
+        "again",
+        "discuss",
+        "medicine"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.4716981132075472,
+      "processing_fps": 55.794691955926545,
+      "warning": null
+    },
+    {
+      "video_id": "37125",
+      "true_gloss": "movie",
+      "top1_gloss": "school",
+      "top1_confidence": 0.15960119664669037,
+      "top5_glosses": [
+        "school",
+        "arrive",
+        "paper",
+        "paint",
+        "bed"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.40789473684210525,
+      "processing_fps": 61.8724475066171,
+      "warning": null
+    },
+    {
+      "video_id": "45837",
+      "true_gloss": "rabbit",
+      "top1_gloss": "always",
+      "top1_confidence": 0.18909898400306702,
+      "top5_glosses": [
+        "always",
+        "laugh",
+        "paint",
+        "halloween",
+        "many"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7093023255813954,
+      "processing_fps": 52.68749411478384,
+      "warning": null
+    },
+    {
+      "video_id": "68139",
+      "true_gloss": "read",
+      "top1_gloss": "kill",
+      "top1_confidence": 0.2798064649105072,
+      "top5_glosses": [
+        "kill",
+        "read",
+        "drop",
+        "ride",
+        "full"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.46153846153846156,
+      "processing_fps": 51.138583068726064,
+      "warning": null
+    },
+    {
+      "video_id": "69446",
+      "true_gloss": "red",
+      "top1_gloss": "who",
+      "top1_confidence": 0.18451113998889923,
+      "top5_glosses": [
+        "who",
+        "red",
+        "restaurant",
+        "forget",
+        "tell"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5925925925925926,
+      "processing_fps": 49.551235565164625,
+      "warning": null
+    },
+    {
+      "video_id": "48512",
+      "true_gloss": "room",
+      "top1_gloss": "before",
+      "top1_confidence": 0.0955728068947792,
+      "top5_glosses": [
+        "before",
+        "room",
+        "enjoy",
+        "feel",
+        "baby"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4117647058823529,
+      "processing_fps": 55.637241693110695,
+      "warning": null
+    },
+    {
+      "video_id": "48797",
+      "true_gloss": "run",
+      "top1_gloss": "since",
+      "top1_confidence": 0.23791860044002533,
+      "top5_glosses": [
+        "since",
+        "most",
+        "run",
+        "how",
+        "change"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.45054945054945056,
+      "processing_fps": 59.89910752315139,
+      "warning": null
+    },
+    {
+      "video_id": "51345",
+      "true_gloss": "show",
+      "top1_gloss": "show",
+      "top1_confidence": 0.7159546613693237,
+      "top5_glosses": [
+        "show",
+        "remember",
+        "example",
+        "later",
+        "hearing"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5617977528089888,
+      "processing_fps": 45.23597575496991,
+      "warning": null
+    },
+    {
+      "video_id": "69470",
+      "true_gloss": "sick",
+      "top1_gloss": "easy",
+      "top1_confidence": 0.3058105409145355,
+      "top5_glosses": [
+        "easy",
+        "tired",
+        "sandwich",
+        "have",
+        "dark"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.547945205479452,
+      "processing_fps": 52.54645898724371,
+      "warning": null
+    },
+    {
+      "video_id": "69481",
+      "true_gloss": "snow",
+      "top1_gloss": "snow",
+      "top1_confidence": 0.3325398564338684,
+      "top5_glosses": [
+        "snow",
+        "kill",
+        "example",
+        "later",
+        "sunday"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5142857142857142,
+      "processing_fps": 56.858487347455295,
+      "warning": null
+    },
+    {
+      "video_id": "69500",
+      "true_gloss": "take",
+      "top1_gloss": "need",
+      "top1_confidence": 0.25907739996910095,
+      "top5_glosses": [
+        "need",
+        "take",
+        "travel",
+        "russia",
+        "bar"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5054945054945055,
+      "processing_fps": 50.47703572207169,
+      "warning": null
+    },
+    {
+      "video_id": "57076",
+      "true_gloss": "tea",
+      "top1_gloss": "delay",
+      "top1_confidence": 0.16619335114955902,
+      "top5_glosses": [
+        "delay",
+        "decide",
+        "tea",
+        "join",
+        "stay"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6716417910447762,
+      "processing_fps": 41.776418097381196,
+      "warning": null
+    },
+    {
+      "video_id": "57047",
+      "true_gloss": "teacher",
+      "top1_gloss": "kiss",
+      "top1_confidence": 0.23485144972801208,
+      "top5_glosses": [
+        "kiss",
+        "teacher",
+        "beard",
+        "backpack",
+        "house"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.3867924528301887,
+      "processing_fps": 56.4977081390789,
+      "warning": null
+    },
+    {
+      "video_id": "62740",
+      "true_gloss": "week",
+      "top1_gloss": "week",
+      "top1_confidence": 0.1724538803100586,
+      "top5_glosses": [
+        "week",
+        "humble",
+        "write",
+        "pencil",
+        "banana"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4594594594594595,
+      "processing_fps": 59.507822061561725,
+      "warning": null
+    },
+    {
+      "video_id": "63283",
+      "true_gloss": "why",
+      "top1_gloss": "home",
+      "top1_confidence": 0.3733009994029999,
+      "top5_glosses": [
+        "home",
+        "forget",
+        "eat",
+        "know",
+        "why"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7872340425531915,
+      "processing_fps": 41.12397601357818,
+      "warning": null
+    },
+    {
+      "video_id": "69539",
+      "true_gloss": "with",
+      "top1_gloss": "small",
+      "top1_confidence": 0.5758556723594666,
+      "top5_glosses": [
+        "small",
+        "with",
+        "play",
+        "person",
+        "most"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5280898876404494,
+      "processing_fps": 52.11466068553145,
+      "warning": null
+    },
+    {
+      "video_id": "69544",
+      "true_gloss": "write",
+      "top1_gloss": "pants",
+      "top1_confidence": 0.3280535340309143,
+      "top5_glosses": [
+        "pants",
+        "doctor",
+        "again",
+        "bar",
+        "medicine"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7469879518072289,
+      "processing_fps": 50.79634905279803,
+      "warning": null
+    },
+    {
+      "video_id": "64307",
+      "true_gloss": "yesterday",
+      "top1_gloss": "cough",
+      "top1_confidence": 0.16195298731327057,
+      "top5_glosses": [
+        "cough",
+        "apple",
+        "cow",
+        "yesterday",
+        "corn"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7454545454545455,
+      "processing_fps": 40.83100448185625,
+      "warning": null
+    },
+    {
+      "video_id": "01467",
+      "true_gloss": "again",
+      "top1_gloss": "person",
+      "top1_confidence": 0.17364898324012756,
+      "top5_glosses": [
+        "person",
+        "doctor",
+        "graduate",
+        "pants",
+        "play"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 1.0,
+      "processing_fps": 46.61128210517775,
+      "warning": null
+    },
+    {
+      "video_id": "69219",
+      "true_gloss": "bad",
+      "top1_gloss": "hot",
+      "top1_confidence": 0.35690149664878845,
+      "top5_glosses": [
+        "hot",
+        "bad",
+        "give",
+        "baby",
+        "woman"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5555555555555556,
+      "processing_fps": 46.75873634977675,
+      "warning": null
+    },
+    {
+      "video_id": "69221",
+      "true_gloss": "ball",
+      "top1_gloss": "ball",
+      "top1_confidence": 0.3702283501625061,
+      "top5_glosses": [
+        "ball",
+        "champion",
+        "city",
+        "football",
+        "president"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8404255319148937,
+      "processing_fps": 49.36423590520851,
+      "warning": null
+    },
+    {
+      "video_id": "05299",
+      "true_gloss": "bathroom",
+      "top1_gloss": "bathroom",
+      "top1_confidence": 0.32373595237731934,
+      "top5_glosses": [
+        "bathroom",
+        "theory",
+        "pizza",
+        "south",
+        "bar"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4823529411764706,
+      "processing_fps": 49.81145485316701,
+      "warning": null
+    },
+    {
+      "video_id": "06555",
+      "true_gloss": "blanket",
+      "top1_gloss": "blanket",
+      "top1_confidence": 0.248773455619812,
+      "top5_glosses": [
+        "blanket",
+        "time",
+        "chair",
+        "ride",
+        "learn"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5,
+      "processing_fps": 62.983729293203616,
+      "warning": null
+    },
+    {
+      "video_id": "69255",
+      "true_gloss": "buy",
+      "top1_gloss": "pants",
+      "top1_confidence": 0.552233874797821,
+      "top5_glosses": [
+        "pants",
+        "again",
+        "doctor",
+        "mean",
+        "bake"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7444444444444445,
+      "processing_fps": 43.76794120808578,
+      "warning": null
+    },
+    {
+      "video_id": "08691",
+      "true_gloss": "call",
+      "top1_gloss": "headache",
+      "top1_confidence": 0.31836339831352234,
+      "top5_glosses": [
+        "headache",
+        "chair",
+        "clock",
+        "train",
+        "tomato"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.49504950495049505,
+      "processing_fps": 62.85880474798684,
+      "warning": null
+    },
+    {
+      "video_id": "11560",
+      "true_gloss": "coffee",
+      "top1_gloss": "trade",
+      "top1_confidence": 0.27892324328422546,
+      "top5_glosses": [
+        "trade",
+        "pull",
+        "party",
+        "careful",
+        "knife"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.4056603773584906,
+      "processing_fps": 62.705089268653424,
+      "warning": null
+    },
+    {
+      "video_id": "11628",
+      "true_gloss": "cold",
+      "top1_gloss": "friend",
+      "top1_confidence": 0.3895626962184906,
+      "top5_glosses": [
+        "friend",
+        "year",
+        "cry",
+        "jacket",
+        "banana"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5955056179775281,
+      "processing_fps": 58.50741920097806,
+      "warning": null
+    },
+    {
+      "video_id": "11711",
+      "true_gloss": "college",
+      "top1_gloss": "school",
+      "top1_confidence": 0.3521680235862732,
+      "top5_glosses": [
+        "school",
+        "paper",
+        "student",
+        "center",
+        "cheese"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5638297872340425,
+      "processing_fps": 57.15414204613917,
+      "warning": null
+    },
+    {
+      "video_id": "13269",
+      "true_gloss": "copy",
+      "top1_gloss": "hour",
+      "top1_confidence": 0.13789154589176178,
+      "top5_glosses": [
+        "hour",
+        "flower",
+        "draw",
+        "class",
+        "kiss"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6455696202531646,
+      "processing_fps": 55.62358687962686,
+      "warning": null
+    },
+    {
+      "video_id": "14453",
+      "true_gloss": "cute",
+      "top1_gloss": "candy",
+      "top1_confidence": 0.17466403543949127,
+      "top5_glosses": [
+        "candy",
+        "red",
+        "who",
+        "far",
+        "pink"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5657894736842105,
+      "processing_fps": 49.93361457313675,
+      "warning": null
+    },
+    {
+      "video_id": "14749",
+      "true_gloss": "daughter",
+      "top1_gloss": "shirt",
+      "top1_confidence": 0.26663604378700256,
+      "top5_glosses": [
+        "shirt",
+        "white",
+        "please",
+        "daughter",
+        "like"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7236842105263158,
+      "processing_fps": 51.4826495005368,
+      "warning": null
+    },
+    {
+      "video_id": "20066",
+      "true_gloss": "example",
+      "top1_gloss": "give",
+      "top1_confidence": 0.28881487250328064,
+      "top5_glosses": [
+        "give",
+        "milk",
+        "buy",
+        "woman",
+        "thin"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5384615384615384,
+      "processing_fps": 59.41440974904657,
+      "warning": null
+    },
+    {
+      "video_id": "21070",
+      "true_gloss": "far",
+      "top1_gloss": "who",
+      "top1_confidence": 0.28071972727775574,
+      "top5_glosses": [
+        "who",
+        "far",
+        "pink",
+        "fault",
+        "red"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6911764705882353,
+      "processing_fps": 41.83974528446297,
+      "warning": null
+    },
+    {
+      "video_id": "22086",
+      "true_gloss": "first",
+      "top1_gloss": "last",
+      "top1_confidence": 0.16228480637073517,
+      "top5_glosses": [
+        "last",
+        "brother",
+        "match",
+        "run",
+        "letter"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6557377049180327,
+      "processing_fps": 41.56985773683207,
+      "warning": null
+    },
+    {
+      "video_id": "23570",
+      "true_gloss": "friend",
+      "top1_gloss": "change",
+      "top1_confidence": 0.11468497663736343,
+      "top5_glosses": [
+        "change",
+        "week",
+        "office",
+        "pull",
+        "wife"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.411214953271028,
+      "processing_fps": 59.0136611116678,
+      "warning": null
+    },
+    {
+      "video_id": "69347",
+      "true_gloss": "good",
+      "top1_gloss": "feel",
+      "top1_confidence": 0.20171009004116058,
+      "top5_glosses": [
+        "feel",
+        "color",
+        "good",
+        "wrong",
+        "please"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.58,
+      "processing_fps": 47.363649288386945,
+      "warning": null
+    },
+    {
+      "video_id": "26526",
+      "true_gloss": "happy",
+      "top1_gloss": "how",
+      "top1_confidence": 0.18067072331905365,
+      "top5_glosses": [
+        "how",
+        "baby",
+        "have",
+        "animal",
+        "some"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6625,
+      "processing_fps": 54.02090055137071,
+      "warning": null
+    },
+    {
+      "video_id": "69366",
+      "true_gloss": "home",
+      "top1_gloss": "white",
+      "top1_confidence": 0.10326738655567169,
+      "top5_glosses": [
+        "white",
+        "home",
+        "hot",
+        "shirt",
+        "hat"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5230769230769231,
+      "processing_fps": 50.77781059599246,
+      "warning": null
+    },
+    {
+      "video_id": "31907",
+      "true_gloss": "know",
+      "top1_gloss": "why",
+      "top1_confidence": 0.24831490218639374,
+      "top5_glosses": [
+        "why",
+        "eat",
+        "home",
+        "before",
+        "hair"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.3584905660377358,
+      "processing_fps": 58.641752994247035,
+      "warning": null
+    },
+    {
+      "video_id": "32302",
+      "true_gloss": "late",
+      "top1_gloss": "bad",
+      "top1_confidence": 0.5078038573265076,
+      "top5_glosses": [
+        "bad",
+        "hot",
+        "drink",
+        "man",
+        "christmas"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7017543859649122,
+      "processing_fps": 34.615343973765796,
+      "warning": null
+    },
+    {
+      "video_id": "32659",
+      "true_gloss": "leave",
+      "top1_gloss": "east",
+      "top1_confidence": 0.2214086949825287,
+      "top5_glosses": [
+        "east",
+        "cow",
+        "south",
+        "yesterday",
+        "bird"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.65625,
+      "processing_fps": 39.201715859390255,
+      "warning": null
+    },
+    {
+      "video_id": "33472",
+      "true_gloss": "list",
+      "top1_gloss": "easy",
+      "top1_confidence": 0.1549919843673706,
+      "top5_glosses": [
+        "easy",
+        "book",
+        "sandwich",
+        "some",
+        "since"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6896551724137931,
+      "processing_fps": 49.627118516489844,
+      "warning": null
+    },
+    {
+      "video_id": "69405",
+      "true_gloss": "name",
+      "top1_gloss": "music",
+      "top1_confidence": 0.3724038302898407,
+      "top5_glosses": [
+        "music",
+        "trade",
+        "make",
+        "egg",
+        "coffee"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6081081081081081,
+      "processing_fps": 56.17766840558981,
+      "warning": null
+    },
+    {
+      "video_id": "69419",
+      "true_gloss": "old",
+      "top1_gloss": "purple",
+      "top1_confidence": 0.2357461154460907,
+      "top5_glosses": [
+        "purple",
+        "green",
+        "hot",
+        "like",
+        "old"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5285714285714286,
+      "processing_fps": 51.281108310485585,
+      "warning": null
+    },
+    {
+      "video_id": "68129",
+      "true_gloss": "person",
+      "top1_gloss": "test",
+      "top1_confidence": 0.2760026752948761,
+      "top5_glosses": [
+        "test",
+        "but",
+        "hurry",
+        "different",
+        "go"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6111111111111112,
+      "processing_fps": 41.98661373427119,
+      "warning": null
+    },
+    {
+      "video_id": "43522",
+      "true_gloss": "police",
+      "top1_gloss": "black",
+      "top1_confidence": 0.20725545287132263,
+      "top5_glosses": [
+        "black",
+        "thanksgiving",
+        "clock",
+        "cough",
+        "full"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.3333333333333333,
+      "processing_fps": 65.28792229716339,
+      "warning": null
+    },
+    {
+      "video_id": "44683",
+      "true_gloss": "problem",
+      "top1_gloss": "sign",
+      "top1_confidence": 0.4125863313674927,
+      "top5_glosses": [
+        "sign",
+        "problem",
+        "argue",
+        "year",
+        "day"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7241379310344828,
+      "processing_fps": 41.369259729952105,
+      "warning": null
+    },
+    {
+      "video_id": "47175",
+      "true_gloss": "remember",
+      "top1_gloss": "pull",
+      "top1_confidence": 0.17948217689990997,
+      "top5_glosses": [
+        "pull",
+        "country",
+        "study",
+        "remember",
+        "about"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.34444444444444444,
+      "processing_fps": 66.80350498733867,
+      "warning": null
+    },
+    {
+      "video_id": "50849",
+      "true_gloss": "share",
+      "top1_gloss": "how",
+      "top1_confidence": 0.100699283182621,
+      "top5_glosses": [
+        "how",
+        "some",
+        "study",
+        "pull",
+        "convince"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.8333333333333334,
+      "processing_fps": 42.90696090396594,
+      "warning": null
+    },
+    {
+      "video_id": "53293",
+      "true_gloss": "soon",
+      "top1_gloss": "hat",
+      "top1_confidence": 0.11467397958040237,
+      "top5_glosses": [
+        "hat",
+        "bad",
+        "hot",
+        "thin",
+        "white"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.34615384615384615,
+      "processing_fps": 56.786305705699895,
+      "warning": null
+    },
+    {
+      "video_id": "54554",
+      "true_gloss": "stay",
+      "top1_gloss": "yes",
+      "top1_confidence": 0.22971177101135254,
+      "top5_glosses": [
+        "yes",
+        "same",
+        "stay",
+        "bar",
+        "south"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5520833333333334,
+      "processing_fps": 56.11342955660767,
+      "warning": null
+    },
+    {
+      "video_id": "55770",
+      "true_gloss": "sunday",
+      "top1_gloss": "sunday",
+      "top1_confidence": 0.47055715322494507,
+      "top5_glosses": [
+        "sunday",
+        "door",
+        "close",
+        "finish",
+        "teacher"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5576923076923077,
+      "processing_fps": 42.6821040179346,
+      "warning": null
+    },
+    {
+      "video_id": "57531",
+      "true_gloss": "test",
+      "top1_gloss": "sunday",
+      "top1_confidence": 0.1726912260055542,
+      "top5_glosses": [
+        "sunday",
+        "hurry",
+        "decide",
+        "catch",
+        "dark"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7213114754098361,
+      "processing_fps": 54.743585532798605,
+      "warning": null
+    },
+    {
+      "video_id": "58591",
+      "true_gloss": "tired",
+      "top1_gloss": "tired",
+      "top1_confidence": 0.31875747442245483,
+      "top5_glosses": [
+        "tired",
+        "sandwich",
+        "dark",
+        "fat",
+        "cool"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5421686746987951,
+      "processing_fps": 58.86070635045813,
+      "warning": null
+    },
+    {
+      "video_id": "59205",
+      "true_gloss": "trade",
+      "top1_gloss": "problem",
+      "top1_confidence": 0.34716156125068665,
+      "top5_glosses": [
+        "problem",
+        "day",
+        "sign",
+        "country",
+        "argue"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6568627450980392,
+      "processing_fps": 60.209305253439595,
+      "warning": null
+    },
+    {
+      "video_id": "59496",
+      "true_gloss": "travel",
+      "top1_gloss": "hear",
+      "top1_confidence": 0.11582492291927338,
+      "top5_glosses": [
+        "hear",
+        "no",
+        "drink",
+        "bird",
+        "deaf"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.3106796116504854,
+      "processing_fps": 60.334252933077536,
+      "warning": null
+    },
+    {
+      "video_id": "68184",
+      "true_gloss": "window",
+      "top1_gloss": "share",
+      "top1_confidence": 0.38369113206863403,
+      "top5_glosses": [
+        "share",
+        "window",
+        "meat",
+        "match",
+        "son"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.9454545454545454,
+      "processing_fps": 46.109877322086646,
+      "warning": null
+    },
+    {
+      "video_id": "69547",
+      "true_gloss": "you",
+      "top1_gloss": "take",
+      "top1_confidence": 0.28826069831848145,
+      "top5_glosses": [
+        "take",
+        "yes",
+        "need",
+        "like",
+        "russia"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5970149253731343,
+      "processing_fps": 45.41673309743215,
+      "warning": null
+    },
+    {
+      "video_id": "00415",
+      "true_gloss": "about",
+      "top1_gloss": "about",
+      "top1_confidence": 0.1204017698764801,
+      "top5_glosses": [
+        "about",
+        "friend",
+        "change",
+        "office",
+        "tomato"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7368421052631579,
+      "processing_fps": 42.41563279479711,
+      "warning": null
+    },
+    {
+      "video_id": "03120",
+      "true_gloss": "approve",
+      "top1_gloss": "christmas",
+      "top1_confidence": 0.20278245210647583,
+      "top5_glosses": [
+        "christmas",
+        "hot",
+        "cheese",
+        "bad",
+        "old"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.26229508196721313,
+      "processing_fps": 66.8253897477575,
+      "warning": null
+    },
+    {
+      "video_id": "03435",
+      "true_gloss": "arrive",
+      "top1_gloss": "again",
+      "top1_confidence": 0.09657866507768631,
+      "top5_glosses": [
+        "again",
+        "discuss",
+        "help",
+        "paper",
+        "what"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.37037037037037035,
+      "processing_fps": 62.16462043461119,
+      "warning": null
+    },
+    {
+      "video_id": "04797",
+      "true_gloss": "balance",
+      "top1_gloss": "balance",
+      "top1_confidence": 0.24281486868858337,
+      "top5_glosses": [
+        "balance",
+        "banana",
+        "hope",
+        "more",
+        "teach"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8409090909090909,
+      "processing_fps": 38.740780243984744,
+      "warning": null
+    },
+    {
+      "video_id": "04897",
+      "true_gloss": "banana",
+      "top1_gloss": "banana",
+      "top1_confidence": 0.20449790358543396,
+      "top5_glosses": [
+        "banana",
+        "cry",
+        "friend",
+        "headache",
+        "cold"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7215189873417721,
+      "processing_fps": 42.15656328617475,
+      "warning": null
+    },
+    {
+      "video_id": "05468",
+      "true_gloss": "beard",
+      "top1_gloss": "kiss",
+      "top1_confidence": 0.3904078006744385,
+      "top5_glosses": [
+        "kiss",
+        "many",
+        "light",
+        "halloween",
+        "inform"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6805555555555556,
+      "processing_fps": 52.57398967507716,
+      "warning": null
+    },
+    {
+      "video_id": "05601",
+      "true_gloss": "because",
+      "top1_gloss": "hearing",
+      "top1_confidence": 0.6378504037857056,
+      "top5_glosses": [
+        "hearing",
+        "apple",
+        "police",
+        "purple",
+        "russia"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6372549019607843,
+      "processing_fps": 54.04102922129295,
+      "warning": null
+    },
+    {
+      "video_id": "69245",
+      "true_gloss": "boy",
+      "top1_gloss": "boy",
+      "top1_confidence": 0.33204036951065063,
+      "top5_glosses": [
+        "boy",
+        "cousin",
+        "bed",
+        "hat",
+        "tall"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6111111111111112,
+      "processing_fps": 49.23802447430754,
+      "warning": null
+    },
+    {
+      "video_id": "08370",
+      "true_gloss": "business",
+      "top1_gloss": "disappear",
+      "top1_confidence": 0.13155397772789001,
+      "top5_glosses": [
+        "disappear",
+        "bed",
+        "computer",
+        "paint",
+        "movie"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5428571428571428,
+      "processing_fps": 63.1065250761653,
+      "warning": null
+    },
+    {
+      "video_id": "09182",
+      "true_gloss": "careful",
+      "top1_gloss": "egg",
+      "top1_confidence": 0.2514733672142029,
+      "top5_glosses": [
+        "egg",
+        "name",
+        "day",
+        "hard",
+        "soon"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5630252100840336,
+      "processing_fps": 61.46352292307055,
+      "warning": null
+    },
+    {
+      "video_id": "09723",
+      "true_gloss": "center",
+      "top1_gloss": "center",
+      "top1_confidence": 0.20631659030914307,
+      "top5_glosses": [
+        "center",
+        "student",
+        "learn",
+        "jump",
+        "school"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7777777777777778,
+      "processing_fps": 54.482647909090176,
+      "warning": null
+    },
+    {
+      "video_id": "10107",
+      "true_gloss": "chat",
+      "top1_gloss": "delicious",
+      "top1_confidence": 0.21557866036891937,
+      "top5_glosses": [
+        "delicious",
+        "chat",
+        "paper",
+        "bad",
+        "finish"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5841584158415841,
+      "processing_fps": 60.28611551700844,
+      "warning": null
+    },
+    {
+      "video_id": "10464",
+      "true_gloss": "children",
+      "top1_gloss": "children",
+      "top1_confidence": 0.6239677667617798,
+      "top5_glosses": [
+        "children",
+        "short",
+        "drop",
+        "decide",
+        "bad"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5625,
+      "processing_fps": 57.5579009997779,
+      "warning": null
+    },
+    {
+      "video_id": "10705",
+      "true_gloss": "christmas",
+      "top1_gloss": "disappear",
+      "top1_confidence": 0.3042600452899933,
+      "top5_glosses": [
+        "disappear",
+        "christmas",
+        "computer",
+        "paint",
+        "bed"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6428571428571429,
+      "processing_fps": 52.83401997669393,
+      "warning": null
+    },
+    {
+      "video_id": "11200",
+      "true_gloss": "clock",
+      "top1_gloss": "headache",
+      "top1_confidence": 0.15951699018478394,
+      "top5_glosses": [
+        "headache",
+        "clock",
+        "champion",
+        "tomato",
+        "glasses"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6717557251908397,
+      "processing_fps": 56.94267476613827,
+      "warning": null
+    },
+    {
+      "video_id": "11254",
+      "true_gloss": "close",
+      "top1_gloss": "clothes",
+      "top1_confidence": 0.2223450392484665,
+      "top5_glosses": [
+        "clothes",
+        "dress",
+        "party",
+        "cheat",
+        "dance"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6611570247933884,
+      "processing_fps": 59.248334497198826,
+      "warning": null
+    },
+    {
+      "video_id": "13134",
+      "true_gloss": "convince",
+      "top1_gloss": "more",
+      "top1_confidence": 0.0769820287823677,
+      "top5_glosses": [
+        "more",
+        "banana",
+        "balance",
+        "office",
+        "environment"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7083333333333334,
+      "processing_fps": 51.7298460513753,
+      "warning": null
+    },
+    {
+      "video_id": "13546",
+      "true_gloss": "country",
+      "top1_gloss": "tired",
+      "top1_confidence": 0.16341374814510345,
+      "top5_glosses": [
+        "tired",
+        "table",
+        "country",
+        "animal",
+        "son"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5294117647058824,
+      "processing_fps": 62.83834134444766,
+      "warning": null
+    },
+    {
+      "video_id": "69284",
+      "true_gloss": "crash",
+      "top1_gloss": "doctor",
+      "top1_confidence": 0.17176058888435364,
+      "top5_glosses": [
+        "doctor",
+        "graduate",
+        "pants",
+        "approve",
+        "fish"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6666666666666666,
+      "processing_fps": 47.208840264369165,
+      "warning": null
+    },
+    {
+      "video_id": "69291",
+      "true_gloss": "day",
+      "top1_gloss": "day",
+      "top1_confidence": 0.4220815896987915,
+      "top5_glosses": [
+        "day",
+        "fault",
+        "make",
+        "music",
+        "first"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7619047619047619,
+      "processing_fps": 48.35312703106995,
+      "warning": null
+    },
+    {
+      "video_id": "16587",
+      "true_gloss": "discuss",
+      "top1_gloss": "pull",
+      "top1_confidence": 0.07622123509645462,
+      "top5_glosses": [
+        "pull",
+        "convince",
+        "help",
+        "some",
+        "money"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6043956043956044,
+      "processing_fps": 50.52556863049047,
+      "warning": null
+    },
+    {
+      "video_id": "68040",
+      "true_gloss": "dress",
+      "top1_gloss": "since",
+      "top1_confidence": 0.1134490966796875,
+      "top5_glosses": [
+        "since",
+        "buy",
+        "hurry",
+        "convince",
+        "draw"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.2631578947368421,
+      "processing_fps": 51.99837272440496,
+      "warning": null
+    },
+    {
+      "video_id": "17758",
+      "true_gloss": "drive",
+      "top1_gloss": "drive",
+      "top1_confidence": 0.27677276730537415,
+      "top5_glosses": [
+        "drive",
+        "cold",
+        "cry",
+        "since",
+        "meet"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7692307692307693,
+      "processing_fps": 39.85764810289367,
+      "warning": null
+    },
+    {
+      "video_id": "17821",
+      "true_gloss": "drop",
+      "top1_gloss": "drop",
+      "top1_confidence": 0.5336582660675049,
+      "top5_glosses": [
+        "drop",
+        "can",
+        "same",
+        "yes",
+        "go"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7068965517241379,
+      "processing_fps": 44.8470610826032,
+      "warning": null
+    },
+    {
+      "video_id": "21233",
+      "true_gloss": "fat",
+      "top1_gloss": "pants",
+      "top1_confidence": 0.15959787368774414,
+      "top5_glosses": [
+        "pants",
+        "play",
+        "fat",
+        "party",
+        "fish"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5393258426966292,
+      "processing_fps": 43.5252562387764,
+      "warning": null
+    },
+    {
+      "video_id": "69319",
+      "true_gloss": "feel",
+      "top1_gloss": "please",
+      "top1_confidence": 0.47695785760879517,
+      "top5_glosses": [
+        "please",
+        "fish",
+        "feel",
+        "improve",
+        "pizza"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.989247311827957,
+      "processing_fps": 42.71723112973005,
+      "warning": null
+    },
+    {
+      "video_id": "69331",
+      "true_gloss": "football",
+      "top1_gloss": "football",
+      "top1_confidence": 0.7108888626098633,
+      "top5_glosses": [
+        "football",
+        "champion",
+        "city",
+        "war",
+        "friend"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4567901234567901,
+      "processing_fps": 58.5446790220093,
+      "warning": null
+    },
+    {
+      "video_id": "23947",
+      "true_gloss": "future",
+      "top1_gloss": "future",
+      "top1_confidence": 0.4793267250061035,
+      "top5_glosses": [
+        "future",
+        "bed",
+        "delicious",
+        "hair",
+        "blue"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.873015873015873,
+      "processing_fps": 41.913892099870644,
+      "warning": null
+    },
+    {
+      "video_id": "24026",
+      "true_gloss": "game",
+      "top1_gloss": "game",
+      "top1_confidence": 0.3557562828063965,
+      "top5_glosses": [
+        "game",
+        "jacket",
+        "have",
+        "animal",
+        "bath"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.47368421052631576,
+      "processing_fps": 58.82378801807985,
+      "warning": null
+    },
+    {
+      "video_id": "69342",
+      "true_gloss": "girl",
+      "top1_gloss": "girl",
+      "top1_confidence": 0.1590045541524887,
+      "top5_glosses": [
+        "girl",
+        "pizza",
+        "green",
+        "russia",
+        "thin"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5,
+      "processing_fps": 54.18136244644738,
+      "warning": null
+    },
+    {
+      "video_id": "25243",
+      "true_gloss": "government",
+      "top1_gloss": "ugly",
+      "top1_confidence": 0.27603062987327576,
+      "top5_glosses": [
+        "ugly",
+        "who",
+        "first",
+        "government",
+        "cool"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5412844036697247,
+      "processing_fps": 37.89416230008317,
+      "warning": null
+    },
+    {
+      "video_id": "26942",
+      "true_gloss": "hear",
+      "top1_gloss": "red",
+      "top1_confidence": 0.15463930368423462,
+      "top5_glosses": [
+        "red",
+        "always",
+        "far",
+        "pink",
+        "candy"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7761194029850746,
+      "processing_fps": 36.164069582618964,
+      "warning": null
+    },
+    {
+      "video_id": "69365",
+      "true_gloss": "here",
+      "top1_gloss": "pants",
+      "top1_confidence": 0.41172221302986145,
+      "top5_glosses": [
+        "pants",
+        "again",
+        "bake",
+        "bowling",
+        "mean"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.8111111111111111,
+      "processing_fps": 49.226641261259296,
+      "warning": null
+    },
+    {
+      "video_id": "27926",
+      "true_gloss": "hope",
+      "top1_gloss": "teach",
+      "top1_confidence": 0.19330976903438568,
+      "top5_glosses": [
+        "teach",
+        "president",
+        "balance",
+        "war",
+        "more"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.84,
+      "processing_fps": 50.816192749576565,
+      "warning": null
+    },
+    {
+      "video_id": "69369",
+      "true_gloss": "house",
+      "top1_gloss": "snow",
+      "top1_confidence": 0.28041547536849976,
+      "top5_glosses": [
+        "snow",
+        "decide",
+        "children",
+        "environment",
+        "hurry"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6461538461538462,
+      "processing_fps": 50.34819650892023,
+      "warning": null
+    },
+    {
+      "video_id": "28464",
+      "true_gloss": "husband",
+      "top1_gloss": "husband",
+      "top1_confidence": 0.13871367275714874,
+      "top5_glosses": [
+        "husband",
+        "wife",
+        "dark",
+        "class",
+        "center"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5402298850574713,
+      "processing_fps": 51.23562060536343,
+      "warning": null
+    },
+    {
+      "video_id": "30155",
+      "true_gloss": "interest",
+      "top1_gloss": "cheat",
+      "top1_confidence": 0.22030730545520782,
+      "top5_glosses": [
+        "cheat",
+        "time",
+        "day",
+        "fault",
+        "blanket"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6338028169014085,
+      "processing_fps": 42.04462913010569,
+      "warning": null
+    },
+    {
+      "video_id": "31152",
+      "true_gloss": "join",
+      "top1_gloss": "remember",
+      "top1_confidence": 0.12488897889852524,
+      "top5_glosses": [
+        "remember",
+        "letter",
+        "ride",
+        "environment",
+        "about"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6461538461538462,
+      "processing_fps": 55.019794428829634,
+      "warning": null
+    },
+    {
+      "video_id": "68090",
+      "true_gloss": "light",
+      "top1_gloss": "color",
+      "top1_confidence": 0.12282799929380417,
+      "top5_glosses": [
+        "color",
+        "candy",
+        "eat",
+        "back",
+        "pink"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.75,
+      "processing_fps": 43.663215720373145,
+      "warning": null
+    },
+    {
+      "video_id": "34575",
+      "true_gloss": "make",
+      "top1_gloss": "coffee",
+      "top1_confidence": 0.20601199567317963,
+      "top5_glosses": [
+        "coffee",
+        "careful",
+        "egg",
+        "tomato",
+        "last"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6086956521739131,
+      "processing_fps": 57.85118077117968,
+      "warning": null
+    },
+    {
+      "video_id": "35289",
+      "true_gloss": "mean",
+      "top1_gloss": "mean",
+      "top1_confidence": 0.061393044888973236,
+      "top5_glosses": [
+        "mean",
+        "study",
+        "most",
+        "match",
+        "play"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6630434782608695,
+      "processing_fps": 42.41581290987132,
+      "warning": null
+    },
+    {
+      "video_id": "69401",
+      "true_gloss": "more",
+      "top1_gloss": "more",
+      "top1_confidence": 0.24707432091236115,
+      "top5_glosses": [
+        "more",
+        "balance",
+        "teacher",
+        "kiss",
+        "internet"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7073170731707317,
+      "processing_fps": 49.65681388689795,
+      "warning": null
+    },
+    {
+      "video_id": "36915",
+      "true_gloss": "most",
+      "top1_gloss": "brother",
+      "top1_confidence": 0.2816866636276245,
+      "top5_glosses": [
+        "brother",
+        "make",
+        "movie",
+        "far",
+        "run"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.75,
+      "processing_fps": 39.88665210580633,
+      "warning": null
+    },
+    {
+      "video_id": "37363",
+      "true_gloss": "music",
+      "top1_gloss": "football",
+      "top1_confidence": 0.21305029094219208,
+      "top5_glosses": [
+        "football",
+        "name",
+        "fine",
+        "meat",
+        "soon"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.375,
+      "processing_fps": 63.02418395456561,
+      "warning": null
+    },
+    {
+      "video_id": "69407",
+      "true_gloss": "new",
+      "top1_gloss": "new",
+      "top1_confidence": 0.49507930874824524,
+      "top5_glosses": [
+        "new",
+        "arrive",
+        "easy",
+        "cook",
+        "paper"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5714285714285714,
+      "processing_fps": 54.59833693428201,
+      "warning": null
+    },
+    {
+      "video_id": "69412",
+      "true_gloss": "none",
+      "top1_gloss": "none",
+      "top1_confidence": 0.46654242277145386,
+      "top5_glosses": [
+        "none",
+        "teacher",
+        "balance",
+        "sunday",
+        "teach"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7666666666666667,
+      "processing_fps": 48.77196262409907,
+      "warning": null
+    },
+    {
+      "video_id": "39457",
+      "true_gloss": "office",
+      "top1_gloss": "pull",
+      "top1_confidence": 0.14698739349842072,
+      "top5_glosses": [
+        "pull",
+        "buy",
+        "trade",
+        "baby",
+        "dress"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6716417910447762,
+      "processing_fps": 45.83930954729047,
+      "warning": null
+    },
+    {
+      "video_id": "40169",
+      "true_gloss": "order",
+      "top1_gloss": "hearing",
+      "top1_confidence": 0.22521980106830597,
+      "top5_glosses": [
+        "hearing",
+        "black",
+        "purple",
+        "argue",
+        "green"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6557377049180327,
+      "processing_fps": 50.613720400924336,
+      "warning": null
+    },
+    {
+      "video_id": "68126",
+      "true_gloss": "pants",
+      "top1_gloss": "doctor",
+      "top1_confidence": 0.2509686052799225,
+      "top5_glosses": [
+        "doctor",
+        "russia",
+        "pants",
+        "party",
+        "walk"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6904761904761905,
+      "processing_fps": 52.18940778685163,
+      "warning": null
+    },
+    {
+      "video_id": "41316",
+      "true_gloss": "party",
+      "top1_gloss": "play",
+      "top1_confidence": 0.47283467650413513,
+      "top5_glosses": [
+        "play",
+        "most",
+        "far",
+        "behind",
+        "brother"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.8679245283018868,
+      "processing_fps": 51.2714695644204,
+      "warning": null
+    },
+    {
+      "video_id": "41446",
+      "true_gloss": "past",
+      "top1_gloss": "man",
+      "top1_confidence": 0.11410641670227051,
+      "top5_glosses": [
+        "man",
+        "full",
+        "woman",
+        "your",
+        "fine"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5040650406504065,
+      "processing_fps": 55.32603248659534,
+      "warning": null
+    },
+    {
+      "video_id": "41822",
+      "true_gloss": "pencil",
+      "top1_gloss": "pencil",
+      "top1_confidence": 0.4314248859882355,
+      "top5_glosses": [
+        "pencil",
+        "write",
+        "again",
+        "discuss",
+        "school"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5903614457831325,
+      "processing_fps": 56.58448032286566,
+      "warning": null
+    },
+    {
+      "video_id": "43056",
+      "true_gloss": "plan",
+      "top1_gloss": "plan",
+      "top1_confidence": 0.17189501225948334,
+      "top5_glosses": [
+        "plan",
+        "office",
+        "convince",
+        "order",
+        "inform"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.47297297297297297,
+      "processing_fps": 61.570380853669576,
+      "warning": null
+    },
+    {
+      "video_id": "69434",
+      "true_gloss": "please",
+      "top1_gloss": "please",
+      "top1_confidence": 0.5338543653488159,
+      "top5_glosses": [
+        "please",
+        "heart",
+        "fish",
+        "feel",
+        "happy"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8372093023255814,
+      "processing_fps": 47.55529035195721,
+      "warning": null
+    },
+    {
+      "video_id": "44083",
+      "true_gloss": "practice",
+      "top1_gloss": "work",
+      "top1_confidence": 0.2833065092563629,
+      "top5_glosses": [
+        "work",
+        "chair",
+        "headache",
+        "practice",
+        "computer"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6166666666666667,
+      "processing_fps": 58.17873224030973,
+      "warning": null
+    },
+    {
+      "video_id": "44369",
+      "true_gloss": "president",
+      "top1_gloss": "none",
+      "top1_confidence": 0.3852616846561432,
+      "top5_glosses": [
+        "none",
+        "glasses",
+        "headache",
+        "tall",
+        "cold"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5806451612903226,
+      "processing_fps": 43.69191617790823,
+      "warning": null
+    },
+    {
+      "video_id": "47656",
+      "true_gloss": "restaurant",
+      "top1_gloss": "fault",
+      "top1_confidence": 0.21983212232589722,
+      "top5_glosses": [
+        "fault",
+        "red",
+        "cute",
+        "forget",
+        "pink"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.3888888888888889,
+      "processing_fps": 59.503184770568346,
+      "warning": null
+    },
+    {
+      "video_id": "48042",
+      "true_gloss": "ride",
+      "top1_gloss": "delay",
+      "top1_confidence": 0.3797879219055176,
+      "top5_glosses": [
+        "delay",
+        "language",
+        "egg",
+        "short",
+        "chair"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.84375,
+      "processing_fps": 41.57615732137781,
+      "warning": null
+    },
+    {
+      "video_id": "48899",
+      "true_gloss": "russia",
+      "top1_gloss": "hot",
+      "top1_confidence": 0.28505364060401917,
+      "top5_glosses": [
+        "hot",
+        "purple",
+        "dress",
+        "black",
+        "man"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.484375,
+      "processing_fps": 55.96353555956556,
+      "warning": null
+    },
+    {
+      "video_id": "69451",
+      "true_gloss": "salt",
+      "top1_gloss": "salt",
+      "top1_confidence": 0.19225966930389404,
+      "top5_glosses": [
+        "salt",
+        "ride",
+        "catch",
+        "chair",
+        "call"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5308641975308642,
+      "processing_fps": 56.91578024438552,
+      "warning": null
+    },
+    {
+      "video_id": "49246",
+      "true_gloss": "sandwich",
+      "top1_gloss": "sandwich",
+      "top1_confidence": 0.45890721678733826,
+      "top5_glosses": [
+        "sandwich",
+        "list",
+        "tired",
+        "draw",
+        "friendly"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.546875,
+      "processing_fps": 53.915926368841255,
+      "warning": null
+    },
+    {
+      "video_id": "51615",
+      "true_gloss": "sign",
+      "top1_gloss": "argue",
+      "top1_confidence": 0.3492310345172882,
+      "top5_glosses": [
+        "argue",
+        "sign",
+        "clothes",
+        "party",
+        "name"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7027027027027027,
+      "processing_fps": 47.91796134208655,
+      "warning": null
+    },
+    {
+      "video_id": "69472",
+      "true_gloss": "since",
+      "top1_gloss": "have",
+      "top1_confidence": 0.18834345042705536,
+      "top5_glosses": [
+        "have",
+        "cry",
+        "crash",
+        "drive",
+        "since"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5111111111111111,
+      "processing_fps": 55.744215313993166,
+      "warning": null
+    },
+    {
+      "video_id": "52555",
+      "true_gloss": "small",
+      "top1_gloss": "plan",
+      "top1_confidence": 0.1818213313817978,
+      "top5_glosses": [
+        "plan",
+        "person",
+        "small",
+        "with",
+        "secretary"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8108108108108109,
+      "processing_fps": 41.79075414527446,
+      "warning": null
+    },
+    {
+      "video_id": "69484",
+      "true_gloss": "some",
+      "top1_gloss": "approve",
+      "top1_confidence": 0.14270903170108795,
+      "top5_glosses": [
+        "approve",
+        "graduate",
+        "some",
+        "fish",
+        "feel"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8,
+      "processing_fps": 48.66217379296382,
+      "warning": null
+    },
+    {
+      "video_id": "53484",
+      "true_gloss": "south",
+      "top1_gloss": "bird",
+      "top1_confidence": 0.22236409783363342,
+      "top5_glosses": [
+        "bird",
+        "yes",
+        "south",
+        "no",
+        "pizza"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.631578947368421,
+      "processing_fps": 39.46832154804776,
+      "warning": null
+    },
+    {
+      "video_id": "69494",
+      "true_gloss": "student",
+      "top1_gloss": "doctor",
+      "top1_confidence": 0.45233261585235596,
+      "top5_glosses": [
+        "doctor",
+        "pants",
+        "russia",
+        "late",
+        "same"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.7526881720430108,
+      "processing_fps": 52.15918557128187,
+      "warning": null
+    },
+    {
+      "video_id": "57066",
+      "true_gloss": "teach",
+      "top1_gloss": "teach",
+      "top1_confidence": 0.6148008108139038,
+      "top5_glosses": [
+        "teach",
+        "teacher",
+        "tall",
+        "more",
+        "balance"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.3584905660377358,
+      "processing_fps": 61.15396375701211,
+      "warning": null
+    },
+    {
+      "video_id": "57782",
+      "true_gloss": "theory",
+      "top1_gloss": "because",
+      "top1_confidence": 0.19609077274799347,
+      "top5_glosses": [
+        "because",
+        "accident",
+        "laugh",
+        "red",
+        "forget"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6062992125984252,
+      "processing_fps": 45.487125567423405,
+      "warning": null
+    },
+    {
+      "video_id": "58785",
+      "true_gloss": "tomato",
+      "top1_gloss": "ride",
+      "top1_confidence": 0.35176342725753784,
+      "top5_glosses": [
+        "ride",
+        "drop",
+        "tomato",
+        "call",
+        "join"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7575757575757576,
+      "processing_fps": 39.90057260912083,
+      "warning": null
+    },
+    {
+      "video_id": "59307",
+      "true_gloss": "train",
+      "top1_gloss": "clothes",
+      "top1_confidence": 0.1998629868030548,
+      "top5_glosses": [
+        "clothes",
+        "drop",
+        "dress",
+        "full",
+        "purple"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.4105263157894737,
+      "processing_fps": 62.12842704484115,
+      "warning": null
+    },
+    {
+      "video_id": "60346",
+      "true_gloss": "ugly",
+      "top1_gloss": "ugly",
+      "top1_confidence": 0.3243963420391083,
+      "top5_glosses": [
+        "ugly",
+        "black",
+        "corn",
+        "who",
+        "first"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.27586206896551724,
+      "processing_fps": 65.51065707838245,
+      "warning": null
+    },
+    {
+      "video_id": "62274",
+      "true_gloss": "war",
+      "top1_gloss": "ball",
+      "top1_confidence": 0.4938465654850006,
+      "top5_glosses": [
+        "ball",
+        "war",
+        "husband",
+        "football",
+        "city"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.42528735632183906,
+      "processing_fps": 66.72399817501328,
+      "warning": null
+    },
+    {
+      "video_id": "68181",
+      "true_gloss": "where",
+      "top1_gloss": "where",
+      "top1_confidence": 0.4298882484436035,
+      "top5_glosses": [
+        "where",
+        "hear",
+        "glasses",
+        "always",
+        "but"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6931818181818182,
+      "processing_fps": 47.12046566599989,
+      "warning": null
+    },
+    {
+      "video_id": "64428",
+      "true_gloss": "your",
+      "top1_gloss": "brown",
+      "top1_confidence": 0.1893538534641266,
+      "top5_glosses": [
+        "brown",
+        "bed",
+        "cat",
+        "hair",
+        "mother"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.4044943820224719,
+      "processing_fps": 51.79782691236309,
+      "warning": null
+    },
+    {
+      "video_id": "02229",
+      "true_gloss": "always",
+      "top1_gloss": "red",
+      "top1_confidence": 0.29117143154144287,
+      "top5_glosses": [
+        "red",
+        "tell",
+        "always",
+        "pink",
+        "laugh"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6582278481012658,
+      "processing_fps": 49.65009254415389,
+      "warning": null
+    },
+    {
+      "video_id": "69211",
+      "true_gloss": "animal",
+      "top1_gloss": "game",
+      "top1_confidence": 0.27375170588493347,
+      "top5_glosses": [
+        "game",
+        "animal",
+        "bath",
+        "have",
+        "jacket"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4927536231884058,
+      "processing_fps": 55.37668262909736,
+      "warning": null
+    },
+    {
+      "video_id": "03270",
+      "true_gloss": "argue",
+      "top1_gloss": "argue",
+      "top1_confidence": 0.5000054836273193,
+      "top5_glosses": [
+        "argue",
+        "sign",
+        "day",
+        "black",
+        "tomato"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6103896103896104,
+      "processing_fps": 44.09967534610473,
+      "warning": null
+    },
+    {
+      "video_id": "69217",
+      "true_gloss": "baby",
+      "top1_gloss": "enjoy",
+      "top1_confidence": 0.37401512265205383,
+      "top5_glosses": [
+        "enjoy",
+        "room",
+        "window",
+        "match",
+        "before"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.625,
+      "processing_fps": 47.83031716658917,
+      "warning": null
+    },
+    {
+      "video_id": "69218",
+      "true_gloss": "back",
+      "top1_gloss": "cough",
+      "top1_confidence": 0.14629819989204407,
+      "top5_glosses": [
+        "cough",
+        "apple",
+        "south",
+        "east",
+        "headache"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6555555555555556,
+      "processing_fps": 48.19794833170016,
+      "warning": null
+    },
+    {
+      "video_id": "04770",
+      "true_gloss": "bake",
+      "top1_gloss": "improve",
+      "top1_confidence": 0.10513144731521606,
+      "top5_glosses": [
+        "improve",
+        "bake",
+        "fat",
+        "feel",
+        "before"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7125,
+      "processing_fps": 57.795312554783344,
+      "warning": null
+    },
+    {
+      "video_id": "05277",
+      "true_gloss": "bath",
+      "top1_gloss": "jacket",
+      "top1_confidence": 0.23909391462802887,
+      "top5_glosses": [
+        "jacket",
+        "animal",
+        "bath",
+        "game",
+        "have"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4533333333333333,
+      "processing_fps": 58.83118438651998,
+      "warning": null
+    },
+    {
+      "video_id": "05804",
+      "true_gloss": "behind",
+      "top1_gloss": "behind",
+      "top1_confidence": 0.14913900196552277,
+      "top5_glosses": [
+        "behind",
+        "party",
+        "play",
+        "match",
+        "most"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.638095238095238,
+      "processing_fps": 58.490197543669375,
+      "warning": null
+    },
+    {
+      "video_id": "69250",
+      "true_gloss": "bring",
+      "top1_gloss": "here",
+      "top1_confidence": 0.22736594080924988,
+      "top5_glosses": [
+        "here",
+        "bring",
+        "bowling",
+        "graduate",
+        "approve"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8795180722891566,
+      "processing_fps": 50.86958802666866,
+      "warning": null
+    },
+    {
+      "video_id": "69262",
+      "true_gloss": "catch",
+      "top1_gloss": "catch",
+      "top1_confidence": 0.4712815582752228,
+      "top5_glosses": [
+        "catch",
+        "hope",
+        "play",
+        "chair",
+        "computer"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5125,
+      "processing_fps": 54.59603777509201,
+      "warning": null
+    },
+    {
+      "video_id": "69264",
+      "true_gloss": "cereal",
+      "top1_gloss": "feel",
+      "top1_confidence": 0.16627106070518494,
+      "top5_glosses": [
+        "feel",
+        "approve",
+        "graduate",
+        "fish",
+        "bake"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5057471264367817,
+      "processing_fps": 54.84399153763771,
+      "warning": null
+    },
+    {
+      "video_id": "09922",
+      "true_gloss": "champion",
+      "top1_gloss": "champion",
+      "top1_confidence": 0.4041660726070404,
+      "top5_glosses": [
+        "champion",
+        "catch",
+        "banana",
+        "president",
+        "war"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6410256410256411,
+      "processing_fps": 57.321696636399274,
+      "warning": null
+    },
+    {
+      "video_id": "10269",
+      "true_gloss": "cheese",
+      "top1_gloss": "paper",
+      "top1_confidence": 0.17886586487293243,
+      "top5_glosses": [
+        "paper",
+        "school",
+        "again",
+        "cheese",
+        "bad"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.42696629213483145,
+      "processing_fps": 62.21290317948166,
+      "warning": null
+    },
+    {
+      "video_id": "13470",
+      "true_gloss": "cough",
+      "top1_gloss": "white",
+      "top1_confidence": 0.27828988432884216,
+      "top5_glosses": [
+        "white",
+        "thin",
+        "like",
+        "heart",
+        "improve"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5487804878048781,
+      "processing_fps": 56.62262738203649,
+      "warning": null
+    },
+    {
+      "video_id": "15319",
+      "true_gloss": "delay",
+      "top1_gloss": "party",
+      "top1_confidence": 0.1748506873846054,
+      "top5_glosses": [
+        "party",
+        "letter",
+        "ride",
+        "cheat",
+        "walk"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6825396825396826,
+      "processing_fps": 55.71588858852392,
+      "warning": null
+    },
+    {
+      "video_id": "15366",
+      "true_gloss": "delicious",
+      "top1_gloss": "old",
+      "top1_confidence": 0.2800880968570709,
+      "top5_glosses": [
+        "old",
+        "hot",
+        "bad",
+        "medicine",
+        "you"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6756756756756757,
+      "processing_fps": 47.82823304484152,
+      "warning": null
+    },
+    {
+      "video_id": "16440",
+      "true_gloss": "disappear",
+      "top1_gloss": "hurry",
+      "top1_confidence": 0.07690706849098206,
+      "top5_glosses": [
+        "hurry",
+        "order",
+        "decide",
+        "snow",
+        "catch"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.813953488372093,
+      "processing_fps": 40.43779271027845,
+      "warning": null
+    },
+    {
+      "video_id": "16963",
+      "true_gloss": "divorce",
+      "top1_gloss": "draw",
+      "top1_confidence": 0.07185102254152298,
+      "top5_glosses": [
+        "draw",
+        "convince",
+        "inform",
+        "family",
+        "buy"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6206896551724138,
+      "processing_fps": 55.98546385638202,
+      "warning": null
+    },
+    {
+      "video_id": "68039",
+      "true_gloss": "draw",
+      "top1_gloss": "room",
+      "top1_confidence": 0.11971025168895721,
+      "top5_glosses": [
+        "room",
+        "help",
+        "since",
+        "write",
+        "easy"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.9240506329113924,
+      "processing_fps": 45.3222893811873,
+      "warning": null
+    },
+    {
+      "video_id": "18290",
+      "true_gloss": "east",
+      "top1_gloss": "brown",
+      "top1_confidence": 0.17189666628837585,
+      "top5_glosses": [
+        "brown",
+        "east",
+        "mother",
+        "hair",
+        "cat"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6111111111111112,
+      "processing_fps": 40.084762942518296,
+      "warning": null
+    },
+    {
+      "video_id": "18306",
+      "true_gloss": "easy",
+      "top1_gloss": "good",
+      "top1_confidence": 0.3397468328475952,
+      "top5_glosses": [
+        "good",
+        "easy",
+        "some",
+        "want",
+        "how"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5662650602409639,
+      "processing_fps": 49.579852563403584,
+      "warning": null
+    },
+    {
+      "video_id": "18488",
+      "true_gloss": "egg",
+      "top1_gloss": "name",
+      "top1_confidence": 0.18110710382461548,
+      "top5_glosses": [
+        "name",
+        "problem",
+        "egg",
+        "year",
+        "last"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.56,
+      "processing_fps": 53.73830905136973,
+      "warning": null
+    },
+    {
+      "video_id": "19407",
+      "true_gloss": "environment",
+      "top1_gloss": "ride",
+      "top1_confidence": 0.235452800989151,
+      "top5_glosses": [
+        "ride",
+        "read",
+        "environment",
+        "mean",
+        "kill"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5846153846153846,
+      "processing_fps": 58.11371638298614,
+      "warning": null
+    },
+    {
+      "video_id": "69318",
+      "true_gloss": "father",
+      "top1_gloss": "your",
+      "top1_confidence": 0.16646581888198853,
+      "top5_glosses": [
+        "your",
+        "cow",
+        "father",
+        "yesterday",
+        "hear"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4157303370786517,
+      "processing_fps": 59.42951802746597,
+      "warning": null
+    },
+    {
+      "video_id": "21276",
+      "true_gloss": "fault",
+      "top1_gloss": "thin",
+      "top1_confidence": 0.22812244296073914,
+      "top5_glosses": [
+        "thin",
+        "fault",
+        "cute",
+        "forget",
+        "improve"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.4567901234567901,
+      "processing_fps": 57.83683799653423,
+      "warning": null
+    },
+    {
+      "video_id": "22548",
+      "true_gloss": "flower",
+      "top1_gloss": "eat",
+      "top1_confidence": 0.4522649645805359,
+      "top5_glosses": [
+        "eat",
+        "flower",
+        "forget",
+        "why",
+        "know"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5633802816901409,
+      "processing_fps": 51.74862239270048,
+      "warning": null
+    },
+    {
+      "video_id": "23580",
+      "true_gloss": "friendly",
+      "top1_gloss": "buy",
+      "top1_confidence": 0.10797180980443954,
+      "top5_glosses": [
+        "buy",
+        "paper",
+        "class",
+        "cereal",
+        "arrive"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.35,
+      "processing_fps": 66.26828069672933,
+      "warning": null
+    },
+    {
+      "video_id": "24720",
+      "true_gloss": "glasses",
+      "top1_gloss": "glasses",
+      "top1_confidence": 0.4100255072116852,
+      "top5_glosses": [
+        "glasses",
+        "cold",
+        "headache",
+        "banana",
+        "none"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.6377952755905512,
+      "processing_fps": 60.58781342447973,
+      "warning": null
+    },
+    {
+      "video_id": "26251",
+      "true_gloss": "halloween",
+      "top1_gloss": "wait",
+      "top1_confidence": 0.3293759524822235,
+      "top5_glosses": [
+        "wait",
+        "family",
+        "inform",
+        "many",
+        "beard"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6153846153846154,
+      "processing_fps": 55.33867053528343,
+      "warning": null
+    },
+    {
+      "video_id": "26252",
+      "true_gloss": "halloween",
+      "top1_gloss": "champion",
+      "top1_confidence": 0.3630985617637634,
+      "top5_glosses": [
+        "champion",
+        "football",
+        "name",
+        "friend",
+        "egg"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6527777777777778,
+      "processing_fps": 54.41385134875808,
+      "warning": null
+    },
+    {
+      "video_id": "69358",
+      "true_gloss": "hard",
+      "top1_gloss": "egg",
+      "top1_confidence": 0.11047609150409698,
+      "top5_glosses": [
+        "egg",
+        "paint",
+        "right",
+        "language",
+        "environment"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.648936170212766,
+      "processing_fps": 49.85592169043967,
+      "warning": null
+    },
+    {
+      "video_id": "27042",
+      "true_gloss": "heart",
+      "top1_gloss": "easy",
+      "top1_confidence": 0.3918725550174713,
+      "top5_glosses": [
+        "easy",
+        "share",
+        "room",
+        "help",
+        "cereal"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.6829268292682927,
+      "processing_fps": 58.28031838064164,
+      "warning": null
+    },
+    {
+      "video_id": "28138",
+      "true_gloss": "hour",
+      "top1_gloss": "law",
+      "top1_confidence": 0.25717639923095703,
+      "top5_glosses": [
+        "law",
+        "hear",
+        "hour",
+        "light",
+        "finish"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5483870967741935,
+      "processing_fps": 51.90407011576739,
+      "warning": null
+    },
+    {
+      "video_id": "28308",
+      "true_gloss": "humble",
+      "top1_gloss": "christmas",
+      "top1_confidence": 0.19406536221504211,
+      "top5_glosses": [
+        "christmas",
+        "paint",
+        "movie",
+        "disappear",
+        "business"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.5595238095238095,
+      "processing_fps": 41.75462062095699,
+      "warning": null
+    },
+    {
+      "video_id": "28424",
+      "true_gloss": "hurry",
+      "top1_gloss": "hurry",
+      "top1_confidence": 0.2982810139656067,
+      "top5_glosses": [
+        "hurry",
+        "finish",
+        "divorce",
+        "light",
+        "basketball"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.65,
+      "processing_fps": 42.21288973398883,
+      "warning": null
+    },
+    {
+      "video_id": "29137",
+      "true_gloss": "improve",
+      "top1_gloss": "fault",
+      "top1_confidence": 0.4342067241668701,
+      "top5_glosses": [
+        "fault",
+        "improve",
+        "cheat",
+        "interest",
+        "day"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.734375,
+      "processing_fps": 43.98957392125815,
+      "warning": null
+    },
+    {
+      "video_id": "30234",
+      "true_gloss": "internet",
+      "top1_gloss": "internet",
+      "top1_confidence": 0.33619070053100586,
+      "top5_glosses": [
+        "internet",
+        "teacher",
+        "beard",
+        "door",
+        "house"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.8378378378378378,
+      "processing_fps": 40.74058903494336,
+      "warning": null
+    },
+    {
+      "video_id": "69380",
+      "true_gloss": "jump",
+      "top1_gloss": "doctor",
+      "top1_confidence": 0.19201171398162842,
+      "top5_glosses": [
+        "doctor",
+        "again",
+        "pants",
+        "sick",
+        "bar"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.8522727272727273,
+      "processing_fps": 48.033358731316596,
+      "warning": null
+    },
+    {
+      "video_id": "31651",
+      "true_gloss": "kill",
+      "top1_gloss": "cat",
+      "top1_confidence": 0.09259428083896637,
+      "top5_glosses": [
+        "cat",
+        "drink",
+        "christmas",
+        "computer",
+        "bed"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.4375,
+      "processing_fps": 42.0135409651842,
+      "warning": null
+    },
+    {
+      "video_id": "32448",
+      "true_gloss": "law",
+      "top1_gloss": "law",
+      "top1_confidence": 0.276709645986557,
+      "top5_glosses": [
+        "law",
+        "hour",
+        "kiss",
+        "halloween",
+        "flower"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7166666666666667,
+      "processing_fps": 40.88442552066045,
+      "warning": null
+    },
+    {
+      "video_id": "35114",
+      "true_gloss": "match",
+      "top1_gloss": "room",
+      "top1_confidence": 0.2285650074481964,
+      "top5_glosses": [
+        "room",
+        "help",
+        "match",
+        "easy",
+        "some"
+      ],
+      "top1_correct": false,
+      "top5_correct": true,
+      "hand_detection_rate": 0.7906976744186046,
+      "processing_fps": 45.989914733023184,
+      "warning": null
+    },
+    {
+      "video_id": "35363",
+      "true_gloss": "meat",
+      "top1_gloss": "jump",
+      "top1_confidence": 0.2812403440475464,
+      "top5_glosses": [
+        "jump",
+        "drop",
+        "same",
+        "dance",
+        "stay"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.432,
+      "processing_fps": 55.45814394192615,
+      "warning": null
+    },
+    {
+      "video_id": "36046",
+      "true_gloss": "milk",
+      "top1_gloss": "milk",
+      "top1_confidence": 0.1523817926645279,
+      "top5_glosses": [
+        "milk",
+        "tell",
+        "red",
+        "girl",
+        "candy"
+      ],
+      "top1_correct": true,
+      "top5_correct": true,
+      "hand_detection_rate": 0.5131578947368421,
+      "processing_fps": 44.38764901972174,
+      "warning": null
+    },
+    {
+      "video_id": "36648",
+      "true_gloss": "money",
+      "top1_gloss": "bring",
+      "top1_confidence": 0.2627241909503937,
+      "top5_glosses": [
+        "bring",
+        "buy",
+        "draw",
+        "convince",
+        "college"
+      ],
+      "top1_correct": false,
+      "top5_correct": false,
+      "hand_detection_rate": 0.36486486486486486,
+      "processing_fps": 63.19966405124924,
+      "warning": null
+    }
+  ]
+}

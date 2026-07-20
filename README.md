@@ -1,7 +1,50 @@
-# Sign Language Facial Expression Recognition
+# Transformer-based Isolated Sign Language Recognition
 
-This project focuses on recognising facial non-manual features used in
-sign-language communication.
+Transformer-based isolated sign language recognition with multimodal
+facial landmark investigation.
+
+The production system recognises isolated WLASL gloss signs from hand
+landmarks using a Transformer sequence model. A separate research phase
+(Milestones 2-6) investigated whether fusing facial non-manual-marker
+landmarks alongside hand/pose data could improve recognition; a controlled
+ablation (`docs/final_experiment_report.md`) found that it does not on this
+isolated single-word dataset, and facial input was excluded from the final
+production model as a result. That investigation - MediaPipe facial
+landmark extraction, feature engineering, and eight Transformer fusion
+architectures - is documented in full below and in `docs/` as an
+**experimental research component**, not the production model. See
+`docs/system_integration_report.md` for the deployed system.
+
+## Current status
+
+| Phase | Outcome |
+|---|---|
+| Milestones 1-4 | Facial + hand + pose landmark extraction and dataset preparation (How2Sign, then migrated to WLASL - see `docs/wlasl300_migration_report.md`) |
+| Milestone 5 | Transformer architecture research and selection (`docs/architecture_selection.md`) |
+| Milestone 6 | Full experiment ablation (A-H) + controlled facial-contribution analysis - **facial landmarks do not improve isolated-gloss recognition here**; hand-only Transformer is the best model (27.3% test acc / 55.0% top-5 on WLASL300, 296 classes). Full report: `docs/final_experiment_report.md` |
+| Milestone 7 | System integration: production inference pipeline (`src/inference.py`), Flask demo (`app.py`), webcam demo (`scripts/run_webcam_demo.py`). Report: `docs/system_integration_report.md` |
+
+## Quick start (production demo)
+
+```bash
+pip install -r requirements.txt
+python app.py                        # Flask web demo at http://127.0.0.1:5000
+python scripts/run_webcam_demo.py    # live webcam record-and-predict demo
+```
+
+Both require the trained checkpoint at
+`outputs/models/wlasl300_hybrid/exp_a_hand_only_transformer/checkpoint.pt`
+(produced by `scripts/train_wlasl300_single_modality.py --mode hand`).
+
+---
+
+## Research history (Milestones 1-4)
+
+This project originally focused on recognising facial non-manual features
+used in sign-language communication, before the controlled ablation above
+found that signal to be unhelpful for isolated-gloss recognition. The
+sections below are kept as a historical/technical record of that
+investigation.
 
 ## Milestone 1: Environment Setup
 
@@ -109,3 +152,42 @@ then fuses both into one `(frames, 184)` sequence per clip:
 search findings, feature design rationale, and next-milestone recommendation
 - **no sign-gloss labels exist in this repository**, so this stage prepares
 the multimodal *input* representation only, not a gloss-recognition dataset.
+
+Shortly after, the project migrated from How2Sign to WLASL
+(see `docs/wlasl300_migration_report.md`), which does provide gloss labels,
+unblocking real gloss-recognition modelling in Milestones 5-7 below.
+
+## Milestones 5-6: Transformer Architecture Research & Ablation
+
+Full experiment design, architecture selection, and an 8-point required
+ablation (hand-only / hand+pose / face-only / face+hand / face+hand+pose
+Transformers, concat baseline, gated baseline, joint-fusion model), plus a
+controlled single-vs-multimodal comparison that isolates the effect of
+adding facial landmarks from the effect of the architecture upgrade itself.
+
+- `docs/research_existing_slr_facial_models.md` - literature review
+- `docs/architecture_selection.md` - why Transformer branches + learned
+  fusion were chosen over RGB-video/pretrained-checkpoint alternatives
+- `docs/final_experiment_report.md` - **authoritative final report**:
+  full experiment table, ablation, and the facial-contribution finding
+  (facial landmarks measurably *hurt* accuracy once architecture/training
+  recipe are controlled for - see that report's Section 9 for why)
+- `docs/facial_multimodal_slr_final_report.md` - an earlier, superseded
+  pass kept for its literature review
+
+## Milestone 7: System Integration and Demonstration
+
+Packages the Milestone 6 result (Hand-only Transformer, 27.3% test
+accuracy / 55.0% top-5 on WLASL300) into a runnable system:
+
+- `src/inference.py` - production inference pipeline (video -> MediaPipe
+  hand landmarks -> feature engineering -> Transformer -> top-5 predictions)
+- `app.py` - Flask web demo (upload a clip, see top-5 + confidence +
+  processing FPS + session history)
+- `scripts/run_webcam_demo.py` - live webcam record-and-predict demo
+- `scripts/validate_inference_pipeline.py` - automated end-to-end
+  validation of the deployed pipeline against the offline-trained model's
+  reported accuracy, doubling as an unseen-signer evaluation (WLASL300's
+  split is signer-disjoint)
+- `docs/system_integration_report.md` - architecture, workflow, deployment
+  requirements, and limitations of the deployed system

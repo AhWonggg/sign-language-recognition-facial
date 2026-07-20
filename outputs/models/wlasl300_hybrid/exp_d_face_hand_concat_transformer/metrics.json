@@ -1,0 +1,59 @@
+{
+  "model": "wlasl300_hybrid_concat_transformer",
+  "run_name": "exp_d_face_hand_concat_transformer",
+  "params": 725450,
+  "best_epoch": 40,
+  "epochs_run": 50,
+  "training_time_seconds": 885.4878685474396,
+  "train": {
+    "loss": 1.5755626475250961,
+    "accuracy": 0.6740172579098753,
+    "top5_accuracy": 0.9367209971236817,
+    "macro_f1": 0.66074192655075,
+    "macro_precision": 0.71305275992776,
+    "macro_recall": 0.6987934362934364
+  },
+  "val": {
+    "loss": 3.608416203225013,
+    "accuracy": 0.1782178217821782,
+    "top5_accuracy": 0.5,
+    "macro_f1": 0.09116795366795367,
+    "macro_precision": 0.08136261261261261,
+    "macro_recall": 0.11993243243243243
+  },
+  "test": {
+    "loss": 3.712448921203613,
+    "accuracy": 0.24333333333333335,
+    "top5_accuracy": 0.49,
+    "macro_f1": 0.19076576576576576,
+    "macro_precision": 0.1699967824967825,
+    "macro_recall": 0.24662162162162163
+  },
+  "overfitting_note": "Likely overfitting: train-val accuracy gap = 0.4958 (> 0.20).",
+  "args": {
+    "architecture": "concat_transformer",
+    "run_name": "exp_d_face_hand_concat_transformer",
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4,
+    "patience": 10,
+    "seed": 42,
+    "num_workers": 0,
+    "class_weighted": true,
+    "focal_loss": false,
+    "focal_gamma": 2.0,
+    "label_smoothing": 0.1,
+    "augment": true,
+    "jitter_std": 0.01,
+    "scale_std": 0.05,
+    "time_mask_prob": 0.3,
+    "rotation_deg_std": 5.0,
+    "drop_pose": true,
+    "output_dir": "D:\\School\\SLR Interpret\\sign-language-recognition-facial\\outputs\\models\\wlasl300_hybrid\\exp_d_face_hand_concat_transformer"
+  }
+}

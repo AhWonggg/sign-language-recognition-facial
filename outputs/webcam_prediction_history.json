@@ -1,0 +1,33 @@
+[
+  {
+    "timestamp": "2026-07-20 17:58:59",
+    "top1_gloss": "graduate",
+    "top1_confidence": 0.15751765668392181,
+    "predictions": [
+      [
+        "graduate",
+        0.15751765668392181
+      ],
+      [
+        "approve",
+        0.10864466428756714
+      ],
+      [
+        "person",
+        0.07929420471191406
+      ],
+      [
+        "money",
+        0.06813599169254303
+      ],
+      [
+        "fish",
+        0.050499822944402695
+      ]
+    ],
+    "num_frames": 75,
+    "hand_detection_rate": 0.5866666666666667,
+    "processing_fps": 43.05695171759581,
+    "warning": null
+  }
+]

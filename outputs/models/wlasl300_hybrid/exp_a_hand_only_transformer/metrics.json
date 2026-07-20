@@ -1,0 +1,56 @@
+{
+  "model": "wlasl300_single_modality_hand",
+  "run_name": "exp_a_hand_only_transformer",
+  "params": 245801,
+  "best_epoch": 36,
+  "epochs_run": 46,
+  "training_time_seconds": 450.3608283996582,
+  "train": {
+    "loss": 1.1212436771118515,
+    "accuracy": 0.8072866730584851,
+    "top5_accuracy": 0.9769894534995206,
+    "macro_f1": 0.8056110931110931,
+    "macro_precision": 0.8410392535392536,
+    "macro_recall": 0.8304456241956242
+  },
+  "val": {
+    "loss": 3.4045535715499726,
+    "accuracy": 0.24257425742574257,
+    "top5_accuracy": 0.5495049504950495,
+    "macro_f1": 0.13738738738738737,
+    "macro_precision": 0.12837837837837837,
+    "macro_recall": 0.16047297297297297
+  },
+  "test": {
+    "loss": 3.4451298681894937,
+    "accuracy": 0.2733333333333333,
+    "top5_accuracy": 0.55,
+    "macro_f1": 0.21638513513513513,
+    "macro_precision": 0.19164253539253537,
+    "macro_recall": 0.27364864864864863
+  },
+  "overfitting_note": "Likely overfitting: train-val accuracy gap = 0.5647 (> 0.20).",
+  "args": {
+    "mode": "hand",
+    "run_name": "exp_a_hand_only_transformer",
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4,
+    "patience": 10,
+    "seed": 42,
+    "num_workers": 0,
+    "class_weighted": true,
+    "label_smoothing": 0.1,
+    "augment": true,
+    "jitter_std": 0.01,
+    "scale_std": 0.05,
+    "time_mask_prob": 0.3,
+    "rotation_deg_std": 5.0,
+    "output_dir": "D:\\School\\SLR Interpret\\sign-language-recognition-facial\\outputs\\models\\wlasl300_hybrid\\exp_a_hand_only_transformer"
+  }
+}

@@ -106,63 +106,133 @@ in the source data.
 
 ---
 
-# Milestone 5 — Facial + Multimodal Expression Recognition Model Development
+# Milestone 5 — Transformer-based Multimodal Recognition Model
 
-- [ ] Prepare temporal multimodal feature sequences (Milestone 4 output)
-- [ ] Design baseline recognition model
-- [ ] Train LSTM/GRU sequence model
-- [ ] Tune hyperparameters:
-    - [ ] Learning rate
-    - [ ] Batch size
-    - [ ] Sequence length
-    - [ ] Hidden layers
-- [ ] Evaluate model performance
-- [ ] Analyse prediction errors
-- [ ] Improve model using advanced methods if required:
-    - [ ] Bidirectional LSTM
-    - [ ] Attention mechanism
-    - [ ] Transformer-based sequence modelling
+> **Superseded plan note:** the original Milestone 5 planned a simple
+> LSTM/GRU sequence model. The project instead migrated to WLASL gloss
+> labels ([[project_wlasl_migration]]) and, after four BiLSTM-era baselines
+> all underperformed a Hand+Pose baseline on facial fusion, moved directly
+> to a researched Transformer architecture rather than iterating on
+> LSTM/GRU further. See `docs/research_existing_slr_facial_models.md` and
+> `docs/architecture_selection.md` for the literature review and
+> architecture decision behind this jump.
+
+- [x] Prepare temporal multimodal feature sequences (WLASL300 face+hand+pose,
+      signer-safe split - `docs/wlasl300_migration_report.md`)
+- [x] Review existing SLR architectures (skeleton/landmark vs RGB-video vs
+      hybrid two-stream - `docs/research_existing_slr_facial_models.md`)
+- [x] Select architecture: Transformer branches (face, hand+pose) + joint
+      Transformer fusion (`docs/architecture_selection.md`, Option C)
+- [x] Implement `TransformerSequenceEncoder`
+      (`src/models/transformer_encoder.py`) and fusion variants
+      (`src/models/fusion_variants.py`): `CrossModalAttentionSLRModel`,
+      `JointTransformerFusionSLRModel`, `ConcatTransformerFusionSLRModel`,
+      `SingleBranchTransformerSLRModel`
+- [x] Tune hyperparameters: learning rate, batch size, `d_model`/`nhead`/
+      layers, dropout, weight decay, label smoothing (`docs/final_experiment_report.md` Section 5)
+- [x] Add regularization/augmentation toolkit for the small-sample regime:
+      class-weighted loss, focal loss, label smoothing, landmark
+      augmentation (`src/preprocessing/landmark_augmentation.py`)
+- [x] Evaluate model performance (train/val/test accuracy, top-5, macro-F1/P/R
+      for every experiment - `docs/final_experiment_report.md` Section 6)
+- [x] Analyse prediction errors (per-class accuracy, confidence analysis,
+      confidently-wrong examples - `outputs/models/wlasl300_analysis/`)
 
 Goal:
-Recognise sentence-category patterns from sequential multimodal
-(face + hand + pose) features. See Milestone 3/4 label-source notes: this
-remains weakly supervised sentence-category classification, not gloss-level
-sign recognition, unless a gloss-annotated corpus is separately sourced.
+Recognise WLASL gloss classes from sequential multimodal (face + hand +
+pose) landmark features using a Transformer-based architecture, and
+determine whether facial non-manual markers add complementary signal over
+hand/pose alone. Superseded the original weakly-supervised How2Sign
+sentence-category framing once WLASL provided real gloss labels.
 
 ---
 
-# Milestone 6 — Recognition System Integration
+# Milestone 6 — Evaluation, Ablation and Research Analysis
 
-- [ ] Convert recognised patterns into interpretation output
-- [ ] Integrate trained multimodal recognition model
-- [ ] Develop Flask web interface
-- [ ] Connect camera/video input pipeline
-- [ ] Display prediction results
-- [ ] Create user interaction interface
+- [x] Repository audit: confirm final model files, training scripts,
+      checkpoints, and dataset split (`outputs/models/wlasl300_*/`,
+      `dataset/metadata/wlasl300_split.csv`)
+- [x] Full experiment table (A-H): hand-only, hand+pose, face-only,
+      face+hand, face+hand+pose Transformers; concat and gated fusion
+      baselines; joint-Transformer fusion final model
+      (`docs/final_experiment_report.md` Section 6)
+- [x] Confusion matrices for every experiment
+      (`outputs/models/wlasl300_*/test_confusion_matrix.csv`)
+- [x] Per-class accuracy across all experiments
+      (`outputs/models/wlasl300_analysis/per_class_accuracy.csv`)
+- [x] Confidence analysis (mean softmax confidence, correct vs. incorrect)
+      and confidently-wrong error examples
+      (`outputs/models/wlasl300_analysis/confidence_analysis.json`,
+      `confidently_wrong_examples.csv`)
+- [x] Facial-contribution analysis: aggregate accuracy delta, per-video
+      overlap between hand-only-correct and face+hand-correct predictions
+      (`outputs/models/wlasl300_hybrid/facial_contribution_analysis.json`)
+- [x] Ablation study reading the experiment table as controlled changes
+      (pose on/off, BiLSTM vs Transformer, fusion mechanism)
+      (`docs/final_experiment_report.md` Section 7)
+- [x] Publication-quality write-up: `docs/final_experiment_report.md`
+      (objective, methodology, architecture, dataset, preprocessing,
+      experiments, ablation, limitations, future improvements)
+- [x] Reproducibility: seed=42 throughout, re-run baselines confirmed
+      bit-identical
 
 Goal:
-Develop an end-to-end system that receives video input and provides
-predicted sign language interpretation output.
+Answer, with evidence: "Does facial information improve sign recognition,
+and was the original naive-fusion failure caused by facial information
+being unhelpful or by the architecture/training recipe?" Produce a
+publication-quality experimental report suitable for the project write-up.
 
 ---
 
-# Milestone 7 — Real-Time Testing, Evaluation & Documentation
+# Milestone 7 — System Integration and Demonstration
 
-- [ ] Perform real-time testing
-- [ ] Test with different users
-- [ ] Test different lighting conditions
-- [ ] Evaluate recognition accuracy
-- [ ] Measure system performance:
-    - [ ] Accuracy
-    - [ ] Precision
-    - [ ] Recall
-    - [ ] F1-score
-- [ ] Analyse failure cases
-- [ ] Improve system reliability
-- [ ] Complete final documentation
-- [ ] Prepare project presentation
+> **Model selection note:** per `docs/final_experiment_report.md`'s
+> controlled ablation, the production model is the **Hand-only Transformer**
+> (`outputs/models/wlasl300_hybrid/exp_a_hand_only_transformer/`), not the
+> face+hand joint-fusion model originally planned as "the winning
+> checkpoint" when this milestone was first drafted - see
+> `docs/system_integration_report.md` Section 1.
+
+- [x] Convert the selected checkpoint
+      (`outputs/models/wlasl300_hybrid/exp_a_hand_only_transformer/`) into an
+      interpretation-output pipeline (top-k gloss predictions, not raw
+      logits) - `src/inference.py::SignPredictor`
+- [x] Integrate the trained recognition model into an inference
+      script/service (`src/inference.py`, shared by both demo surfaces)
+- [x] Develop a demonstration interface accepting video input - Flask web
+      UI (`app.py`, `templates/index.html`) and a live webcam demo
+      (`scripts/run_webcam_demo.py`)
+- [x] Connect camera/video input pipeline (MediaPipe extraction ->
+      feature engineering -> model inference, end-to-end) - verified via
+      Flask test client and real WLASL video files
+- [x] Display prediction results (top-5 glosses + confidence, processing
+      FPS, hand-detection rate, session/persistent prediction history,
+      error handling for bad files/corrupt video/missing checkpoint)
+- [x] Automated unseen-signer evaluation: full WLASL300 test split (300
+      signer-disjoint videos) run through the live pipeline end-to-end
+      (`scripts/validate_inference_pipeline.py`) - also validates the
+      deployed pipeline reproduces the offline-reported accuracy
+- [ ] Manual real-time testing with different lighting, camera angles, and
+      hand positions - requires a live human tester with a camera, which
+      this environment cannot perform; checklist in
+      `docs/system_integration_report.md` Section 4
+- [ ] Analyse failure cases in the live demonstration setting (distinct
+      from the offline test-set analysis in Milestone 6) - blocked on the
+      manual testing item above
+- [ ] Prepare final project presentation and documentation (screenshots of
+      the running Flask/webcam demo still needed - `docs/system_integration_report.md`
+      Section 3)
 
 Goal:
-Evaluate the robustness of the developed sign language recognition system and document the final results.
+Package the Milestone 5/6 research result (the Hand-only Transformer) into
+an end-to-end demonstrable system, and validate it beyond the offline
+WLASL300 test split. The automated/engineering portions are complete; live
+human-tester validation (lighting/angle/position variation, screenshots)
+remains open and requires a session with camera/display access.
+
+Goal:
+Package the Milestone 5/6 research result (the Joint-Transformer face+hand
+model) into an end-to-end demonstrable system, and validate it beyond the
+offline WLASL300 test split.
 
 ---

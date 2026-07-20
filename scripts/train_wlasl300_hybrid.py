@@ -35,7 +35,11 @@ from torch.utils.data import DataLoader
 
 from src import config, train as train_lib
 from src.dataset import MultimodalSignDataset
-from src.models.fusion_variants import CrossModalAttentionSLRModel, JointTransformerFusionSLRModel
+from src.models.fusion_variants import (
+    ConcatTransformerFusionSLRModel,
+    CrossModalAttentionSLRModel,
+    JointTransformerFusionSLRModel,
+)
 from src.preprocessing.landmark_augmentation import SequenceAugmentor
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -44,6 +48,10 @@ logger = logging.getLogger(__name__)
 ARCHITECTURES = {
     "cross_modal": CrossModalAttentionSLRModel,
     "joint_transformer": JointTransformerFusionSLRModel,
+    # Experiments D/E: independent Transformer branches, simply concatenated
+    # (no cross-attention, no joint tokenization) - isolates the fusion
+    # *mechanism* from the branch architecture (see fusion_variants.py docstring).
+    "concat_transformer": ConcatTransformerFusionSLRModel,
 }
 
 

@@ -1,5 +1,18 @@
 # Facial-Aware Multimodal Sign Language Recognition — Final Report
 
+> **Superseded by `docs/final_experiment_report.md` (same day, later
+> session).** This report's headline conclusion — a small but real positive
+> facial contribution (Section 9 below) — was based on comparing an
+> *unregularized* hand-only BiLSTM against a *fully regularized* Transformer
+> fusion model, confounding "added face" with "upgraded architecture."
+> `docs/final_experiment_report.md` reruns the comparison with both sides
+> on equal footing (Experiments A–H) and finds the opposite: facial
+> information measurably *hurts* once architecture and training recipe are
+> held constant. Kept here for its literature review
+> (`docs/research_existing_slr_facial_models.md`,
+> `docs/architecture_selection.md`, still valid) and as a record of what was
+> tried, not as the current conclusion.
+
 Dataset: WLASL300. Date: 2026-07-20. All experiments seed=42, CPU-only
 (`torch==2.13.0+cpu`, no CUDA available in this environment).
 
