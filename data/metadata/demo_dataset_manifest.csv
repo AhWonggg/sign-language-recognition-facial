@@ -1,0 +1,21 @@
+video_path,word_label,lighting_condition,camera_angle,hand_position,duration_seconds,resolution,fps,validation_status
+data/raw/demo_dataset/Eat/Eat_normal_front_Bright.mp4,Eat,Normal,front,Bright,2.033,1280x720,60.0,"AMBIGUOUS - hand-position token 'Bright' not in ['close', 'far', 'normal', 'occluded', 'occlusion'] (looks like a lighting value in the wrong slot)"
+data/raw/demo_dataset/Eat/Eat_normal_front_normal.mp4,Eat,Normal,front,Normal,1.483,1280x720,60.0,OK
+data/raw/demo_dataset/Family/Family_normal_front_close.mp4,Family,Normal,front,Close,2.833,1280x720,60.0,OK
+data/raw/demo_dataset/Family/Family_normal_front_normal.mp4,Family,Normal,front,Normal,1.8,1280x720,60.0,OK
+data/raw/demo_dataset/Improve/Improve_normal_front_normal.mp4,Improve,Normal,front,Normal,2.0,1280x720,60.0,OK
+data/raw/demo_dataset/Improve/Improve_normal_right_normal.mp4,Improve,Normal,right,Normal,1.583,1280x720,60.0,OK
+data/raw/demo_dataset/Like/Like_Dim_front_normal.mp4,Like,Dim,front,Normal,1.5,1280x720,30.0,OK
+data/raw/demo_dataset/Like/Like_normal_front_normal.mp4,Like,Normal,front,Normal,1.283,1280x720,60.0,OK
+data/raw/demo_dataset/Meet/Meet_normal_front_normal.mp4,Meet,Normal,front,Normal,1.483,1280x720,60.0,OK
+data/raw/demo_dataset/Meet/Meet_normal_left_normal.mp4,Meet,Normal,left,Normal,1.05,1280x720,60.0,OK
+data/raw/demo_dataset/More/More_normal_front_normal.mp4,More,Normal,front,Normal,1.65,1280x720,60.0,OK
+data/raw/demo_dataset/More/More_normal_right_normal.mp4,More,Normal,right,Normal,2.05,1280x720,60.0,OK
+data/raw/demo_dataset/Want/Want_normal_front_Occlusion.mp4,Want,Normal,front,Occlusion,1.1,1280x720,60.0,OK
+data/raw/demo_dataset/Want/Want_normal_front_normal.mp4,Want,Normal,front,Normal,0.8,1280x720,60.0,OK
+data/raw/demo_dataset/White/White_normal_front_normal.mp4,White,Normal,front,Normal,1.233,1280x720,60.0,OK
+data/raw/demo_dataset/White/White_normal_right_normal.mp4,White,Normal,right,Normal,1.267,1280x720,60.0,OK
+data/raw/demo_dataset/Work/Work_Bright_front_Normal.mp4,Work,Bright,front,Normal,1.5,1280x720,60.0,OK
+data/raw/demo_dataset/Work/Work_normal_front_normal.mp4,Work,Normal,front,Normal,1.55,1280x720,60.0,OK
+data/raw/demo_dataset/Yes/Yes_normal_front_close.mp4,Yes,Normal,front,Close,1.483,1280x720,60.0,OK
+data/raw/demo_dataset/Yes/Yes_normal_front_normal.mp4,Yes,Normal,front,Normal,1.35,1280x720,60.0,OK

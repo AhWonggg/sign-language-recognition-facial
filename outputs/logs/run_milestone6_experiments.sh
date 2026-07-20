@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-cd "d:\School\SLR Interpret\sign-language-recognition-facial"
+# Run from the repository root.
 PY=.venv/Scripts/python.exe
 REG="--class-weighted --dropout 0.4 --weight-decay 1e-3 --label-smoothing 0.1"
 

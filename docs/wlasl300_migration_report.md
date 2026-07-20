@@ -1,7 +1,7 @@
 # WLASL100 -> WLASL300 Migration Report
 
 Date: 2026-07-20
-Source: `D:\School\Capstone\WLASL` (raw WLASL corpus, download tooling)
+Source: `<external WLASL source repo>` (raw WLASL corpus, download tooling)
 Target: this repo (`sign-language-recognition-facial`)
 
 ## Summary
@@ -22,7 +22,7 @@ Target: this repo (`sign-language-recognition-facial`)
 
 ## Phase 1: Source audit
 
-The source repo (`D:\School\Capstone\WLASL`) already contained the full WLASL2000
+The source repo (`<external WLASL source repo>`) already contained the full WLASL2000
 metadata (`start_kit/WLASL_v0.3.json`, `dataset/metadata/wlasl_metadata_updated.csv`
 with 21,083 instances across all 2,000 official classes) as well as the canonical
 per-class benchmark ordering used by the original WLASL paper
@@ -44,7 +44,7 @@ no manual curation.
 
 ## Phase 3: Download
 
-`D:\School\Capstone\WLASL\scripts\download_wlasl300_subset.py` (new script,
+`<external WLASL source repo>/scripts/download_wlasl300_subset.py` (new script,
 mirrors the existing WLASL100 downloader but runs 12-way concurrent and covers
 the full 0-299 class range) was run against the SOURCE repo. It skips any
 video already on disk, so the 723 videos already downloaded for WLASL100 were

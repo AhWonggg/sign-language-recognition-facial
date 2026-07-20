@@ -172,7 +172,7 @@ adding facial landmarks from the effect of the architecture upgrade itself.
   full experiment table, ablation, and the facial-contribution finding
   (facial landmarks measurably *hurt* accuracy once architecture/training
   recipe are controlled for - see that report's Section 9 for why)
-- `docs/facial_multimodal_slr_final_report.md` - an earlier, superseded
+- `docs/archive/facial_multimodal_slr_final_report.md` - an earlier, superseded
   pass kept for its literature review
 
 ## Milestone 7: System Integration and Demonstration
@@ -191,3 +191,26 @@ accuracy / 55.0% top-5 on WLASL300) into a runnable system:
   split is signer-disjoint)
 - `docs/system_integration_report.md` - architecture, workflow, deployment
   requirements, and limitations of the deployed system
+
+## Obtaining the datasets
+
+Raw video files are not included in this repository (dataset licensing +
+repository size). To reproduce from scratch:
+
+1. Download the WLASL dataset following the official instructions at
+   [dxli94/WLASL](https://github.com/dxli94/WLASL).
+2. Run `scripts/build_wlasl300_metadata.py`, `scripts/copy_wlasl300_assets.py`,
+   and `scripts/build_wlasl300_quality_report.py` (set the `WLASL_SOURCE_ROOT`
+   environment variable to your local WLASL clone) to reproduce this
+   project's WLASL300 subset.
+3. Run `scripts/run_wlasl300_extraction.py` to reproduce the extracted
+   landmark/feature tensors.
+4. All trained checkpoints and metrics are already included under
+   `outputs/models/`, so training does not need to be re-run to reproduce
+   the reported results - only to verify them from scratch.
+
+The self-recorded demonstration dataset (`data/raw/demo_dataset/`) is
+personal recordings and is not distributed; `data/metadata/demo_dataset_*.csv`
+documents its structure and `results/demo_dataset_predictions.csv` contains
+its full evaluation results, so the demo dataset's *findings* are
+reproducible even though the *recordings* are not.

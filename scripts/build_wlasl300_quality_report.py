@@ -4,7 +4,7 @@ to the WLASL300 subset, ahead of copying videos into this repo and running
 extraction.
 
 Probes videos directly in the SOURCE repo's dataset/videos/ (where
-scripts/download_wlasl300_subset.py in D:\\School\\Capstone\\WLASL landed
+scripts/download_wlasl300_subset.py in the external WLASL source repo landed
 them) - this runs before Phase 5's copy step, matching the migration plan's
 Phase 4 -> Phase 5 order. Does not delete or move anything; failed videos are
 marked via exclude_reason, not removed, so downstream phases can still see
@@ -16,6 +16,7 @@ Usage:
 
 from __future__ import annotations
 
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -27,7 +28,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import config
 
-SOURCE_VIDEOS_DIR = Path(r"D:\School\Capstone\WLASL\dataset\videos")
+# Points to a local clone of the external WLASL source repo (dxli94/WLASL),
+# not part of this repository. Override with the WLASL_SOURCE_ROOT env var.
+SOURCE_VIDEOS_DIR = Path(os.environ.get("WLASL_SOURCE_ROOT", "../WLASL")) / "dataset" / "videos"
 
 TOO_SHORT_FRAMES = 8
 TOO_LONG_FRAMES = 300

@@ -1,14 +1,14 @@
 # Migration Backup Audit: How2Sign → WLASL
 
 Records the WLASL-to-target migration performed on 2026-07-20, sourced from
-`D:\School\Capstone\WLASL`. Pre-migration state was committed as
+`<external WLASL source repo>`. Pre-migration state was committed as
 `c9b9d2e` ("Snapshot Milestone 3/4 How2Sign work before WLASL migration") so
 nothing described below is unrecoverable via git history even where a file
 is moved on disk.
 
 **Zero files were deleted.** Everything obsoleted by the WLASL pipeline was
 moved under `_archive_how2sign/` (preserving its original relative path),
-never removed from disk. `D:\School\Capstone\how2sign.zip`, which the task
+never removed from disk. `<external Capstone folder>/how2sign.zip`, which the task
 asked to remove, was already absent from disk before this migration started
 (verified directly) - no action was needed for it.
 

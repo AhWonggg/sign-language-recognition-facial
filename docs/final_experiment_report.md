@@ -3,7 +3,7 @@
 Dataset: WLASL300. Date: 2026-07-20. All experiments seed=42, CPU-only
 (`torch==2.13.0+cpu`, no CUDA available in this environment).
 
-**Supersedes** `docs/facial_multimodal_slr_final_report.md` (2026-07-20,
+**Supersedes** `docs/archive/facial_multimodal_slr_final_report.md` (2026-07-20,
 earlier the same day). That report's headline conclusion — a small but real
 positive facial contribution — does not survive the controlled ablation
 added in this pass (Section 9). It is kept for its literature review and is

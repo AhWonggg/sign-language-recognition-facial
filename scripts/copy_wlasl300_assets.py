@@ -1,5 +1,5 @@
 """Copies WLASL300 video files from the SOURCE repo
-(D:\\School\\Capstone\\WLASL\\dataset\\videos) into this repo's
+(<external WLASL source repo>/dataset/videos) into this repo's
 dataset/videos/, and writes dataset/metadata/dataset_version.json.
 
 Only copies files not already present here (the WLASL100 subset - classes
@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 from datetime import date
@@ -26,7 +27,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import config
 
-SOURCE_VIDEOS_DIR = Path(r"D:\School\Capstone\WLASL\dataset\videos")
+# Points to a local clone of the external WLASL source repo (dxli94/WLASL),
+# not part of this repository. Override with the WLASL_SOURCE_ROOT env var.
+SOURCE_VIDEOS_DIR = Path(os.environ.get("WLASL_SOURCE_ROOT", "../WLASL")) / "dataset" / "videos"
 METADATA_CSV = config.DATA_METADATA_DIR / "wlasl300_metadata.csv"
 DATASET_VERSION_JSON = config.DATA_METADATA_DIR / "dataset_version.json"
 

@@ -2,7 +2,7 @@
 manifest (Milestone: WLASL100 -> WLASL300 scale-up).
 
 WLASL300 is defined as classes 0-299 of the canonical WLASL benchmark
-ordering (D:\\School\\Capstone\\WLASL\\code\\I3D\\preprocess\\wlasl_class_list.txt,
+ordering (<WLASL source repo>/code/I3D/preprocess/wlasl_class_list.txt,
 the same ordering nslt_300.json uses), NOT an arbitrary "first 300 glosses"
 cut - this keeps the subset reproducible and comparable to published WLASL
 benchmarks. Classes 0-99 are exactly the existing WLASL100 subset, so
@@ -23,10 +23,13 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-SOURCE_ROOT = Path(r"D:\School\Capstone\WLASL")
+# Points to a local clone of the external WLASL source repo (dxli94/WLASL),
+# not part of this repository. Override with the WLASL_SOURCE_ROOT env var.
+SOURCE_ROOT = Path(os.environ.get("WLASL_SOURCE_ROOT", "../WLASL"))
 
 CLASS_LIST_PATH = SOURCE_ROOT / "code" / "I3D" / "preprocess" / "wlasl_class_list.txt"
 WLASL_JSON_PATH = SOURCE_ROOT / "start_kit" / "WLASL_v0.3.json"

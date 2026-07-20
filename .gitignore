@@ -262,3 +262,23 @@ models/*.onnx
 
 # VS Code settings
 .vscode/
+
+# ==============================
+# Cleanup audit additions (2026-07-21)
+# ==============================
+
+# Flask upload staging - must never contain a committed user video
+outputs/uploads/
+
+# Webcam demo's local run log - not reproducible, grows with local usage
+outputs/webcam_prediction_history.json
+
+# Preprocessing/run logs (outputs/models/** metrics and checkpoints stay tracked - see README)
+outputs/logs/*.log
+
+# OS junk files
+Thumbs.db
+.DS_Store
+
+# IDE settings
+.idea/
