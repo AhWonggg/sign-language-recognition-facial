@@ -1,0 +1,283 @@
+{
+  "target_words": [
+    "sorry",
+    "what",
+    "really",
+    "ok",
+    "fine",
+    "wow",
+    "no",
+    "stop",
+    "come",
+    "go"
+  ],
+  "display_names": {
+    "sorry": "Sorry",
+    "what": "What",
+    "really": "Really",
+    "ok": "Okay",
+    "fine": "Fine",
+    "wow": "Wow",
+    "no": "No",
+    "stop": "Stop",
+    "come": "Come",
+    "go": "Go"
+  },
+  "manifest_clips": 363,
+  "included": 357,
+  "excluded": 6,
+  "included_by_source": {
+    "WLASL": 41,
+    "ASL_Citizen": 316
+  },
+  "included_by_split": {
+    "train": 185,
+    "test": 126,
+    "val": 46
+  },
+  "split_by_source": {
+    "train": {
+      "WLASL": 26,
+      "ASL_Citizen": 159
+    },
+    "val": {
+      "ASL_Citizen": 35,
+      "WLASL": 11
+    },
+    "test": {
+      "ASL_Citizen": 122,
+      "WLASL": 4
+    }
+  },
+  "signers_by_split": {
+    "train": 33,
+    "val": 11,
+    "test": 13
+  },
+  "per_word": {
+    "sorry": {
+      "total": 33,
+      "by_source": {
+        "WLASL": 3,
+        "ASL_Citizen": 30
+      },
+      "by_split": {
+        "train": 18,
+        "test": 12,
+        "val": 3
+      },
+      "signers": 31,
+      "source_annotations": [
+        "ASL_Citizen:SORRY/C_01_020",
+        "WLASL:sorry/0"
+      ]
+    },
+    "what": {
+      "total": 34,
+      "by_source": {
+        "WLASL": 2,
+        "ASL_Citizen": 32
+      },
+      "by_split": {
+        "train": 17,
+        "test": 14,
+        "val": 3
+      },
+      "signers": 29,
+      "source_annotations": [
+        "ASL_Citizen:WHAT1/D_02_094",
+        "WLASL:what/0"
+      ]
+    },
+    "really": {
+      "total": 34,
+      "by_source": {
+        "WLASL": 3,
+        "ASL_Citizen": 31
+      },
+      "by_split": {
+        "val": 5,
+        "train": 16,
+        "test": 13
+      },
+      "signers": 33,
+      "source_annotations": [
+        "ASL_Citizen:REALLY/B_02_021",
+        "WLASL:really/0"
+      ]
+    },
+    "ok": {
+      "total": 35,
+      "by_source": {
+        "WLASL": 4,
+        "ASL_Citizen": 31
+      },
+      "by_split": {
+        "train": 19,
+        "val": 6,
+        "test": 10
+      },
+      "signers": 32,
+      "source_annotations": [
+        "ASL_Citizen:OK/F_03_080",
+        "WLASL:ok/0"
+      ]
+    },
+    "fine": {
+      "total": 43,
+      "by_source": {
+        "WLASL": 4,
+        "ASL_Citizen": 39
+      },
+      "by_split": {
+        "train": 22,
+        "val": 5,
+        "test": 16
+      },
+      "signers": 34,
+      "source_annotations": [
+        "ASL_Citizen:FINE1/C_01_043",
+        "WLASL:fine/0"
+      ]
+    },
+    "wow": {
+      "total": 37,
+      "by_source": {
+        "WLASL": 6,
+        "ASL_Citizen": 31
+      },
+      "by_split": {
+        "train": 21,
+        "test": 12,
+        "val": 4
+      },
+      "signers": 32,
+      "source_annotations": [
+        "ASL_Citizen:WOW/F_01_002",
+        "WLASL:wow/0"
+      ]
+    },
+    "no": {
+      "total": 36,
+      "by_source": {
+        "WLASL": 6,
+        "ASL_Citizen": 30
+      },
+      "by_split": {
+        "train": 20,
+        "val": 5,
+        "test": 11
+      },
+      "signers": 36,
+      "source_annotations": [
+        "ASL_Citizen:NO/C_03_041",
+        "WLASL:no/0"
+      ]
+    },
+    "stop": {
+      "total": 34,
+      "by_source": {
+        "WLASL": 3,
+        "ASL_Citizen": 31
+      },
+      "by_split": {
+        "train": 19,
+        "test": 12,
+        "val": 3
+      },
+      "signers": 30,
+      "source_annotations": [
+        "ASL_Citizen:STOP/D_01_010",
+        "WLASL:stop/0"
+      ]
+    },
+    "come": {
+      "total": 34,
+      "by_source": {
+        "WLASL": 4,
+        "ASL_Citizen": 30
+      },
+      "by_split": {
+        "train": 16,
+        "val": 5,
+        "test": 13
+      },
+      "signers": 30,
+      "source_annotations": [
+        "ASL_Citizen:COME/C_03_074",
+        "WLASL:come/0"
+      ]
+    },
+    "go": {
+      "total": 37,
+      "by_source": {
+        "WLASL": 6,
+        "ASL_Citizen": 31
+      },
+      "by_split": {
+        "train": 17,
+        "val": 7,
+        "test": 13
+      },
+      "signers": 34,
+      "source_annotations": [
+        "ASL_Citizen:GO/C_03_056",
+        "WLASL:go/0"
+      ]
+    }
+  },
+  "excluded_clips": [
+    {
+      "video_id": "62964",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "62965",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "62968",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "62970",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "69531",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "21874",
+      "source": "WLASL",
+      "source_gloss": "fine",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'fine' variant 1 is a different sign (accepted: 0)"
+    }
+  ],
+  "byte_identical_duplicates": 0,
+  "self_recorded": {
+    "enabled": false,
+    "manifest_path": "D:\\School\\SLR Interpret\\sign-language-recognition-facial\\data\\metadata\\self_recorded_custom10_manifest.csv",
+    "manifest_exists": false,
+    "available": false,
+    "clips": 0,
+    "message": "disabled (config.SELF_RECORDED_ENABLED is False); self-recorded data is not used"
+  },
+  "integrity_failures": []
+}

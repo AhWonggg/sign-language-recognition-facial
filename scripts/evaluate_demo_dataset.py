@@ -31,7 +31,8 @@ OUTPUT_PATH = config.PROJECT_ROOT / "results" / "demo_dataset_predictions.csv"
 
 def main() -> None:
     manifest = pd.read_csv(MANIFEST_PATH)
-    predictor = SignPredictor()
+    # Evaluates the archived WLASL300 model, not the current custom10 one.
+    predictor = SignPredictor(profile="wlasl300")
 
     rows = []
     top1_correct = 0

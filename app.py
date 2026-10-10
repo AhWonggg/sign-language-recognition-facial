@@ -1,10 +1,12 @@
-"""Milestone 7: Flask demonstration interface for the production sign
-recognition pipeline (src/inference.py, Hand-only Transformer).
+"""Flask demonstration interface for the production sign recognition
+pipeline (src/inference.py). Loads the model selected by
+config.INFERENCE_PROFILE - by default the custom 10-sign model.
 
-Upload a short video of a single WLASL-style sign -> top-5 gloss
-predictions with confidence, processing FPS, and a running prediction
-history for the current server session (in-memory, not persisted - a demo
-convenience, not a database).
+Upload a short video of a single sign -> ranked sign predictions with
+confidence, hand and face detection rates, processing FPS, and a running
+prediction history for the current server session (in-memory, not persisted -
+a demo convenience, not a database). Uploaded videos are deleted as soon as
+the prediction returns.
 
 Usage:
     python app.py
@@ -52,13 +54,17 @@ def _allowed_file(filename: str) -> bool:
     return Path(filename).suffix.lower() in ALLOWED_EXTENSIONS
 
 
+@app.context_processor
+def _model_context() -> dict:
+    return {"model_name": _predictor.model_name if _predictor else "(no model loaded)"}
+
+
 @app.route("/")
 def index():
     return render_template(
         "index.html",
         history=_history,
         predictor_error=_predictor_error,
-        model_name="Hand-only Transformer (Milestone 6 Experiment A)",
     )
 
 
@@ -103,11 +109,13 @@ def predict():
     entry = {
         "source_name": file.filename,
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "top1_gloss": result.top1.gloss,
+        "top1_gloss": result.top1.display,
         "top1_confidence": result.top1.confidence,
-        "predictions": [(p.gloss, p.confidence) for p in result.predictions],
+        "predictions": [(p.display, p.confidence) for p in result.predictions],
         "num_frames": result.num_frames,
         "hand_detection_rate": result.hand_detection_rate,
+        "face_detection_rate": result.face_detection_rate,
+        "modalities_used": " + ".join(result.modalities_used),
         "processing_fps": result.processing_fps,
         "total_seconds": result.total_seconds,
         "warning": result.warning,

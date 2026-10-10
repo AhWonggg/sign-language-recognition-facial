@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>WLASL Sign Recognition Demo</title>
+<title>ASL Sign Recognition Demo</title>
 <style>
   :root { color-scheme: light dark; }
   body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
@@ -29,7 +29,7 @@
 </style>
 </head>
 <body>
-  <h1>WLASL Isolated Sign Recognition — Demo</h1>
+  <h1>ASL Isolated Sign Recognition — Demo</h1>
   <p class="subtitle">Production model: <b>{{ model_name }}</b> &middot; upload a short clip of one sign</p>
 
   {% if predictor_error %}
@@ -63,6 +63,8 @@
     <div class="stat-grid">
       <div><b>{{ result.num_frames }}</b>frames processed</div>
       <div><b>{{ (result.hand_detection_rate * 100) | round(0) | int }}%</b>hand detection rate</div>
+      <div><b>{% if result.face_detection_rate is none %}not run{% else %}{{ (result.face_detection_rate * 100) | round(0) | int }}%{% endif %}</b>face detection rate</div>
+      <div><b>{{ result.modalities_used }}</b>used for prediction</div>
       <div><b>{{ result.processing_fps | round(1) }}</b>processing FPS</div>
       <div><b>{{ result.total_seconds | round(2) }}s</b>total time</div>
     </div>

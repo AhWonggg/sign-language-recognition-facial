@@ -24,17 +24,61 @@ architectures - is documented in full below and in `docs/` as an
 | Milestone 6 | Full experiment ablation (A-H) + controlled facial-contribution analysis - **facial landmarks do not improve isolated-gloss recognition here**; hand-only Transformer is the best model (27.3% test acc / 55.0% top-5 on WLASL300, 296 classes). Full report: `docs/final_experiment_report.md` |
 | Milestone 7 | System integration: production inference pipeline (`src/inference.py`), Flask demo (`app.py`), webcam demo (`scripts/run_webcam_demo.py`). Report: `docs/system_integration_report.md` |
 
-## Quick start (production demo)
+## Current system: ten ASL signs (WLASL + ASL Citizen)
+
+The active pipeline recognises ten isolated ASL signs - **Sorry, What, Really,
+Okay, Fine, Wow, No, Stop, Come, Go** - from clips drawn from two open
+datasets: WLASL and ASL Citizen (the video corpus annotated with ASL-LEX
+glosses; "ASL-Lex" in the project brief). MediaPipe extracts hand, face and
+pose landmarks from every clip; models are trained on hands alone
+(gesture-only baseline) or on hands + face. Reports:
+`docs/custom10_part1_report.md` (implementation, label mapping, detection and
+test results) and `docs/custom10_part2_findings_and_roadmap.md` (findings,
+flowcharts, facial-expression roadmap).
 
 ```bash
 pip install -r requirements.txt
+
+# 1. Sample table, split and label maps (needs the two source annotation files once)
+python scripts/build_custom10_dataset.py --wlasl-index <WLASL_v0.3.json> --asl-citizen-root <ASL_Citizen>
+python scripts/build_custom10_dataset.py --check          # re-verify later, no external files
+
+# 2. MediaPipe hand / face / pose landmarks + detection report (resume-safe)
+python scripts/run_custom10_extraction.py
+
+# 3. Fuse into padded training tensors
+python -m src.preprocessing.build_custom10_multimodal_features
+
+# 4. Train (gesture-only baseline, then hand + face)
+python scripts/train_custom10.py --mode hand --run-name hand_only_transformer --class-weighted --augment
+python scripts/train_custom10.py --mode face_hand --run-name face_hand_joint_transformer --class-weighted --augment
+
+# 5. End-to-end check of the production predictor on the raw test videos
+python scripts/evaluate_custom10.py
+
+# 6. Demos (load outputs/models/custom10/hand_only_transformer by default)
 python app.py                        # Flask web demo at http://127.0.0.1:5000
-python scripts/run_webcam_demo.py    # live webcam record-and-predict demo
+python scripts/run_webcam_demo.py    # webcam record-and-predict demo
+
+# Tests
+python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py
 ```
 
-Both require the trained checkpoint at
-`outputs/models/wlasl300_hybrid/exp_a_hand_only_transformer/checkpoint.pt`
-(produced by `scripts/train_wlasl300_single_modality.py --mode hand`).
+The videos and everything derived from them stay local (`dataset/videos`,
+`dataset/processed` are git-ignored): ASL Citizen's licence allows
+non-commercial research use only and forbids redistributing the data.
+
+A self-recorded set of the ten signs is planned but not collected. It is
+switched off (`config.SELF_RECORDED_ENABLED = False`) and nothing above needs
+it.
+
+### Archived WLASL300 model
+
+The Milestone 6/7 hand-only Transformer (296 WLASL300 classes) is still in
+`outputs/models/wlasl300_hybrid/`, but the WLASL300 videos and metadata were
+replaced by the ten-sign dataset, so it only loads after that metadata is
+restored (`SLR_INFERENCE_PROFILE=wlasl300`). The sections below describe that
+earlier work.
 
 ---
 

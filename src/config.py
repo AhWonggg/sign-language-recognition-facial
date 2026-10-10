@@ -256,3 +256,78 @@ WLASL300_HAND_ONLY_OUTPUT_DIR = MODELS_OUTPUT_DIR / "wlasl300_hand_only"
 # candidates and their regularization/augmentation iterations - see
 # scripts/train_wlasl300_hybrid.py, each run gets its own --run-name subdir.
 WLASL300_HYBRID_OUTPUT_DIR = MODELS_OUTPUT_DIR / "wlasl300_hybrid"
+
+# --- Custom 10-word vocabulary (WLASL + ASL Citizen / ASL-LEX) ---------------
+# Current dataset configuration. dataset/videos holds one flat folder of
+# single-sign clips from two sources: WLASL (numeric video ids) and ASL Citizen
+# (asl_citizen_<participant>_<file stem> ids). "ASL-Lex" in the project brief
+# refers to ASL Citizen here: ASL-LEX itself is a lexical database with no
+# training video, and ASL Citizen is the video corpus annotated with ASL-LEX
+# glosses and codes - see src/vocabulary.py and docs/custom10_part1_report.md.
+# Everything below lives in its own tree so the archived WLASL100/WLASL300
+# tracks above are never read or overwritten by this one.
+import os as _os
+
+CUSTOM10_MANIFEST_PATH = DATASET_DIR / "manifest.csv"
+# Optional external annotation sources, only needed to (re)build the sample
+# table in scripts/build_custom10_dataset.py. Nothing downstream reads them.
+WLASL_INDEX_JSON_PATH = Path(_os.environ.get("WLASL_INDEX_JSON", str(WLASL_JSON_PATH)))
+ASL_CITIZEN_ROOT = Path(_os.environ.get("ASL_CITIZEN_ROOT", str(PROJECT_ROOT / "external" / "ASL_Citizen")))
+
+CUSTOM10_SAMPLES_PATH = DATA_METADATA_DIR / "custom10_samples.csv"
+CUSTOM10_SPLIT_PATH = DATA_METADATA_DIR / "custom10_split.csv"
+CUSTOM10_LABEL_TO_ID_PATH = DATA_METADATA_DIR / "custom10_label_to_id.json"
+CUSTOM10_ID_TO_LABEL_PATH = DATA_METADATA_DIR / "custom10_id_to_label.json"
+CUSTOM10_SEQUENCE_STATS_PATH = DATA_METADATA_DIR / "custom10_sequence_length_stats.json"
+CUSTOM10_FUSION_MANIFEST_PATH = DATA_METADATA_DIR / "custom10_multimodal_fusion_manifest.csv"
+
+CUSTOM10_PROCESSED_DIR = DATA_PROCESSED_DIR / "custom10"
+CUSTOM10_FACIAL_LANDMARKS_DIR = CUSTOM10_PROCESSED_DIR / "landmarks" / "face"
+CUSTOM10_HAND_LANDMARKS_DIR = CUSTOM10_PROCESSED_DIR / "landmarks" / "hand"
+CUSTOM10_POSE_LANDMARKS_DIR = CUSTOM10_PROCESSED_DIR / "landmarks" / "pose"
+CUSTOM10_FACE_FEATURES_DIR = CUSTOM10_PROCESSED_DIR / "face"
+CUSTOM10_HAND_FEATURES_DIR = CUSTOM10_PROCESSED_DIR / "hand"
+CUSTOM10_POSE_FEATURES_DIR = CUSTOM10_PROCESSED_DIR / "pose"
+# Padded training tensors. Same raw_face[0:1434] + hand[1434:1566] +
+# pose[1566:1598] column order as WLASL300_RAW_FACE_HAND_POSE_DIR, so the
+# existing models in src/models/fusion_variants.py work unchanged.
+CUSTOM10_RAW_FACE_HAND_POSE_DIR = CUSTOM10_PROCESSED_DIR / "raw_face_hand_pose"
+CUSTOM10_MASKS_DIR = CUSTOM10_PROCESSED_DIR / "masks"
+CUSTOM10_LABELS_DIR = CUSTOM10_PROCESSED_DIR / "labels"
+CUSTOM10_RAW_FACE_SLICE = WLASL300_RAW_FACE_SLICE
+CUSTOM10_HAND_SLICE = slice(478 * 3, 478 * 3 + 132)
+CUSTOM10_HAND_POSE_SLICE = WLASL300_RAW_HAND_POSE_SLICE
+CUSTOM10_FEATURE_DIM = WLASL300_RAW_FACE_HAND_POSE_DIM
+CUSTOM10_SEQUENCE_LENGTH_PERCENTILE = 95
+
+CUSTOM10_MODELS_OUTPUT_DIR = MODELS_OUTPUT_DIR / "custom10"
+CUSTOM10_REPORTS_DIR = OUTPUTS_DIR / "custom10"
+CUSTOM10_DETECTION_REPORT_PATH = CUSTOM10_REPORTS_DIR / "detection_report.csv"
+CUSTOM10_DETECTION_SUMMARY_PATH = CUSTOM10_REPORTS_DIR / "detection_summary.json"
+CUSTOM10_DATASET_REPORT_PATH = CUSTOM10_REPORTS_DIR / "dataset_report.json"
+# Run directory (under CUSTOM10_MODELS_OUTPUT_DIR) that src/inference.py,
+# app.py and scripts/run_webcam_demo.py load by default.
+CUSTOM10_DEFAULT_RUN_NAME = "hand_only_transformer"
+# A sample counts as having a modality "reliably" detected when at least this
+# fraction of its frames have it; "detected at all" (>= 1 frame) is reported
+# alongside it so neither definition hides the other.
+CUSTOM10_RELIABLE_DETECTION_RATE = 0.5
+
+# Which trained model the demo entry points load: "custom10" (current) or
+# "wlasl300" (archived Milestone 6/7 model; needs the WLASL300 metadata that
+# now lives only in the 2026-10-07 backup zip).
+INFERENCE_PROFILE = _os.environ.get("SLR_INFERENCE_PROFILE", "custom10")
+
+# --- Self-recorded dataset (NOT COLLECTED YET) -------------------------------
+# Recordings of the ten target signs are planned but do not exist. Everything
+# that would consume them is gated on this flag, which stays False until the
+# clips and SELF_RECORDED_MANIFEST_PATH are actually present. Nothing in the
+# current pipeline needs them. Expected manifest columns:
+#   video_id, word, signer_id, video_path[, lighting, camera_angle, notes]
+SELF_RECORDED_ENABLED = _os.environ.get("SLR_SELF_RECORDED", "0") == "1"
+SELF_RECORDED_DIR = PROJECT_ROOT / "data" / "raw" / "self_recorded_custom10"
+SELF_RECORDED_MANIFEST_PATH = PROJECT_ROOT / "data" / "metadata" / "self_recorded_custom10_manifest.csv"
+# Run MediaPipe FaceLandmarker at inference even when the loaded model only
+# uses hands, so the demo reports hand and face detection side by side. Costs
+# extra time per frame; set SLR_REPORT_FACE=0 to skip it for a hand-only model.
+INFERENCE_REPORT_FACE_DETECTION = _os.environ.get("SLR_REPORT_FACE", "1") == "1"

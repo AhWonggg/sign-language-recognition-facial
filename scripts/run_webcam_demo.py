@@ -161,8 +161,9 @@ def _run_prediction(predictor: SignPredictor, frame_buffer: list, history: list[
         print(f"ERROR during prediction: {exc}")
         return [], [f"ERROR: {exc}"], (0, 0, 255)
 
-    lines = [f"#{i+1} {p.gloss}  {p.confidence*100:4.1f}%" for i, p in enumerate(result.predictions)]
-    lines.append(f"fps={result.processing_fps:.1f}  hand_detect={result.hand_detection_rate*100:.0f}%")
+    lines = [f"#{i+1} {p.display}  {p.confidence*100:4.1f}%" for i, p in enumerate(result.predictions)]
+    face_text = "not run" if result.face_detection_rate is None else f"{result.face_detection_rate*100:.0f}%"
+    lines.append(f"fps={result.processing_fps:.1f}  hand_detect={result.hand_detection_rate*100:.0f}%  face_detect={face_text}")
     color = (0, 0, 255) if result.warning else (0, 200, 0)
     if result.warning:
         lines.append(result.warning)

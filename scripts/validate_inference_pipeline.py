@@ -49,7 +49,8 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    predictor = SignPredictor()
+    # Evaluates the archived WLASL300 model, not the current custom10 one.
+    predictor = SignPredictor(profile="wlasl300")
 
     split_df = pd.read_csv(config.WLASL300_SPLIT_PATH, dtype={"video_id": str, "gloss": str})
     test_rows = split_df[split_df["split"] == "test"].reset_index(drop=True)
