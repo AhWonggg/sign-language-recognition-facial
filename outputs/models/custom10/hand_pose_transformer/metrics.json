@@ -1,0 +1,118 @@
+{
+  "model": "custom10_hand_pose",
+  "run_name": "hand_pose_transformer",
+  "mode": "hand_pose",
+  "params": 222763,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 68,
+  "epochs_run": 83,
+  "training_time_seconds": 268.6423497200012,
+  "train": {
+    "loss": 0.05594812947753314,
+    "accuracy": 1.0,
+    "top5_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0
+  },
+  "val": {
+    "loss": 0.21828687644523123,
+    "accuracy": 0.9565217391304348,
+    "top5_accuracy": 0.9782608695652174,
+    "macro_f1": 0.9457142857142857,
+    "macro_precision": 0.9550000000000001,
+    "macro_recall": 0.9466666666666667
+  },
+  "test": {
+    "loss": 0.47071386637195706,
+    "accuracy": 0.8650793650793651,
+    "top5_accuracy": 0.9761904761904762,
+    "macro_f1": 0.8580523459030719,
+    "macro_precision": 0.863452380952381,
+    "macro_recall": 0.8670017482517484
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 0.7,
+      "recall": 0.5,
+      "f1-score": 0.5833333333333334,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 0.9166666666666666,
+      "recall": 0.8461538461538461,
+      "f1-score": 0.88,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "f1-score": 0.8333333333333334,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 0.9375,
+      "recall": 0.9375,
+      "f1-score": 0.9375,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.9166666666666666,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9166666666666666,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 0.875,
+      "recall": 0.6363636363636364,
+      "f1-score": 0.7368421052631579,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8333333333333334,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.8125,
+      "recall": 1.0,
+      "f1-score": 0.896551724137931,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 0.9285714285714286,
+      "recall": 1.0,
+      "f1-score": 0.9629629629629629,
+      "support": 13.0
+    }
+  },
+  "args": {
+    "mode": "hand_pose",
+    "run_name": "hand_pose_transformer",
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4,
+    "patience": 15,
+    "seed": 42,
+    "class_weighted": true,
+    "label_smoothing": 0.1,
+    "augment": true,
+    "output_dir": null
+  }
+}

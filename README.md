@@ -3,8 +3,10 @@
 Transformer-based isolated sign language recognition with multimodal
 facial landmark investigation.
 
-The production system recognises isolated WLASL gloss signs from hand
-landmarks using a Transformer sequence model. A separate research phase
+The current system recognises ten isolated ASL signs from MediaPipe hand
+(and optionally face) landmarks using a Transformer sequence model - see
+"Current system" below. An earlier production model covered 296 WLASL
+glosses from hand landmarks. A separate research phase
 (Milestones 2-6) investigated whether fusing facial non-manual-marker
 landmarks alongside hand/pose data could improve recognition; a controlled
 ablation (`docs/final_experiment_report.md`) found that it does not on this
@@ -23,6 +25,7 @@ architectures - is documented in full below and in `docs/` as an
 | Milestone 5 | Transformer architecture research and selection (`docs/architecture_selection.md`) |
 | Milestone 6 | Full experiment ablation (A-H) + controlled facial-contribution analysis - **facial landmarks do not improve isolated-gloss recognition here**; hand-only Transformer is the best model (27.3% test acc / 55.0% top-5 on WLASL300, 296 classes). Full report: `docs/final_experiment_report.md` |
 | Milestone 7 | System integration: production inference pipeline (`src/inference.py`), Flask demo (`app.py`), webcam demo (`scripts/run_webcam_demo.py`). Report: `docs/system_integration_report.md` |
+| Ten-sign system (2026-10) | Vocabulary narrowed to ten signs on WLASL + ASL Citizen (357 clips, signer-independent split). MediaPipe found a hand and a face in all 363 clips. Hand-only Transformer: 86.5% test accuracy on 126 unseen-signer clips; hand + face: 88.9%, not a statistically significant difference (McNemar p = 0.55). Reports: `docs/custom10_part1_report.md`, `docs/custom10_part2_findings_and_roadmap.md` |
 
 ## Current system: ten ASL signs (WLASL + ASL Citizen)
 

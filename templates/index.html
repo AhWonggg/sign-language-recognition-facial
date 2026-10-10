@@ -95,10 +95,10 @@
   </div>
 
   <p class="note">
-    This model uses <b>hand landmarks only</b>. A separate research phase investigated
-    fusing facial (non-manual marker) landmarks; a controlled ablation found facial
-    input did not improve isolated single-sign recognition on this dataset and was not
-    used in the production model — see <code>docs/final_experiment_report.md</code>.
+    The loaded model predicts from the modalities shown under "used for prediction".
+    The face detection rate reports whether MediaPipe located a face mesh in the clip;
+    it is not a facial-expression reading. Uploaded videos are deleted after each
+    prediction — see <code>docs/custom10_part1_report.md</code>.
   </p>
 </body>
 </html>

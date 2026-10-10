@@ -13,6 +13,9 @@ The detection report is computed from the raw landmark arrays on disk, one
 row per clip, with hands and face reported separately:
 
     hand_frames / face_frames   frames with a real (non-zero-filled) detection
+    hand_span_frames / hand_rate_in_span   frames from the first to the last
+        hand detection, and the share of those with a hand - separates "hands
+        not in view yet / any more" at the ends of a clip from dropouts mid-sign
     hand_detected / face_detected          at least one such frame
     hand_reliable / face_reliable          >= config.CUSTOM10_RELIABLE_DETECTION_RATE of frames
     status   both | hand_only | face_only | neither | error
@@ -81,6 +84,8 @@ REPORT_COLUMNS = [
     "face_rate",
     "pose_rate",
     "both_rate",
+    "hand_span_frames",
+    "hand_rate_in_span",
     "hand_detected",
     "face_detected",
     "hand_reliable",
@@ -185,6 +190,9 @@ def detection_row(sample: dict, stage_error: str = "") -> dict:
         pose_ok = np.array([is_valid_pose(pose[i]) for i in range(frames)])
         both = hand & face_ok
 
+        hand_idx = np.flatnonzero(hand)
+        span = int(hand_idx[-1] - hand_idx[0] + 1) if len(hand_idx) else 0
+
         threshold = config.CUSTOM10_RELIABLE_DETECTION_RATE
         row.update(
             frames=frames,
@@ -198,6 +206,8 @@ def detection_row(sample: dict, stage_error: str = "") -> dict:
             face_rate=round(float(face_ok.mean()), 4),
             pose_rate=round(float(pose_ok.mean()), 4),
             both_rate=round(float(both.mean()), 4),
+            hand_span_frames=span,
+            hand_rate_in_span=round(float(hand.sum() / span), 4) if span else 0.0,
             hand_detected=bool(hand.any()),
             face_detected=bool(face_ok.any()),
             hand_reliable=bool(hand.mean() >= threshold),
@@ -258,6 +268,11 @@ def summarize(report: pd.DataFrame) -> dict:
         "hand_frame_pct": _pct(int(ok["hand_frames"].sum()), frames) if frames else 0.0,
         "face_frame_pct": _pct(int(ok["face_frames"].sum()), frames) if frames else 0.0,
         "both_frame_pct": _pct(int(ok["both_frames"].sum()), frames) if frames else 0.0,
+        "hand_span_frames": int(ok["hand_span_frames"].sum()) if frames else 0,
+        "hand_frame_pct_within_span": _pct(int(ok["hand_frames"].sum()), int(ok["hand_span_frames"].sum())) if frames else 0.0,
+        "frames_outside_hand_span_pct": _pct(frames - int(ok["hand_span_frames"].sum()), frames) if frames else 0.0,
+        "min_hand_frames_in_a_clip": int(ok["hand_frames"].min()) if len(ok) else 0,
+        "clips_with_fewer_than_10_hand_frames": int((ok["hand_frames"].astype(int) < 10).sum()) if len(ok) else 0,
         "mean_hand_rate": round(float(ok["hand_rate"].astype(float).mean()), 4) if len(ok) else 0.0,
         "mean_face_rate": round(float(ok["face_rate"].astype(float).mean()), 4) if len(ok) else 0.0,
     }
@@ -294,7 +309,8 @@ def print_summary(summary: dict) -> None:
             f"face={s['face_detected']} ({s['face_detected_pct']}%)  both={s['both_detected']} ({s['both_detected_pct']}%)  "
             f"hand_only={s['hand_only']} face_only={s['face_only']} neither={s['neither']} errors={s['errors']}  "
             f"| reliable: hand={s['hand_reliable']} face={s['face_reliable']} both={s['both_reliable']}  "
-            f"| frames: hand={s['hand_frame_pct']}% face={s['face_frame_pct']}% both={s['both_frame_pct']}%"
+            f"| frames: hand={s['hand_frame_pct']}% (in-span {s['hand_frame_pct_within_span']}%) "
+            f"face={s['face_frame_pct']}% both={s['both_frame_pct']}%"
         )
 
     print("\n" + "=" * 100)

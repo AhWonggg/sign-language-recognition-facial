@@ -1,0 +1,118 @@
+{
+  "model": "custom10_face",
+  "run_name": "face_only_transformer_lr1e-4",
+  "mode": "face",
+  "params": 482347,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 100,
+  "epochs_run": 100,
+  "training_time_seconds": 424.00353050231934,
+  "train": {
+    "loss": 2.285672562831157,
+    "accuracy": 0.11351351351351352,
+    "top5_accuracy": 0.5675675675675675,
+    "macro_f1": 0.05143843089492781,
+    "macro_precision": 0.04078144078144078,
+    "macro_recall": 0.1297794117647059
+  },
+  "val": {
+    "loss": 2.274714200393013,
+    "accuracy": 0.17391304347826086,
+    "top5_accuracy": 0.5,
+    "macro_f1": 0.08472222222222223,
+    "macro_precision": 0.07314814814814814,
+    "macro_recall": 0.14285714285714285
+  },
+  "test": {
+    "loss": 2.3078133075956315,
+    "accuracy": 0.09523809523809523,
+    "top5_accuracy": 0.5317460317460317,
+    "macro_f1": 0.04027498323272971,
+    "macro_precision": 0.02728735632183908,
+    "macro_recall": 0.09230769230769231
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 0.12,
+      "recall": 0.46153846153846156,
+      "f1-score": 0.19047619047619047,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.06666666666666667,
+      "recall": 0.07692307692307693,
+      "f1-score": 0.07142857142857142,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 0.08620689655172414,
+      "recall": 0.38461538461538464,
+      "f1-score": 0.14084507042253522,
+      "support": 13.0
+    }
+  },
+  "args": {
+    "mode": "face",
+    "run_name": "face_only_transformer_lr1e-4",
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.0001,
+    "weight_decay": 0.001,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4,
+    "patience": 25,
+    "seed": 42,
+    "class_weighted": true,
+    "label_smoothing": 0.1,
+    "augment": true,
+    "output_dir": null
+  }
+}
