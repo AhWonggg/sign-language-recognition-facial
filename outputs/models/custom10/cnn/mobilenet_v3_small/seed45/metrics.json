@@ -1,0 +1,122 @@
+{
+  "model": "custom10_cnn_mobilenet_v3_small",
+  "run_name": "cnn/mobilenet_v3_small/seed45",
+  "mode": "cnn_pixels",
+  "params": 1179531,
+  "trainable_params": 252523,
+  "frozen_backbone_params": 927008,
+  "num_frames": 32,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 2,
+  "epochs_run": 17,
+  "training_time_seconds": 6.23429274559021,
+  "training_time_note": "head only, on cached embeddings; one-off embedding extraction time is in cnn_embeddings/timing.csv",
+  "train": {
+    "loss": 2.3132236570925326,
+    "accuracy": 0.0918918918918919,
+    "top5_accuracy": 0.4756756756756757,
+    "macro_f1": 0.02676997061180871,
+    "macro_precision": 0.10883977900552486,
+    "macro_recall": 0.10555555555555556
+  },
+  "val": {
+    "loss": 2.2965586911077085,
+    "accuracy": 0.13043478260869565,
+    "top5_accuracy": 0.5434782608695652,
+    "macro_f1": 0.05333333333333333,
+    "macro_precision": 0.11111111111111112,
+    "macro_recall": 0.12
+  },
+  "test": {
+    "loss": 2.3173169862656366,
+    "accuracy": 0.10317460317460317,
+    "top5_accuracy": 0.49206349206349204,
+    "macro_f1": 0.01884057971014493,
+    "macro_precision": 0.0104,
+    "macro_recall": 0.1
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.104,
+      "recall": 1.0,
+      "f1-score": 0.18840579710144928,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 13.0
+    }
+  },
+  "args": {
+    "extract": false,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "patience": 15,
+    "label_smoothing": 0.1,
+    "overwrite": false,
+    "seed": 45
+  }
+}

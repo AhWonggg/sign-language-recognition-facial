@@ -9,6 +9,7 @@ src/models/model_factory.py): `hand` is the gesture-only baseline,
 
 Writes, under outputs/models/custom10/<run-name>/:
     checkpoint.pt, history.json, test_confusion_matrix.csv
+    test_predictions.csv per-clip prediction + class probabilities (paired tests)
     metrics.json        train/val/test metrics + per-class precision/recall/F1
     model_config.json   mode, hyper-parameters, label map, target_length -
                         everything src/inference.py needs to rebuild the model
@@ -164,6 +165,7 @@ def main() -> None:
     train_lib.save_json(model_config, output_dir / "model_config.json")
     train_lib.save_json(fit_result["history"], output_dir / "history.json")
     train_lib.save_confusion_matrix(test_metrics.confusion, id_to_label, output_dir / "test_confusion_matrix.csv")
+    train_lib.save_predictions(test_metrics, list(test_ds.rows["video_id"]), id_to_label, output_dir / "test_predictions.csv")
 
     print(f"\n=== custom10 [{args.mode} / {args.run_name}] ===")
     print(f"Best epoch {fit_result['best_epoch']} of {report['epochs_run']} run, {fit_result['training_time_seconds']:.0f}s")

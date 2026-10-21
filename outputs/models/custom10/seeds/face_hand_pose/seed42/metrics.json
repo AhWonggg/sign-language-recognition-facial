@@ -1,0 +1,118 @@
+{
+  "model": "custom10_face_hand_pose",
+  "run_name": "seeds/face_hand_pose/seed42",
+  "mode": "face_hand_pose",
+  "params": 486635,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 88,
+  "epochs_run": 100,
+  "training_time_seconds": 407.79824900627136,
+  "train": {
+    "loss": 0.034163274555592926,
+    "accuracy": 1.0,
+    "top5_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0
+  },
+  "val": {
+    "loss": 0.17956015726794367,
+    "accuracy": 0.9782608695652174,
+    "top5_accuracy": 1.0,
+    "macro_f1": 0.9746031746031747,
+    "macro_precision": 0.975,
+    "macro_recall": 0.9800000000000001
+  },
+  "test": {
+    "loss": 0.4681844876872169,
+    "accuracy": 0.873015873015873,
+    "top5_accuracy": 0.9841269841269841,
+    "macro_f1": 0.868960910265258,
+    "macro_precision": 0.8730824730824731,
+    "macro_recall": 0.873118548118548
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 0.7692307692307693,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7407407407407407,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 0.9090909090909091,
+      "recall": 0.7692307692307693,
+      "f1-score": 0.8333333333333334,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 0.75,
+      "recall": 0.8181818181818182,
+      "f1-score": 0.782608695652174,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.7777777777777778,
+      "recall": 0.5833333333333334,
+      "f1-score": 0.6666666666666666,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.8461538461538461,
+      "recall": 0.8461538461538461,
+      "f1-score": 0.8461538461538461,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 0.9285714285714286,
+      "recall": 1.0,
+      "f1-score": 0.9629629629629629,
+      "support": 13.0
+    }
+  },
+  "args": {
+    "mode": "face_hand_pose",
+    "run_name": "seeds/face_hand_pose/seed42",
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4,
+    "patience": 15,
+    "seed": 42,
+    "class_weighted": true,
+    "label_smoothing": 0.1,
+    "augment": true,
+    "output_dir": null
+  }
+}

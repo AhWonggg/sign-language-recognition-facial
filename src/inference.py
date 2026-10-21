@@ -20,7 +20,9 @@ one definition. Frames where a detector finds nothing stay zero-filled and
 are counted; they are never interpolated.
 
 A reported face detection means MediaPipe located a face mesh. This module
-does not classify facial expressions.
+does not classify facial expressions; every result carries the status of
+the separate facial tasks from src/facial_analysis.py (currently: not
+available, no validated classifier).
 """
 
 from __future__ import annotations
@@ -34,7 +36,7 @@ import cv2
 import numpy as np
 import torch
 
-from src import config, vocabulary
+from src import config, facial_analysis, vocabulary
 from src.face_features import FaceLandmarkerModel, landmarks_to_array
 from src.hand_pose_features import (
     HAND_FEATURE_COLUMNS,
@@ -87,10 +89,24 @@ class InferenceResult:
     face_detection_rate: float | None = None
     both_detected_frames: int | None = None
     modalities_used: tuple[str, ...] = field(default_factory=tuple)  # what the model's prediction is based on
+    decode_seconds: float = 0.0  # video decoding; 0 when frames were passed in directly
+    # Status of the separate facial tasks (src/facial_analysis.py). Never a
+    # label unless that task's classifier has been validated.
+    facial_analysis: dict = field(default_factory=facial_analysis.facial_outputs)
 
     @property
     def top1(self) -> Prediction:
         return self.predictions[0]
+
+    @property
+    def end_to_end_seconds(self) -> float:
+        """Decode + landmark extraction + model; total_seconds excludes decoding."""
+        return self.decode_seconds + self.total_seconds
+
+
+class VideoInputError(ValueError):
+    """The uploaded video itself is unusable (cannot be opened, has no
+    frames, or is too long) - a client error, not a server fault."""
 
 
 class PredictorLoadError(RuntimeError):
@@ -346,14 +362,18 @@ class SignPredictor:
             modalities_used=tuple(sorted(self.modalities)),
         )
 
-    def predict_video(self, video_path: Path, top_k: int = 5) -> InferenceResult:
+    def predict_video(self, video_path: Path, top_k: int = 5, max_frames: int | None = None) -> InferenceResult:
+        """Raises VideoInputError when the file cannot be decoded, has no
+        frames, or has more than max_frames frames (decoding stops there, so
+        an over-long upload does not fill memory)."""
         video_path = Path(video_path)
         if not video_path.exists():
             raise FileNotFoundError(f"Video not found: {video_path}")
 
+        t0 = time.perf_counter()
         capture = cv2.VideoCapture(str(video_path))
         if not capture.isOpened():
-            raise RuntimeError(f"Could not open video: {video_path} (unsupported codec or corrupted file?)")
+            raise VideoInputError(f"Could not open video: {video_path.name} (unsupported codec or corrupted file?)")
 
         frames: list[np.ndarray] = []
         timestamps: list[int] = []
@@ -362,6 +382,11 @@ class SignPredictor:
                 success, frame = capture.read()
                 if not success:
                     break
+                if max_frames is not None and len(frames) >= max_frames:
+                    raise VideoInputError(
+                        f"Video is longer than {max_frames} frames (about {max_frames / config.FPS_DEFAULT:.0f} s at "
+                        f"{config.FPS_DEFAULT} fps) - record a single sign."
+                    )
                 frames.append(frame)
                 # Same clock the offline extraction stage uses.
                 timestamps.append(int(capture.get(cv2.CAP_PROP_POS_MSEC)))
@@ -369,6 +394,9 @@ class SignPredictor:
             capture.release()
 
         if not frames:
-            raise RuntimeError(f"No frames could be read from {video_path} (empty or corrupted file?)")
+            raise VideoInputError(f"No frames could be read from {video_path.name} (empty or corrupted file?)")
+        decode_seconds = time.perf_counter() - t0
 
-        return self.predict_frames(frames, top_k=top_k, timestamps_ms=timestamps)
+        result = self.predict_frames(frames, top_k=top_k, timestamps_ms=timestamps)
+        result.decode_seconds = decode_seconds
+        return result

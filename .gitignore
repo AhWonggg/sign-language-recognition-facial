@@ -276,6 +276,13 @@ outputs/webcam_prediction_history.json
 # Preprocessing/run logs (outputs/models/** metrics and checkpoints stay tracked - see README)
 outputs/logs/*.log
 
+# Capstone 2 (2026-10): multi-seed checkpoints are reproducible from
+# scripts/run_custom10_seeds.py; their metrics/predictions stay tracked.
+outputs/models/custom10/seeds/**/checkpoint.pt
+outputs/models/custom10/cnn/**/checkpoint.pt
+# Cached per-frame CNN embeddings are derived from the (non-redistributable) videos
+outputs/custom10/cnn_embeddings/
+
 # OS junk files
 Thumbs.db
 .DS_Store

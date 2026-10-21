@@ -1,0 +1,118 @@
+{
+  "model": "custom10_face",
+  "run_name": "seeds/face/seed45",
+  "mode": "face",
+  "params": 482347,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 2,
+  "epochs_run": 17,
+  "training_time_seconds": 34.4859037399292,
+  "train": {
+    "loss": 2.3096064503128466,
+    "accuracy": 0.10270270270270271,
+    "top5_accuracy": 0.4810810810810811,
+    "macro_f1": 0.018627450980392157,
+    "macro_precision": 0.010270270270270271,
+    "macro_recall": 0.1
+  },
+  "val": {
+    "loss": 2.2870110636172085,
+    "accuracy": 0.13043478260869565,
+    "top5_accuracy": 0.5869565217391305,
+    "macro_f1": 0.023076923076923078,
+    "macro_precision": 0.013043478260869565,
+    "macro_recall": 0.1
+  },
+  "test": {
+    "loss": 2.30963106760903,
+    "accuracy": 0.07936507936507936,
+    "top5_accuracy": 0.48412698412698413,
+    "macro_f1": 0.014705882352941176,
+    "macro_precision": 0.007936507936507936,
+    "macro_recall": 0.1
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 0.07936507936507936,
+      "recall": 1.0,
+      "f1-score": 0.14705882352941177,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 13.0
+    }
+  },
+  "args": {
+    "mode": "face",
+    "run_name": "seeds/face/seed45",
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4,
+    "patience": 15,
+    "seed": 45,
+    "class_weighted": true,
+    "label_smoothing": 0.1,
+    "augment": true,
+    "output_dir": null
+  }
+}

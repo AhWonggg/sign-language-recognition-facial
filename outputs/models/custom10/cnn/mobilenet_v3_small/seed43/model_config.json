@@ -1,0 +1,25 @@
+{
+  "profile": "custom10",
+  "mode": "cnn_pixels",
+  "backbone": "mobilenet_v3_small",
+  "num_frames": 32,
+  "hparams": {
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4
+  },
+  "num_classes": 10,
+  "id_to_label": {
+    "0": "sorry",
+    "1": "what",
+    "2": "really",
+    "3": "ok",
+    "4": "fine",
+    "5": "wow",
+    "6": "no",
+    "7": "stop",
+    "8": "come",
+    "9": "go"
+  }
+}

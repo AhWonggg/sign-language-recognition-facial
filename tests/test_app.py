@@ -1,0 +1,230 @@
+"""Flask prototype (app.py): routes, input validation, error codes,
+temporary-file cleanup, JSON responses, and the facial-task status; plus
+inference-side ranking, padding/masking and video-input errors.
+
+Route tests swap in a fake predictor so they run in milliseconds and can
+observe the temporary upload; one test runs the real model end to end on a
+real clip. Nothing is written outside the OS temp dir / pytest tmp_path.
+"""
+
+from __future__ import annotations
+
+import io
+import tempfile
+from pathlib import Path
+
+import cv2
+import numpy as np
+import pytest
+
+import app as app_module
+from src import config, custom10, vocabulary
+from src.inference import InferenceResult, Prediction, SignPredictor, VideoInputError
+
+
+class FakePredictor:
+    model_name = "fake"
+
+    def __init__(self, error: Exception | None = None) -> None:
+        self.error = error
+        self.seen_paths: list[Path] = []
+
+    def predict_video(self, path: Path, top_k: int = 5, max_frames: int | None = None) -> InferenceResult:
+        path = Path(path)
+        self.seen_paths.append(path)
+        assert path.exists(), "upload must exist while it is processed"
+        assert path.parent.name.startswith(app_module.UPLOAD_PREFIX)
+        assert Path(tempfile.gettempdir()) in path.parents, "uploads must go to the OS temp dir, not the repo"
+        if self.error:
+            raise self.error
+        labels = list(vocabulary.TARGET_WORDS)[:top_k]
+        confs = np.linspace(0.5, 0.05, top_k)
+        return InferenceResult(
+            predictions=[Prediction(g, float(c), vocabulary.display_name(g)) for g, c in zip(labels, confs)],
+            num_frames=40, hand_detected_frames=30, hand_detection_rate=0.75,
+            extraction_seconds=0.5, inference_seconds=0.01, total_seconds=0.51, processing_fps=78.0,
+            face_detected_frames=40, face_detection_rate=1.0, both_detected_frames=30,
+            modalities_used=("hand",), decode_seconds=0.05,
+        )
+
+
+@pytest.fixture
+def client(monkeypatch):
+    fake = FakePredictor()
+    monkeypatch.setattr(app_module, "_predictor", fake)
+    monkeypatch.setattr(app_module, "_predictor_error", None)
+    app_module._history.clear()
+    app_module.app.config["TESTING"] = True
+    with app_module.app.test_client() as c:
+        c.fake = fake
+        yield c
+    app_module._history.clear()
+
+
+def _upload(name: str = "clip.mp4", data: bytes = b"not really a video") -> dict:
+    return {"video": (io.BytesIO(data), name)}
+
+
+def _assert_cleaned(fake: FakePredictor) -> None:
+    assert fake.seen_paths, "predictor was not called"
+    for p in fake.seen_paths:
+        assert not p.exists() and not p.parent.exists(), f"temporary upload left behind: {p}"
+
+
+def test_index_renders_and_shows_facial_tasks_as_not_available(client) -> None:
+    res = client.get("/")
+    assert res.status_code == 200
+    html = res.get_data(as_text=True)
+    assert "Facial affect" in html and "Question marker" in html and "not available" in html
+    assert res.headers["X-Content-Type-Options"] == "nosniff"
+
+
+def test_api_predict_returns_ranked_predictions_timings_and_cleans_up(client) -> None:
+    res = client.post("/api/predict", data=_upload(), content_type="multipart/form-data")
+    assert res.status_code == 200
+    body = res.get_json()
+    assert body["ok"] is True
+    confs = [p["confidence"] for p in body["predictions"]]
+    assert confs == sorted(confs, reverse=True) and len(confs) == app_module.TOP_K
+    assert body["top1_gloss"] == body["predictions"][0]["label"] == "Sorry"
+    assert set(body["timings"]) >= {"decode_seconds", "landmark_extraction_seconds", "model_seconds", "pipeline_seconds"}
+    assert body["timings"]["pipeline_seconds"] == pytest.approx(0.56)
+    for task in ("affect", "question"):
+        assert body["facial_analysis"][task]["status"] == "not_available"
+        assert body["facial_analysis"][task]["prediction"] is None
+        assert body["facial_analysis"][task]["validated"] is False
+    _assert_cleaned(client.fake)
+    assert len(app_module._history) == 1
+
+
+def test_form_predict_renders_result_page(client) -> None:
+    res = client.post("/predict", data=_upload(), content_type="multipart/form-data")
+    assert res.status_code == 200
+    assert "Sign prediction: Sorry" in res.get_data(as_text=True)
+    _assert_cleaned(client.fake)
+
+
+@pytest.mark.parametrize(
+    "make_data, status",
+    [
+        (dict, 400),  # no file field
+        (lambda: _upload(name=""), 400),  # empty filename
+        (lambda: _upload(name="notes.txt"), 415),  # unsupported type
+        (lambda: _upload(data=b""), 400),  # empty file
+    ],
+)
+def test_invalid_uploads_are_rejected_with_a_clear_status(client, make_data, status) -> None:
+    res = client.post("/api/predict", data=make_data(), content_type="multipart/form-data")
+    assert res.status_code == status
+    assert res.get_json()["ok"] is False and res.get_json()["error"]
+    page = client.post("/predict", data=make_data(), content_type="multipart/form-data")
+    assert page.status_code == status and 'role="alert"' in page.get_data(as_text=True)
+    assert not app_module._history
+
+
+@pytest.mark.parametrize("error, status", [(VideoInputError("Could not open video"), 422), (RuntimeError("boom"), 500)])
+def test_prediction_failures_return_errors_and_still_delete_the_upload(monkeypatch, client, error, status) -> None:
+    fake = FakePredictor(error=error)
+    monkeypatch.setattr(app_module, "_predictor", fake)
+    res = client.post("/api/predict", data=_upload(), content_type="multipart/form-data")
+    assert res.status_code == status
+    assert res.get_json()["ok"] is False
+    _assert_cleaned(fake)
+
+
+def test_oversized_upload_returns_413(client) -> None:
+    app_module.app.config["MAX_CONTENT_LENGTH"] = 1024
+    try:
+        res = client.post("/api/predict", data=_upload(data=b"x" * 4096), content_type="multipart/form-data")
+        assert res.status_code == 413
+    finally:
+        app_module.app.config["MAX_CONTENT_LENGTH"] = app_module.MAX_CONTENT_LENGTH
+
+
+def test_missing_model_gives_503_and_health_reports_it(monkeypatch, client) -> None:
+    monkeypatch.setattr(app_module, "_predictor", None)
+    monkeypatch.setattr(app_module, "_predictor_error", "checkpoint missing")
+    assert client.post("/api/predict", data=_upload(), content_type="multipart/form-data").status_code == 503
+    health = client.get("/api/health")
+    assert health.status_code == 503 and health.get_json()["model_loaded"] is False
+
+
+def test_clear_history(client) -> None:
+    client.post("/api/predict", data=_upload(), content_type="multipart/form-data")
+    assert app_module._history
+    client.post("/clear-history")
+    assert not app_module._history
+
+
+# --- real model ------------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def predictor() -> SignPredictor:
+    try:
+        return SignPredictor(report_face_detection=False)
+    except Exception as exc:  # pragma: no cover - environment without the trained model
+        pytest.skip(f"production model not available: {exc}")
+
+
+def _write_video(path: Path, frames: int, fourcc: str = "mp4v") -> Path:
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*fourcc), 30, (160, 120))
+    if not writer.isOpened():
+        pytest.skip(f"OpenCV cannot write {fourcc}")
+    for i in range(frames):
+        writer.write(np.full((120, 160, 3), (i * 5) % 255, np.uint8))
+    writer.release()
+    return path
+
+
+def test_ranking_covers_all_ten_classes_in_descending_order(predictor) -> None:
+    feats = np.random.default_rng(0).random((50, config.CUSTOM10_FEATURE_DIM)).astype(np.float32)
+    preds = predictor._predict_from_features(feats, top_k=10)
+    confs = [p.confidence for p in preds]
+    assert confs == sorted(confs, reverse=True)
+    assert {p.gloss for p in preds} == set(vocabulary.TARGET_WORDS)
+    assert sum(confs) == pytest.approx(1.0, abs=1e-5)
+    assert {p.display for p in preds} == set(vocabulary.DISPLAY_NAMES.values())
+
+
+def test_padding_and_truncation_masks(predictor) -> None:
+    t = predictor.target_length
+    short, mask = predictor._pad_or_truncate(np.ones((10, 4), np.float32))
+    assert short.shape == (t, 4) and mask[:10].all() and not mask[10:].any() and not short[10:].any()
+    long, mask = predictor._pad_or_truncate(np.ones((t + 30, 4), np.float32))
+    assert long.shape == (t, 4) and mask.all()
+
+
+def test_undecodable_and_overlong_videos_raise_video_input_error(predictor, tmp_path) -> None:
+    broken = tmp_path / "broken.mp4"
+    broken.write_bytes(b"\x00" * 2048)
+    with pytest.raises(VideoInputError):
+        predictor.predict_video(broken)
+    long_clip = _write_video(tmp_path / "long.mp4", frames=40)
+    with pytest.raises(VideoInputError, match="longer than"):
+        predictor.predict_video(long_clip, max_frames=20)
+
+
+def test_webm_recordings_can_be_decoded(predictor, tmp_path) -> None:
+    """Browser recordings arrive as WebM (VP8); OpenCV must decode them."""
+    clip = _write_video(tmp_path / "rec.webm", frames=20, fourcc="VP80")
+    result = predictor.predict_video(clip)
+    assert result.num_frames == 20 and result.decode_seconds > 0
+
+
+def test_real_clip_end_to_end_through_the_api(monkeypatch, predictor) -> None:
+    test_rows = custom10.load_included()
+    test_rows = test_rows[test_rows["split"] == "test"]
+    if test_rows.empty:
+        pytest.skip("no test clips on disk")
+    clip = custom10.video_path_for(test_rows.iloc[0]["video_id"])
+    if not clip.exists():
+        pytest.skip("test clip missing")
+    monkeypatch.setattr(app_module, "_predictor", predictor)
+    with app_module.app.test_client() as c:
+        res = c.post("/api/predict", data={"video": (clip.open("rb"), clip.name)}, content_type="multipart/form-data")
+    body = res.get_json()
+    assert res.status_code == 200, body
+    assert body["top1_label"] in vocabulary.TARGET_WORDS
+    assert body["timings"]["landmark_extraction_seconds"] > 0 and body["num_frames"] > 0
+    app_module._history.clear()

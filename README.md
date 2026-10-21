@@ -1,87 +1,161 @@
-# Transformer-based Isolated Sign Language Recognition
+# Multimodal Sign Language Interpretation Using Hand Gestures and Facial Expressions
 
-Transformer-based isolated sign language recognition with multimodal
-facial landmark investigation.
+Capstone project: isolated ASL sign recognition for ten signs (**Sorry, What,
+Really, Okay, Fine, Wow, No, Stop, Come, Go**) from short videos, with a
+controlled investigation of whether facial and pose information adds anything
+beyond the hands. The project compares a landmark-based Transformer with an
+ImageNet-pretrained CNN, and includes a local record/upload → process → predict
+web prototype.
 
-The current system recognises ten isolated ASL signs from MediaPipe hand
-(and optionally face) landmarks using a Transformer sequence model - see
-"Current system" below. An earlier production model covered 296 WLASL
-glosses from hand landmarks. A separate research phase
-(Milestones 2-6) investigated whether fusing facial non-manual-marker
-landmarks alongside hand/pose data could improve recognition; a controlled
-ablation (`docs/final_experiment_report.md`) found that it does not on this
-isolated single-word dataset, and facial input was excluded from the final
-production model as a result. That investigation - MediaPipe facial
-landmark extraction, feature engineering, and eight Transformer fusion
-architectures - is documented in full below and in `docs/` as an
-**experimental research component**, not the production model. See
-`docs/system_integration_report.md` for the deployed system.
+Stack: Python 3.11.9, MediaPipe Tasks, PyTorch (CPU), torchvision, OpenCV,
+NumPy, pandas, scikit-learn, SciPy, Flask.
 
-## Current status
+**Main report (Capstone 2): [`docs/capstone2_evaluation_report.md`](docs/capstone2_evaluation_report.md)**
 
-| Phase | Outcome |
-|---|---|
-| Milestones 1-4 | Facial + hand + pose landmark extraction and dataset preparation (How2Sign, then migrated to WLASL - see `docs/wlasl300_migration_report.md`) |
-| Milestone 5 | Transformer architecture research and selection (`docs/architecture_selection.md`) |
-| Milestone 6 | Full experiment ablation (A-H) + controlled facial-contribution analysis - **facial landmarks do not improve isolated-gloss recognition here**; hand-only Transformer is the best model (27.3% test acc / 55.0% top-5 on WLASL300, 296 classes). Full report: `docs/final_experiment_report.md` |
-| Milestone 7 | System integration: production inference pipeline (`src/inference.py`), Flask demo (`app.py`), webcam demo (`scripts/run_webcam_demo.py`). Report: `docs/system_integration_report.md` |
-| Ten-sign system (2026-10) | Vocabulary narrowed to ten signs on WLASL + ASL Citizen (357 clips, signer-independent split). MediaPipe found a hand and a face in all 363 clips. Hand-only Transformer: 86.5% test accuracy on 126 unseen-signer clips; hand + face: 88.9%, not a statistically significant difference (McNemar p = 0.55). Reports: `docs/custom10_part1_report.md`, `docs/custom10_part2_findings_and_roadmap.md` |
+## Status (22 October 2026)
 
-## Current system: ten ASL signs (WLASL + ASL Citizen)
+| Component | Status | Where |
+|---|---|---|
+| Dataset: WLASL + ASL Citizen, 357 of 363 clips, signer-independent split, leakage/duplicate audit, detection coverage | ✅ done | `scripts/build_custom10_dataset.py`, `scripts/audit_custom10_dataset.py` |
+| Baseline reproduction (hand-only Transformer) | ✅ reproduced exactly | report §5 |
+| Modality comparison: hand / hand+pose / face / face+hand / face+hand+pose × 5 seeds, paired statistics | ✅ done | `scripts/run_custom10_seeds.py`, `scripts/analyze_custom10_seeds.py` |
+| Face-only failure analysis | ✅ done | `scripts/diagnose_face_only.py` |
+| CNN (frozen MobileNetV3-Small) vs Transformer: accuracy, size, training time, latency, memory | ✅ done | `scripts/train_custom10_cnn.py`, `scripts/benchmark_latency.py` |
+| Web prototype: browser recording + upload, JSON API, error handling, temp-file privacy, timing display | ✅ implemented and covered by automated tests; 🟡 real-camera and user testing pending | `app.py`, `templates/index.html` |
+| Facial affect and question-marker classifiers | ⏳ **not implemented**: no compatible labelled data; feasibility study only, and shown as "not available" in the app | `docs/facial_tasks_feasibility.md`, `src/facial_analysis.py` |
+| Test with an additional person | ⏳ planned | `docs/participant_test_checklist.md` |
 
-The active pipeline recognises ten isolated ASL signs - **Sorry, What, Really,
-Okay, Fine, Wow, No, Stop, Come, Go** - from clips drawn from two open
-datasets: WLASL and ASL Citizen (the video corpus annotated with ASL-LEX
-glosses; "ASL-Lex" in the project brief). MediaPipe extracts hand, face and
-pose landmarks from every clip; models are trained on hands alone
-(gesture-only baseline) or on hands + face. Reports:
-`docs/custom10_part1_report.md` (implementation, label mapping, detection and
-test results) and `docs/custom10_part2_findings_and_roadmap.md` (findings,
-flowcharts, facial-expression roadmap).
+### Results so far (test split: 126 clips, 13 unseen signers; mean ± SD over 5 seeds)
 
-```bash
-pip install -r requirements.txt
+| Model | Top-1 | Macro-F1 | End-to-end latency per clip (CPU) |
+|---|---|---|---|
+| Hand-only Transformer (**production model**) | 0.878 ± 0.011 | 0.876 ± 0.011 | 1.27 s |
+| Hand + pose Transformer | 0.868 ± 0.016 | 0.864 ± 0.017 | — |
+| Face-only Transformer | 0.103 ± 0.017 (chance) | 0.019 ± 0.003 | — |
+| Hand + face joint Transformer | 0.905 ± 0.024 | 0.901 ± 0.027 | 1.83 s |
+| Hand + face + pose joint Transformer | 0.856 ± 0.018 | 0.850 ± 0.018 | 2.84 s |
+| Frozen MobileNetV3-Small + Transformer head (pixels) | 0.208 ± 0.064 | 0.176 ± 0.091 | 0.23 s |
 
-# 1. Sample table, split and label maps (needs the two source annotation files once)
-python scripts/build_custom10_dataset.py --wlasl-index <WLASL_v0.3.json> --asl-citizen-root <ASL_Citizen>
-python scripts/build_custom10_dataset.py --check          # re-verify later, no external files
+Hand + face vs hand-only: +2.7 points, signer-cluster bootstrap 95% CI [−0.0,
++5.7], Holm p = 0.18. **Not a significant improvement**, so the prototype keeps
+the hand-only model. The CNN is 5.4× faster but 67 points less accurate. Full
+tables, per-class results and confusion analysis are in the report.
 
-# 2. MediaPipe hand / face / pose landmarks + detection report (resume-safe)
-python scripts/run_custom10_extraction.py
+## System flowchart (as implemented)
 
-# 3. Fuse into padded training tensors
-python -m src.preprocessing.build_custom10_multimodal_features
-
-# 4. Train (gesture-only baseline, then hand + face)
-python scripts/train_custom10.py --mode hand --run-name hand_only_transformer --class-weighted --augment
-python scripts/train_custom10.py --mode face_hand --run-name face_hand_joint_transformer --class-weighted --augment
-
-# 5. End-to-end check of the production predictor on the raw test videos
-python scripts/evaluate_custom10.py
-
-# 6. Demos (load outputs/models/custom10/hand_only_transformer by default)
-python app.py                        # Flask web demo at http://127.0.0.1:5000
-python scripts/run_webcam_demo.py    # webcam record-and-predict demo
-
-# Tests
-python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py
+```mermaid
+flowchart TD
+    A[Browser: record with webcam<br/>or upload a video] --> B[Flask app.py<br/>validate type/size/emptiness<br/>save to OS temp dir]
+    B --> C[OpenCV decode<br/>reject undecodable or > 450 frames]
+    C --> D[MediaPipe HandLandmarker<br/>+ FaceLandmarker, reported only<br/>+ PoseLandmarker if the model uses pose]
+    D --> E[Feature preparation<br/>hand features 132-d per frame<br/>zero-fill missing frames<br/>pad/truncate to 134 + mask]
+    E --> F[Transformer encoder<br/>attention pooling → 10 logits]
+    F --> G[Top-5 ranked signs + confidence]
+    D --> H[Detection rates + low-detection warnings]
+    B --> I[Facial affect / question marker:<br/>status 'not available', no label]
+    G & H & I --> J[Result page / JSON with per-stage timings]
+    J --> K[Temp dir deleted]
 ```
 
-The videos and everything derived from them stay local (`dataset/videos`,
-`dataset/processed` are git-ignored): ASL Citizen's licence allows
-non-commercial research use only and forbids redistributing the data.
+## Repository structure
 
-A self-recorded set of the ten signs is planned but not collected. It is
-switched off (`config.SELF_RECORDED_ENABLED = False`) and nothing above needs
-it.
+| Path | Responsibility |
+|---|---|
+| `app.py`, `templates/index.html` | Flask prototype: recording, upload, validation, `/predict`, `/api/predict`, `/api/health` |
+| `src/vocabulary.py` | The ten target signs, class order, and the mapping from WLASL/ASL Citizen annotations (variant rules) |
+| `src/custom10.py`, `src/config.py` | Sample table access, paths, feature-layout slices |
+| `src/face_features.py`, `src/hand_pose_features.py` | MediaPipe wrappers and hand/pose feature engineering |
+| `src/preprocessing/build_custom10_multimodal_features.py` | Fuses face/hand/pose into padded (134, 1598) tensors + masks |
+| `src/dataset.py`, `src/train.py` | PyTorch dataset; training/evaluation harness, per-clip prediction export |
+| `src/models/model_factory.py`, `src/models/fusion_variants.py` | Landmark Transformer variants per modality mode |
+| `src/models/cnn_baseline.py` | Frozen MobileNetV3-Small frame encoder + Transformer head |
+| `src/inference.py` | Production predictor: video → landmarks → model → ranked signs, timings, detection rates |
+| `src/facial_analysis.py` | Status of the separate facial tasks (currently unavailable, not validated) |
+| `src/stats.py` | McNemar, signer-cluster bootstrap, Holm, Wilcoxon, Wilson CI |
+| `scripts/` | Dataset build/audit, extraction, training, seed sweep, CNN, diagnosis, benchmarking, analysis |
+| `outputs/models/custom10/` | Trained runs (metrics, configs, per-clip predictions; seed/CNN checkpoints are git-ignored) |
+| `outputs/custom10/` | Dataset audit, detection report, analysis tables, latency benchmark, face diagnosis |
+| `docs/` | Reports. Capstone 2: `capstone2_evaluation_report.md`, `facial_tasks_feasibility.md`, `participant_test_checklist.md`; Capstone 1: `custom10_part1_report.md`, `custom10_part2_findings_and_roadmap.md` |
+| `tests/` | Automated tests (see below) |
+
+## Setup
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows (source .venv/bin/activate elsewhere)
+pip install -r requirements.txt   # exact versions used: requirements-lock.txt
+```
+
+MediaPipe models (`models/hand_landmarker.task`, `face_landmarker.task`,
+`pose_landmarker.task`) are in the repo. torchvision downloads the
+MobileNetV3-Small ImageNet weights into the torch hub cache on first use.
+
+### Datasets and licensing
+
+The videos are **not** in the repository. You need:
+- **WLASL** (`WLASL_v0.3.json` index + videos). Research use.
+- **ASL Citizen** (Microsoft Research licence): non-commercial research only.
+  Do not redistribute the data or modifications, and do not include a
+  substantial portion in publications.
+
+Clips go to `dataset/videos/<video_id>.mp4`. `dataset/`, extracted landmarks,
+CNN embeddings and uploads are git-ignored. No self-recorded data is used
+(`config.SELF_RECORDED_ENABLED = False`); recording people would first need
+ethics approval.
+
+## Commands
+
+```bash
+# Phase 1 - dataset and baseline
+python scripts/build_custom10_dataset.py --wlasl-index <WLASL_v0.3.json> --asl-citizen-root <ASL_Citizen>
+python scripts/build_custom10_dataset.py --check
+python scripts/run_custom10_extraction.py                 # MediaPipe, resume-safe (~45-60 min)
+python -m src.preprocessing.build_custom10_multimodal_features
+python scripts/audit_custom10_dataset.py                   # leakage, duplicates, coverage
+python scripts/train_custom10.py --mode hand --run-name hand_only_transformer --class-weighted --augment
+
+# Phase 2 - controlled comparisons
+python scripts/run_custom10_seeds.py                       # 5 modes x 5 seeds (~1 h CPU)
+python scripts/train_custom10_cnn.py --extract             # cache CNN frame embeddings
+python scripts/train_custom10_cnn.py                       # 5 CNN seeds
+python scripts/diagnose_face_only.py --retrain-standardized 42 43 44
+python scripts/benchmark_latency.py                        # idle machine
+python scripts/analyze_custom10_seeds.py                   # tables + paired tests -> outputs/custom10/analysis/
+
+# End-to-end check of the production predictor on raw test videos
+python scripts/evaluate_custom10.py
+
+# Prototype
+python app.py                                              # http://127.0.0.1:5000
+python scripts/run_webcam_demo.py                          # OpenCV window demo
+
+# Tests
+python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py tests/test_stats.py tests/test_cnn_baseline.py tests/test_app.py
+```
+
+`tests/smoke_test.py` is a manual webcam check (no test functions). Tests
+write only to pytest's temp dirs. Don't run a bare `pytest tests/` from older
+checkouts; archived suites may touch data.
+
+## Known limitations and future work
+
+- Test set: 126 clips from 13 signers, almost all from ASL Citizen. Differences of 2–3 points cannot be resolved.
+- Variant mapping and exclusions were judged by a non-signer and need confirming by an ASL-fluent person.
+- Hands appear in only 43.8% of frames (rest periods). Face features mostly encode signer identity.
+- Facial affect and question marking: no labelled data. See `docs/facial_tasks_feasibility.md` for possible next steps (licensed FER dataset for affect; ASLLRP annotations for questions).
+- The prototype is record-then-predict (~1.3 s per clip), not continuous real-time. It has not yet been tried with a real browser camera or by another person.
+- Latency could be cut by keeping MediaPipe landmarkers alive between requests and by not running FaceLandmarker for a hand-only model (`SLR_REPORT_FACE=0` saves ~0.55 s per clip).
+- A fine-tuned or hand-cropped CNN (needs GPU) was not tested.
 
 ### Archived WLASL300 model
 
 The Milestone 6/7 hand-only Transformer (296 WLASL300 classes) is still in
 `outputs/models/wlasl300_hybrid/`, but the WLASL300 videos and metadata were
 replaced by the ten-sign dataset, so it only loads after that metadata is
-restored (`SLR_INFERENCE_PROFILE=wlasl300`). The sections below describe that
-earlier work.
+restored (`SLR_INFERENCE_PROFILE=wlasl300`). Its results (27.3% top-1 on 296
+classes, `docs/final_experiment_report.md`) are a different task from the
+ten-sign results above and should not be compared directly. The sections
+below describe that earlier work.
 
 ---
 

@@ -110,6 +110,7 @@ class EpochMetrics:
     confusion: np.ndarray | None = None
     y_true: np.ndarray | None = None
     y_pred: np.ndarray | None = None
+    y_probs: np.ndarray | None = None  # (n_samples, num_classes) softmax, in loader order
 
     def to_json(self) -> dict:
         return {
@@ -203,7 +204,31 @@ def evaluate(
         confusion=confusion_matrix(y_true, y_pred, labels=labels_range),
         y_true=y_true,
         y_pred=y_pred,
+        y_probs=y_probs,
     )
+
+
+def save_predictions(metrics: EpochMetrics, video_ids: list[str], id_to_label: dict[str, str], path: Path) -> None:
+    """Per-sample predictions (one row per clip, loader order) so runs can be
+    compared pairwise on the same held-out clips (McNemar, bootstrap)."""
+    import pandas as pd
+
+    if len(video_ids) != len(metrics.y_true):
+        raise ValueError(f"{len(video_ids)} video ids for {len(metrics.y_true)} predictions")
+    df = pd.DataFrame(
+        {
+            "video_id": video_ids,
+            "y_true": metrics.y_true,
+            "y_pred": metrics.y_pred,
+            "true_label": [id_to_label[str(i)] for i in metrics.y_true],
+            "pred_label": [id_to_label[str(i)] for i in metrics.y_pred],
+            "correct": metrics.y_true == metrics.y_pred,
+        }
+    )
+    for c in range(metrics.y_probs.shape[1]):
+        df[f"p_{id_to_label[str(c)]}"] = metrics.y_probs[:, c]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=False)
 
 
 def fit(

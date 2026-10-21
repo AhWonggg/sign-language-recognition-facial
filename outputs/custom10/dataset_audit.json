@@ -1,0 +1,555 @@
+{
+  "label_maps_match_vocabulary": true,
+  "problems": [
+    "21 cross-split clip pairs under the near-duplicate threshold - review them"
+  ],
+  "class_counts": {
+    "train": {
+      "sorry": 18,
+      "what": 17,
+      "really": 16,
+      "ok": 19,
+      "fine": 22,
+      "wow": 21,
+      "no": 20,
+      "stop": 19,
+      "come": 16,
+      "go": 17
+    },
+    "val": {
+      "sorry": 3,
+      "what": 3,
+      "really": 5,
+      "ok": 6,
+      "fine": 5,
+      "wow": 4,
+      "no": 5,
+      "stop": 3,
+      "come": 5,
+      "go": 7
+    },
+    "test": {
+      "sorry": 12,
+      "what": 14,
+      "really": 13,
+      "ok": 10,
+      "fine": 16,
+      "wow": 12,
+      "no": 11,
+      "stop": 12,
+      "come": 13,
+      "go": 13
+    }
+  },
+  "class_balance_ratio_max_min": {
+    "train": 1.38,
+    "val": 2.33,
+    "test": 1.6
+  },
+  "by_source_split": {
+    "test": {
+      "ASL_Citizen": 122,
+      "WLASL": 4
+    },
+    "train": {
+      "ASL_Citizen": 159,
+      "WLASL": 26
+    },
+    "val": {
+      "ASL_Citizen": 35,
+      "WLASL": 11
+    }
+  },
+  "excluded": [
+    {
+      "video_id": "62964",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "62965",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "62968",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "62970",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "69531",
+      "source": "WLASL",
+      "source_gloss": "what",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'what' variant 1 is a different sign (accepted: 0)"
+    },
+    {
+      "video_id": "21874",
+      "source": "WLASL",
+      "source_gloss": "fine",
+      "source_variant": "1",
+      "exclusion_reason": "gloss 'fine' variant 1 is a different sign (accepted: 0)"
+    }
+  ],
+  "signers_per_split": {
+    "train": 33,
+    "val": 11,
+    "test": 13
+  },
+  "signers_in_more_than_one_split": [],
+  "exact_duplicates_across_splits": [],
+  "exact_duplicate_files_any_split": 0,
+  "near_duplicate_threshold_bits": 48,
+  "near_duplicate_pairs_across_splits": [
+    {
+      "a": "63951",
+      "b": "11877",
+      "hamming_bits": 25,
+      "split_a": "train",
+      "split_b": "val",
+      "gloss_a": "wow",
+      "gloss_b": "come",
+      "signer_a": "WLASL:6",
+      "signer_b": "WLASL:31"
+    },
+    {
+      "a": "63953",
+      "b": "11877",
+      "hamming_bits": 28,
+      "split_a": "train",
+      "split_b": "val",
+      "gloss_a": "wow",
+      "gloss_b": "come",
+      "signer_a": "WLASL:6",
+      "signer_b": "WLASL:31"
+    },
+    {
+      "a": "38527",
+      "b": "54923",
+      "hamming_bits": 31,
+      "split_a": "val",
+      "split_b": "train",
+      "gloss_a": "no",
+      "gloss_b": "stop",
+      "signer_a": "WLASL:3",
+      "signer_b": "WLASL:4"
+    },
+    {
+      "a": "asl_citizen_P15_6266741051790852-OK",
+      "b": "asl_citizen_P50_6137110171725737-NO",
+      "hamming_bits": 35,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "ok",
+      "gloss_b": "no",
+      "signer_a": "ASL_Citizen:P15",
+      "signer_b": "ASL_Citizen:P50"
+    },
+    {
+      "a": "63951",
+      "b": "24946",
+      "hamming_bits": 36,
+      "split_a": "train",
+      "split_b": "val",
+      "gloss_a": "wow",
+      "gloss_b": "go",
+      "signer_a": "WLASL:6",
+      "signer_b": "WLASL:31"
+    },
+    {
+      "a": "62967",
+      "b": "39585",
+      "hamming_bits": 37,
+      "split_a": "test",
+      "split_b": "val",
+      "gloss_a": "what",
+      "gloss_b": "ok",
+      "signer_a": "WLASL:39",
+      "signer_b": "WLASL:3"
+    },
+    {
+      "a": "62967",
+      "b": "54923",
+      "hamming_bits": 37,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "what",
+      "gloss_b": "stop",
+      "signer_a": "WLASL:39",
+      "signer_b": "WLASL:4"
+    },
+    {
+      "a": "63953",
+      "b": "24946",
+      "hamming_bits": 37,
+      "split_a": "train",
+      "split_b": "val",
+      "gloss_a": "wow",
+      "gloss_b": "go",
+      "signer_a": "WLASL:6",
+      "signer_b": "WLASL:31"
+    },
+    {
+      "a": "39585",
+      "b": "54923",
+      "hamming_bits": 38,
+      "split_a": "val",
+      "split_b": "train",
+      "gloss_a": "ok",
+      "gloss_b": "stop",
+      "signer_a": "WLASL:3",
+      "signer_b": "WLASL:4"
+    },
+    {
+      "a": "62966",
+      "b": "11877",
+      "hamming_bits": 40,
+      "split_a": "train",
+      "split_b": "val",
+      "gloss_a": "what",
+      "gloss_b": "come",
+      "signer_a": "WLASL:4",
+      "signer_b": "WLASL:31"
+    },
+    {
+      "a": "62967",
+      "b": "38527",
+      "hamming_bits": 42,
+      "split_a": "test",
+      "split_b": "val",
+      "gloss_a": "what",
+      "gloss_b": "no",
+      "signer_a": "WLASL:39",
+      "signer_b": "WLASL:3"
+    },
+    {
+      "a": "asl_citizen_P37_8405493387581946-WHAT 2",
+      "b": "asl_citizen_P15_6266741051790852-OK",
+      "hamming_bits": 42,
+      "split_a": "train",
+      "split_b": "test",
+      "gloss_a": "what",
+      "gloss_b": "ok",
+      "signer_a": "ASL_Citizen:P37",
+      "signer_b": "ASL_Citizen:P15"
+    },
+    {
+      "a": "asl_citizen_P50_6137110171725737-NO",
+      "b": "asl_citizen_P9_5328649685588343-NO",
+      "hamming_bits": 42,
+      "split_a": "train",
+      "split_b": "test",
+      "gloss_a": "no",
+      "gloss_b": "no",
+      "signer_a": "ASL_Citizen:P50",
+      "signer_b": "ASL_Citizen:P9"
+    },
+    {
+      "a": "asl_citizen_P15_6266741051790852-OK",
+      "b": "asl_citizen_P40_8438106543315984-WOW",
+      "hamming_bits": 44,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "ok",
+      "gloss_b": "wow",
+      "signer_a": "ASL_Citizen:P15",
+      "signer_b": "ASL_Citizen:P40"
+    },
+    {
+      "a": "asl_citizen_P15_6266741051790852-OK",
+      "b": "asl_citizen_P40_9733473831041732-COME",
+      "hamming_bits": 44,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "ok",
+      "gloss_b": "come",
+      "signer_a": "ASL_Citizen:P15",
+      "signer_b": "ASL_Citizen:P40"
+    },
+    {
+      "a": "asl_citizen_P15_6266741051790852-OK",
+      "b": "asl_citizen_P40_8444466395156511-OK",
+      "hamming_bits": 45,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "ok",
+      "gloss_b": "ok",
+      "signer_a": "ASL_Citizen:P15",
+      "signer_b": "ASL_Citizen:P40"
+    },
+    {
+      "a": "63955",
+      "b": "11877",
+      "hamming_bits": 45,
+      "split_a": "test",
+      "split_b": "val",
+      "gloss_a": "wow",
+      "gloss_b": "come",
+      "signer_a": "WLASL:39",
+      "signer_b": "WLASL:31"
+    },
+    {
+      "a": "asl_citizen_P15_6266741051790852-OK",
+      "b": "asl_citizen_P40_23481071177880364-FINE",
+      "hamming_bits": 46,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "ok",
+      "gloss_b": "fine",
+      "signer_a": "ASL_Citizen:P15",
+      "signer_b": "ASL_Citizen:P40"
+    },
+    {
+      "a": "asl_citizen_P15_6266741051790852-OK",
+      "b": "asl_citizen_P40_4548610980272385-WOW",
+      "hamming_bits": 46,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "ok",
+      "gloss_b": "wow",
+      "signer_a": "ASL_Citizen:P15",
+      "signer_b": "ASL_Citizen:P40"
+    },
+    {
+      "a": "asl_citizen_P15_6266741051790852-OK",
+      "b": "asl_citizen_P40_5363852654946244-GO",
+      "hamming_bits": 47,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "ok",
+      "gloss_b": "go",
+      "signer_a": "ASL_Citizen:P15",
+      "signer_b": "ASL_Citizen:P40"
+    },
+    {
+      "a": "asl_citizen_P9_5328649685588343-NO",
+      "b": "asl_citizen_P23_815577675920792-STOP",
+      "hamming_bits": 48,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "no",
+      "gloss_b": "stop",
+      "signer_a": "ASL_Citizen:P9",
+      "signer_b": "ASL_Citizen:P23"
+    }
+  ],
+  "cross_split_hamming_distribution": {
+    "pairs": 37616,
+    "min": 25,
+    "p1": 80.0,
+    "median": 213.0
+  },
+  "detection_coverage": {
+    "all_included": {
+      "clips": 357,
+      "frames": 25707,
+      "hand_frame_pct": 43.84,
+      "face_frame_pct": 99.87,
+      "pose_frame_pct": 99.96,
+      "clips_hand_in_ge_50pct_frames_pct": 31.65,
+      "clips_hand_in_lt_20pct_frames": 9,
+      "clips_with_zero_hand_frames": 0,
+      "clips_with_zero_face_frames": 0,
+      "median_clip_hand_rate": 0.4337
+    },
+    "by_split": {
+      "train": {
+        "clips": 185,
+        "frames": 13786,
+        "hand_frame_pct": 43.85,
+        "face_frame_pct": 99.8,
+        "pose_frame_pct": 99.93,
+        "clips_hand_in_ge_50pct_frames_pct": 29.19,
+        "clips_hand_in_lt_20pct_frames": 4,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4267
+      },
+      "val": {
+        "clips": 46,
+        "frames": 3458,
+        "hand_frame_pct": 44.01,
+        "face_frame_pct": 99.94,
+        "pose_frame_pct": 99.94,
+        "clips_hand_in_ge_50pct_frames_pct": 41.3,
+        "clips_hand_in_lt_20pct_frames": 1,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4671
+      },
+      "test": {
+        "clips": 126,
+        "frames": 8463,
+        "hand_frame_pct": 43.77,
+        "face_frame_pct": 99.94,
+        "pose_frame_pct": 100.0,
+        "clips_hand_in_ge_50pct_frames_pct": 31.75,
+        "clips_hand_in_lt_20pct_frames": 4,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4307
+      }
+    },
+    "by_word": {
+      "sorry": {
+        "clips": 33,
+        "frames": 2649,
+        "hand_frame_pct": 53.04,
+        "face_frame_pct": 99.96,
+        "pose_frame_pct": 99.96,
+        "clips_hand_in_ge_50pct_frames_pct": 60.61,
+        "clips_hand_in_lt_20pct_frames": 0,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.5455
+      },
+      "what": {
+        "clips": 34,
+        "frames": 2375,
+        "hand_frame_pct": 45.05,
+        "face_frame_pct": 100.0,
+        "pose_frame_pct": 100.0,
+        "clips_hand_in_ge_50pct_frames_pct": 26.47,
+        "clips_hand_in_lt_20pct_frames": 0,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4296
+      },
+      "really": {
+        "clips": 34,
+        "frames": 2302,
+        "hand_frame_pct": 37.49,
+        "face_frame_pct": 99.87,
+        "pose_frame_pct": 99.87,
+        "clips_hand_in_ge_50pct_frames_pct": 17.65,
+        "clips_hand_in_lt_20pct_frames": 2,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4104
+      },
+      "ok": {
+        "clips": 35,
+        "frames": 2596,
+        "hand_frame_pct": 38.52,
+        "face_frame_pct": 99.46,
+        "pose_frame_pct": 99.96,
+        "clips_hand_in_ge_50pct_frames_pct": 17.14,
+        "clips_hand_in_lt_20pct_frames": 0,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.3889
+      },
+      "fine": {
+        "clips": 43,
+        "frames": 3001,
+        "hand_frame_pct": 41.95,
+        "face_frame_pct": 100.0,
+        "pose_frame_pct": 100.0,
+        "clips_hand_in_ge_50pct_frames_pct": 34.88,
+        "clips_hand_in_lt_20pct_frames": 1,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4348
+      },
+      "wow": {
+        "clips": 37,
+        "frames": 2697,
+        "hand_frame_pct": 51.5,
+        "face_frame_pct": 99.96,
+        "pose_frame_pct": 99.96,
+        "clips_hand_in_ge_50pct_frames_pct": 48.65,
+        "clips_hand_in_lt_20pct_frames": 0,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4839
+      },
+      "no": {
+        "clips": 36,
+        "frames": 2574,
+        "hand_frame_pct": 45.14,
+        "face_frame_pct": 99.92,
+        "pose_frame_pct": 99.92,
+        "clips_hand_in_ge_50pct_frames_pct": 36.11,
+        "clips_hand_in_lt_20pct_frames": 0,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4443
+      },
+      "stop": {
+        "clips": 34,
+        "frames": 2548,
+        "hand_frame_pct": 46.0,
+        "face_frame_pct": 99.69,
+        "pose_frame_pct": 99.96,
+        "clips_hand_in_ge_50pct_frames_pct": 35.29,
+        "clips_hand_in_lt_20pct_frames": 1,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4492
+      },
+      "come": {
+        "clips": 34,
+        "frames": 2396,
+        "hand_frame_pct": 37.19,
+        "face_frame_pct": 99.83,
+        "pose_frame_pct": 99.96,
+        "clips_hand_in_ge_50pct_frames_pct": 17.65,
+        "clips_hand_in_lt_20pct_frames": 5,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.3376
+      },
+      "go": {
+        "clips": 37,
+        "frames": 2569,
+        "hand_frame_pct": 41.26,
+        "face_frame_pct": 99.96,
+        "pose_frame_pct": 99.96,
+        "clips_hand_in_ge_50pct_frames_pct": 21.62,
+        "clips_hand_in_lt_20pct_frames": 0,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.3964
+      }
+    },
+    "by_source": {
+      "ASL_Citizen": {
+        "clips": 316,
+        "frames": 22931,
+        "hand_frame_pct": 41.83,
+        "face_frame_pct": 99.95,
+        "pose_frame_pct": 99.99,
+        "clips_hand_in_ge_50pct_frames_pct": 25.63,
+        "clips_hand_in_lt_20pct_frames": 9,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.4181
+      },
+      "WLASL": {
+        "clips": 41,
+        "frames": 2776,
+        "hand_frame_pct": 60.48,
+        "face_frame_pct": 99.21,
+        "pose_frame_pct": 99.68,
+        "clips_hand_in_ge_50pct_frames_pct": 78.05,
+        "clips_hand_in_lt_20pct_frames": 0,
+        "clips_with_zero_hand_frames": 0,
+        "clips_with_zero_face_frames": 0,
+        "median_clip_hand_rate": 0.6154
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ opencv-python
 mediapipe
 numpy
 pandas
+scipy
 scikit-learn
 matplotlib
 jupyter
@@ -11,4 +12,6 @@ ruff
 tqdm
 pyyaml
 torch
+torchvision
 flask
+psutil

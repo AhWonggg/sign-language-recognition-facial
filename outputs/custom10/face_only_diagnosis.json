@@ -1,0 +1,174 @@
+{
+  "training_curves": {
+    "face_only_transformer": {
+      "mode": "face",
+      "epochs": 18,
+      "max_train_accuracy": 0.11351351351351352,
+      "max_val_accuracy": 0.10869565217391304,
+      "min_val_loss_epoch": 3
+    },
+    "face_only_transformer_lr1e-4": {
+      "mode": "face",
+      "epochs": 100,
+      "max_train_accuracy": 0.16216216216216217,
+      "max_val_accuracy": 0.2391304347826087,
+      "min_val_loss_epoch": 100
+    },
+    "face_only_transformer_noaug": {
+      "mode": "face",
+      "epochs": 52,
+      "max_train_accuracy": 0.14054054054054055,
+      "max_val_accuracy": 0.10869565217391304,
+      "min_val_loss_epoch": 32
+    },
+    "hand_only_transformer": {
+      "mode": "hand",
+      "epochs": 65,
+      "max_train_accuracy": 1.0,
+      "max_val_accuracy": 0.9565217391304348,
+      "min_val_loss_epoch": 50
+    },
+    "seeds/face/seed42": {
+      "mode": "face",
+      "epochs": 18,
+      "max_train_accuracy": 0.11351351351351352,
+      "max_val_accuracy": 0.10869565217391304,
+      "min_val_loss_epoch": 3
+    },
+    "seeds/face/seed43": {
+      "mode": "face",
+      "epochs": 16,
+      "max_train_accuracy": 0.11891891891891893,
+      "max_val_accuracy": 0.10869565217391304,
+      "min_val_loss_epoch": 1
+    },
+    "seeds/face/seed44": {
+      "mode": "face",
+      "epochs": 16,
+      "max_train_accuracy": 0.11351351351351352,
+      "max_val_accuracy": 0.15217391304347827,
+      "min_val_loss_epoch": 1
+    },
+    "seeds/face/seed45": {
+      "mode": "face",
+      "epochs": 17,
+      "max_train_accuracy": 0.12432432432432433,
+      "max_val_accuracy": 0.13043478260869565,
+      "min_val_loss_epoch": 2
+    },
+    "seeds/face/seed46": {
+      "mode": "face",
+      "epochs": 23,
+      "max_train_accuracy": 0.13513513513513514,
+      "max_val_accuracy": 0.15217391304347827,
+      "min_val_loss_epoch": 8
+    },
+    "seeds/hand/seed42": {
+      "mode": "hand",
+      "epochs": 65,
+      "max_train_accuracy": 1.0,
+      "max_val_accuracy": 0.9565217391304348,
+      "min_val_loss_epoch": 50
+    },
+    "seeds/hand/seed43": {
+      "mode": "hand",
+      "epochs": 44,
+      "max_train_accuracy": 1.0,
+      "max_val_accuracy": 0.9782608695652174,
+      "min_val_loss_epoch": 29
+    },
+    "seeds/hand/seed44": {
+      "mode": "hand",
+      "epochs": 53,
+      "max_train_accuracy": 1.0,
+      "max_val_accuracy": 0.9782608695652174,
+      "min_val_loss_epoch": 38
+    },
+    "seeds/hand/seed45": {
+      "mode": "hand",
+      "epochs": 51,
+      "max_train_accuracy": 1.0,
+      "max_val_accuracy": 0.9782608695652174,
+      "min_val_loss_epoch": 36
+    },
+    "seeds/hand/seed46": {
+      "mode": "hand",
+      "epochs": 40,
+      "max_train_accuracy": 1.0,
+      "max_val_accuracy": 0.9782608695652174,
+      "min_val_loss_epoch": 25
+    }
+  },
+  "input_checks": {
+    "nonfinite_values": 0,
+    "clips": 357,
+    "face_missing_frames": 34,
+    "valid_frames": 25201,
+    "mean_within_clip_sd_of_normalized_mesh": 0.029596852138638496,
+    "between_clip_sd_of_mean_normalized_mesh": 0.0621909461915493
+  },
+  "sign_probe_train_to_test": {
+    "face_mesh_normalized": {
+      "train_accuracy": 0.9405405405405406,
+      "test_accuracy": 0.23809523809523808,
+      "test_macro_f1": 0.23055523048192503
+    },
+    "face_engineered_19": {
+      "train_accuracy": 0.5405405405405406,
+      "test_accuracy": 0.24603174603174602,
+      "test_macro_f1": 0.2260910177039209
+    },
+    "hand": {
+      "train_accuracy": 0.972972972972973,
+      "test_accuracy": 0.8571428571428571,
+      "test_macro_f1": 0.8544775246847369
+    }
+  },
+  "signer_identification_5fold": {
+    "face_mesh_normalized": {
+      "signers": 29,
+      "clips": 305,
+      "cv_accuracy": 0.7901639344262296,
+      "chance": 0.034482758620689655
+    },
+    "face_engineered_19": {
+      "signers": 29,
+      "clips": 305,
+      "cv_accuracy": 0.6754098360655737,
+      "chance": 0.034482758620689655
+    },
+    "hand": {
+      "signers": 29,
+      "clips": 305,
+      "cv_accuracy": 0.07868852459016393,
+      "chance": 0.034482758620689655
+    }
+  },
+  "chance_sign_accuracy": 0.1,
+  "standardized_face_transformer": {
+    "seed42": {
+      "max_train_accuracy_during_training": 0.5297297297297298,
+      "best_epoch": 9,
+      "train_accuracy": 0.4918918918918919,
+      "val_accuracy": 0.34782608695652173,
+      "test_accuracy": 0.1349206349206349,
+      "test_macro_f1": 0.12844738594738594
+    },
+    "seed43": {
+      "max_train_accuracy_during_training": 0.5405405405405406,
+      "best_epoch": 12,
+      "train_accuracy": 0.5135135135135135,
+      "val_accuracy": 0.34782608695652173,
+      "test_accuracy": 0.1746031746031746,
+      "test_macro_f1": 0.15099673095782934
+    },
+    "seed44": {
+      "max_train_accuracy_during_training": 0.5567567567567567,
+      "best_epoch": 19,
+      "train_accuracy": 0.5513513513513514,
+      "val_accuracy": 0.32608695652173914,
+      "test_accuracy": 0.15873015873015872,
+      "test_macro_f1": 0.15159389183707267
+    }
+  }
+}

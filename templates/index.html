@@ -2,103 +2,228 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>ASL Sign Recognition Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL Sign Recognition Prototype</title>
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: light dark; --accent: #1f4fd1; --ok: #146c43; --muted: #5c5c5c; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #8fb0ff; --ok: #6fd3a0; --muted: #b0b0b0; } }
   body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
   h1 { font-size: 1.5rem; margin-bottom: 0.1rem; }
-  .subtitle { color: #777; margin-top: 0; margin-bottom: 1.5rem; }
-  .card { border: 1px solid #ccc4; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1.15rem; margin-top: 0; }
+  .subtitle { color: var(--muted); margin-top: 0; margin-bottom: 1.5rem; }
+  .card { border: 1px solid #8886; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
   .error { background: #fdecea; border: 1px solid #f5c6cb; color: #611a15; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
-  .warning { background: #fff8e1; border: 1px solid #ffe082; color: #7a5b00; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+  .warning { background: #fff8e1; border: 1px solid #ffe082; color: #5c4400; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+  .status { min-height: 1.5em; font-weight: 600; }
   input[type=file] { margin: 0.5rem 0; }
-  button { background: #2d5be3; color: white; border: none; padding: 0.55rem 1.1rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
-  button.secondary { background: #888; }
+  button { background: var(--accent); color: white; border: none; padding: 0.55rem 1.1rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+  @media (prefers-color-scheme: dark) { button { color: #111; } }
+  button.secondary { background: #6b6b6b; color: white; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f0a000; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  video { width: 100%; max-width: 480px; background: #000; border-radius: 8px; margin: 0.5rem 0; }
   table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #ccc3; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #8884; }
   .bar-row { display: flex; align-items: center; gap: 0.6rem; margin: 0.3rem 0; }
   .bar-label { width: 130px; font-weight: 600; }
-  .bar-track { flex: 1; background: #ccc3; border-radius: 4px; height: 14px; overflow: hidden; }
-  .bar-fill { background: #2d5be3; height: 100%; }
-  .bar-fill.top1 { background: #1a9e5c; }
+  .bar-track { flex: 1; background: #8883; border-radius: 4px; height: 14px; overflow: hidden; }
+  .bar-fill { background: var(--accent); height: 100%; }
+  .bar-fill.top1 { background: var(--ok); }
   .bar-pct { width: 55px; text-align: right; font-variant-numeric: tabular-nums; }
-  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; margin-top: 1rem; font-size: 0.88rem; color: #555; }
-  .stat-grid div b { display: block; color: inherit; font-size: 1.1rem; }
-  .note { font-size: 0.85rem; color: #777; margin-top: 2rem; border-top: 1px solid #ccc3; padding-top: 1rem; }
-  code { background: #ccc2; padding: 0.1rem 0.3rem; border-radius: 4px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; margin-top: 1rem; font-size: 0.88rem; color: var(--muted); }
+  .stat-grid div b { display: block; color: CanvasText; font-size: 1.1rem; }
+  .badge { display: inline-block; font-size: 0.78rem; padding: 0.1rem 0.45rem; border-radius: 4px; background: #8884; }
+  .note { font-size: 0.85rem; color: var(--muted); margin-top: 2rem; border-top: 1px solid #8884; padding-top: 1rem; }
+  code { background: #8883; padding: 0.1rem 0.3rem; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-  <h1>ASL Isolated Sign Recognition — Demo</h1>
-  <p class="subtitle">Production model: <b>{{ model_name }}</b> &middot; upload a short clip of one sign</p>
+  <header>
+    <h1>ASL Isolated Sign Recognition — Prototype</h1>
+    <p class="subtitle">Model: <b>{{ model_name }}</b> &middot; ten signs: Sorry, What, Really, Okay, Fine, Wow, No, Stop, Come, Go &middot; record or upload one sign, then predict</p>
+  </header>
+
+  <main>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
 
   {% if predictor_error %}
-    <div class="error"><b>Model failed to load:</b> {{ predictor_error }}</div>
+    <div class="error" role="alert"><b>Model failed to load:</b> {{ predictor_error }}</div>
   {% endif %}
   {% if error %}
-    <div class="error">{{ error }}</div>
+    <div class="error" role="alert">{{ error }}</div>
   {% endif %}
 
-  <div class="card">
-    <form action="/predict" method="post" enctype="multipart/form-data">
-      <input type="file" name="video" accept=".mp4,.mov,.avi,.mkv,.webm" required>
+  <section class="card" aria-labelledby="record-h">
+    <h2 id="record-h">1a. Record with your webcam</h2>
+    <p style="margin-top:0">Sign one word with both hands and your face in view. Recording stops after 8 seconds. The video stays on this computer.</p>
+    <video id="preview" muted playsinline aria-label="Webcam preview"></video>
+    <div class="row">
+      <button type="button" id="cam-btn">Start camera</button>
+      <button type="button" id="rec-btn" disabled>Record</button>
+      <button type="button" id="stop-btn" disabled>Stop</button>
+      <button type="button" id="send-btn" disabled>Predict recording</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="upload-h">
+    <h2 id="upload-h">1b. Or upload a video file</h2>
+    <form id="upload-form" action="/predict" method="post" enctype="multipart/form-data">
+      <label for="video-input">Video of one sign (.mp4, .mov, .avi, .mkv, .webm; up to {{ max_frames }} frames):</label><br>
+      <input id="video-input" type="file" name="video" accept=".mp4,.mov,.avi,.mkv,.webm" required>
       <br>
-      <button type="submit" {% if predictor_error %}disabled{% endif %}>Run prediction</button>
+      <button type="submit" id="upload-btn" {% if predictor_error %}disabled{% endif %}>Run prediction</button>
     </form>
-  </div>
+  </section>
 
   {% if result %}
-  <div class="card">
-    <h3>Result: {{ result.source_name }}</h3>
+  <section class="card" aria-labelledby="result-h">
+    <h2 id="result-h">2. Sign prediction: {{ result.top1_gloss }} ({{ (result.top1_confidence * 100) | round(1) }}%)</h2>
+    <p style="margin-top:0;color:var(--muted)">Source: {{ result.source_name }}</p>
     {% if result.warning %}
-      <div class="warning">{{ result.warning }}</div>
+      <div class="warning" role="alert">{{ result.warning }}</div>
     {% endif %}
+    <div role="list" aria-label="Ranked predictions">
     {% for gloss, conf in result.predictions %}
-      <div class="bar-row">
-        <div class="bar-label">{{ gloss }}</div>
-        <div class="bar-track"><div class="bar-fill {% if loop.first %}top1{% endif %}" style="width: {{ (conf * 100) | round(1) }}%"></div></div>
+      <div class="bar-row" role="listitem">
+        <div class="bar-label">{{ loop.index }}. {{ gloss }}</div>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill {% if loop.first %}top1{% endif %}" style="width: {{ (conf * 100) | round(1) }}%"></div></div>
         <div class="bar-pct">{{ (conf * 100) | round(1) }}%</div>
       </div>
     {% endfor %}
+    </div>
     <div class="stat-grid">
       <div><b>{{ result.num_frames }}</b>frames processed</div>
-      <div><b>{{ (result.hand_detection_rate * 100) | round(0) | int }}%</b>hand detection rate</div>
-      <div><b>{% if result.face_detection_rate is none %}not run{% else %}{{ (result.face_detection_rate * 100) | round(0) | int }}%{% endif %}</b>face detection rate</div>
+      <div><b>{{ (result.hand_detection_rate * 100) | round(0) | int }}%</b>frames with a hand</div>
+      <div><b>{% if result.face_detection_rate is none %}not run{% else %}{{ (result.face_detection_rate * 100) | round(0) | int }}%{% endif %}</b>frames with a face</div>
       <div><b>{{ result.modalities_used }}</b>used for prediction</div>
-      <div><b>{{ result.processing_fps | round(1) }}</b>processing FPS</div>
-      <div><b>{{ result.total_seconds | round(2) }}s</b>total time</div>
     </div>
-  </div>
+    <h3 style="font-size:1rem;margin-bottom:0.3rem">Processing time</h3>
+    <table>
+      <tr><th scope="col">Stage</th><th scope="col">Seconds</th></tr>
+      <tr><td>Video decoding (OpenCV)</td><td>{{ '%.3f' % result.timings.decode_seconds }}</td></tr>
+      <tr><td>Landmark extraction (MediaPipe)</td><td>{{ '%.3f' % result.timings.landmark_extraction_seconds }}</td></tr>
+      <tr><td>Model (Transformer)</td><td>{{ '%.3f' % result.timings.model_seconds }}</td></tr>
+      <tr><th scope="row">Pipeline total</th><th>{{ '%.3f' % result.timings.pipeline_seconds }}</th></tr>
+      <tr><td>Whole request (incl. saving the upload)</td><td>{{ '%.3f' % result.timings.request_seconds }}</td></tr>
+    </table>
+  </section>
   {% endif %}
 
-  <div class="card">
+  <section class="card" aria-labelledby="facial-h">
+    <h2 id="facial-h">3. Facial analysis <span class="badge">not available</span></h2>
+    <p style="margin-top:0">Shown separately from the sign prediction. Neither facial task has a validated classifier, so no facial label is given.</p>
+    <table>
+      <tr><th scope="col">Task</th><th scope="col">Status</th><th scope="col">Reason</th></tr>
+      {% for name, task in (result.facial_analysis if result else facial_tasks).items() %}
+      <tr><td>{{ 'Facial affect' if name == 'affect' else 'Question marker' }}</td><td>{{ task.status | replace('_', ' ') }}</td><td>{{ task.reason }}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  <section class="card" aria-labelledby="history-h">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0;">Prediction history (this session)</h3>
+      <h2 id="history-h" style="margin:0;">Prediction history (this session)</h2>
       <form action="/clear-history" method="post"><button type="submit" class="secondary">Clear</button></form>
     </div>
     {% if history %}
     <table>
-      <tr><th>Time</th><th>File</th><th>Top-1</th><th>Confidence</th><th>FPS</th></tr>
+      <tr><th scope="col">Time</th><th scope="col">File</th><th scope="col">Top-1</th><th scope="col">Confidence</th><th scope="col">Pipeline s</th></tr>
       {% for h in history %}
       <tr>
         <td>{{ h.timestamp }}</td>
         <td>{{ h.source_name }}</td>
         <td>{{ h.top1_gloss }}</td>
         <td>{{ (h.top1_confidence * 100) | round(1) }}%</td>
-        <td>{{ h.processing_fps | round(1) }}</td>
+        <td>{{ '%.2f' % h.timings.pipeline_seconds }}</td>
       </tr>
       {% endfor %}
     </table>
     {% else %}
-      <p style="color:#888;">No predictions yet.</p>
+      <p style="color:var(--muted);">No predictions yet.</p>
     {% endif %}
-  </div>
+  </section>
+  </main>
 
   <p class="note">
-    The loaded model predicts from the modalities shown under "used for prediction".
-    The face detection rate reports whether MediaPipe located a face mesh in the clip;
-    it is not a facial-expression reading. Uploaded videos are deleted after each
-    prediction — see <code>docs/custom10_part1_report.md</code>.
+    Record-then-predict prototype: one clip is processed after it is recorded or uploaded; this is not continuous
+    real-time interpretation. "Frames with a face" only says whether MediaPipe found a face mesh; it is not an
+    expression reading. Uploads are processed in a temporary folder that is deleted after each prediction, and the
+    history above is kept in memory only.
   </p>
+
+<script>
+(() => {
+  const statusEl = document.getElementById("status");
+  const say = (msg) => { statusEl.textContent = msg; };
+  const modelReady = {{ 'false' if predictor_error else 'true' }};
+
+  // Upload form: tell the user processing is under way (it takes a few seconds).
+  const form = document.getElementById("upload-form");
+  form.addEventListener("submit", () => {
+    document.getElementById("upload-btn").disabled = true;
+    say("Processing video - decoding frames, extracting landmarks, predicting...");
+  });
+
+  const camBtn = document.getElementById("cam-btn"), recBtn = document.getElementById("rec-btn");
+  const stopBtn = document.getElementById("stop-btn"), sendBtn = document.getElementById("send-btn");
+  const preview = document.getElementById("preview");
+  let stream = null, recorder = null, chunks = [], blob = null, stopTimer = null;
+  const MAX_MS = 8000;
+
+  if (!navigator.mediaDevices || !window.MediaRecorder) {
+    camBtn.disabled = true;
+    say("This browser cannot record video here - use the upload form instead.");
+    return;
+  }
+
+  camBtn.addEventListener("click", async () => {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+      preview.srcObject = stream; preview.controls = false; await preview.play();
+      recBtn.disabled = !modelReady; camBtn.disabled = true;
+      say("Camera on. Press Record, sign one word, then press Stop.");
+    } catch (err) {
+      say("Could not open the camera (" + err.name + "). Check browser permissions, or upload a file instead.");
+    }
+  });
+
+  recBtn.addEventListener("click", () => {
+    chunks = []; blob = null; sendBtn.disabled = true;
+    const type = ["video/webm;codecs=vp8", "video/webm", "video/mp4"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+    recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+    recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      clearTimeout(stopTimer);
+      blob = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
+      preview.srcObject = null; preview.src = URL.createObjectURL(blob); preview.controls = true;
+      recBtn.disabled = false; stopBtn.disabled = true; sendBtn.disabled = blob.size === 0;
+      say(blob.size ? "Recording ready. Review it, then press Predict recording." : "Nothing was recorded - try again.");
+    };
+    if (!preview.srcObject) { preview.src = ""; preview.srcObject = stream; preview.controls = false; preview.play(); }
+    recorder.start();
+    recBtn.disabled = true; stopBtn.disabled = false;
+    say("Recording... (stops automatically after 8 seconds)");
+    stopTimer = setTimeout(() => recorder.state === "recording" && recorder.stop(), MAX_MS);
+  });
+
+  stopBtn.addEventListener("click", () => recorder && recorder.state === "recording" && recorder.stop());
+
+  sendBtn.addEventListener("click", () => {
+    if (!blob) return;
+    const ext = (blob.type.includes("mp4") ? ".mp4" : ".webm");
+    const file = new File([blob], "webcam_recording" + ext, { type: blob.type });
+    // Hand the recording to the upload form so the server renders the same result page.
+    const dt = new DataTransfer(); dt.items.add(file);
+    const input = document.getElementById("video-input");
+    input.files = dt.files;
+    sendBtn.disabled = true;
+    say("Processing recording - decoding frames, extracting landmarks, predicting...");
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    form.submit();
+  });
+})();
+</script>
 </body>
 </html>

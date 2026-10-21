@@ -1,12 +1,26 @@
-"""Flask demonstration interface for the production sign recognition
-pipeline (src/inference.py). Loads the model selected by
-config.INFERENCE_PROFILE - by default the custom 10-sign model.
+"""Flask record/upload -> process -> predict prototype for the production
+sign recognition pipeline (src/inference.py). Loads the model selected by
+config.INFERENCE_PROFILE - by default the custom 10-sign hand-only model.
 
-Upload a short video of a single sign -> ranked sign predictions with
-confidence, hand and face detection rates, processing FPS, and a running
-prediction history for the current server session (in-memory, not persisted -
-a demo convenience, not a database). Uploaded videos are deleted as soon as
-the prediction returns.
+Record a sign in the browser (MediaRecorder, webcam) or upload a short video
+of a single sign -> ranked predictions for the ten signs with confidence,
+hand/face detection rates, a per-stage timing breakdown, and the status of
+the separate facial tasks (affect, question marker), which are shown as
+unavailable because no facial classifier has been validated.
+
+Routes:
+    GET  /                 page
+    POST /predict          form upload, renders the page (original route)
+    POST /clear-history    clears the in-memory history
+    POST /api/predict      same pipeline, JSON response (used by the recorder)
+    GET  /api/health       model status, JSON
+
+Privacy: each upload is written to a fresh OS temporary directory that is
+removed when the request finishes, success or failure. Nothing is uploaded
+to an external service. The prediction history lives in memory for the
+current server process only. Runs on 127.0.0.1; this is a local prototype
+and processes one recorded clip at a time - it is not continuous real-time
+interpretation.
 
 Usage:
     python app.py
@@ -16,22 +30,26 @@ Usage:
 from __future__ import annotations
 
 import logging
+import tempfile
 import time
 import uuid
 from pathlib import Path
 
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, jsonify, redirect, render_template, request, url_for
+from werkzeug.exceptions import RequestEntityTooLarge
 
-from src import config
-from src.inference import PredictorLoadError, SignPredictor
+from src import config, facial_analysis
+from src.inference import PredictorLoadError, SignPredictor, VideoInputError
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
-UPLOAD_DIR = config.OUTPUTS_DIR / "uploads"
 ALLOWED_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
 MAX_CONTENT_LENGTH = 100 * 1024 * 1024  # 100 MB
+MAX_FRAMES = 450  # ~15 s at 30 fps; one isolated sign is a few seconds
 MAX_HISTORY = 20
+TOP_K = 5
+UPLOAD_PREFIX = "slr_upload_"
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
@@ -50,66 +68,48 @@ except PredictorLoadError as exc:
 _history: list[dict] = []  # most-recent-first, capped at MAX_HISTORY
 
 
+class UploadError(Exception):
+    def __init__(self, message: str, status: int) -> None:
+        super().__init__(message)
+        self.status = status
+
+
 def _allowed_file(filename: str) -> bool:
     return Path(filename).suffix.lower() in ALLOWED_EXTENSIONS
 
 
-@app.context_processor
-def _model_context() -> dict:
-    return {"model_name": _predictor.model_name if _predictor else "(no model loaded)"}
-
-
-@app.route("/")
-def index():
-    return render_template(
-        "index.html",
-        history=_history,
-        predictor_error=_predictor_error,
-    )
-
-
-@app.route("/predict", methods=["POST"])
-def predict():
+def _run_prediction(file) -> dict:
+    """Validates one uploaded file, predicts in a temporary directory that is
+    always removed, and returns the result entry. Raises UploadError with
+    the HTTP status to use."""
     if _predictor is None:
-        return render_template(
-            "index.html", history=_history, predictor_error=_predictor_error, error="Model is not loaded."
-        )
-
-    file = request.files.get("video")
+        raise UploadError(f"Model is not loaded. {_predictor_error or ''}".strip(), 503)
     if file is None or file.filename == "":
-        return render_template(
-            "index.html", history=_history, predictor_error=_predictor_error, error="No video file selected."
-        )
+        raise UploadError("No video file selected.", 400)
     if not _allowed_file(file.filename):
-        return render_template(
-            "index.html",
-            history=_history,
-            predictor_error=_predictor_error,
-            error=f"Unsupported file type. Allowed: {', '.join(sorted(ALLOWED_EXTENSIONS))}",
-        )
+        raise UploadError(f"Unsupported file type. Allowed: {', '.join(sorted(ALLOWED_EXTENSIONS))}", 415)
 
-    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-    temp_name = f"{uuid.uuid4().hex}{Path(file.filename).suffix.lower()}"
-    temp_path = UPLOAD_DIR / temp_name
-    file.save(temp_path)
+    t_request = time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix=UPLOAD_PREFIX) as tmp:
+        # The client's filename is never used as a path - only its extension.
+        temp_path = Path(tmp) / f"{uuid.uuid4().hex}{Path(file.filename).suffix.lower()}"
+        file.save(temp_path)
+        if temp_path.stat().st_size == 0:
+            raise UploadError("The uploaded file is empty.", 400)
+        try:
+            result = _predictor.predict_video(temp_path, top_k=TOP_K, max_frames=MAX_FRAMES)
+        except VideoInputError as exc:
+            raise UploadError(str(exc), 422) from exc
+        except Exception as exc:
+            logger.exception("Inference failed for an uploaded %s file", temp_path.suffix)
+            raise UploadError(f"Prediction failed: {exc}", 500) from exc
+    request_seconds = time.perf_counter() - t_request
 
-    try:
-        result = _predictor.predict_video(temp_path)
-    except Exception as exc:
-        logger.exception("Inference failed for %s", file.filename)
-        return render_template(
-            "index.html",
-            history=_history,
-            predictor_error=_predictor_error,
-            error=f"Inference failed: {exc}",
-        )
-    finally:
-        temp_path.unlink(missing_ok=True)
-
-    entry = {
+    return {
         "source_name": file.filename,
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
         "top1_gloss": result.top1.display,
+        "top1_label": result.top1.gloss,
         "top1_confidence": result.top1.confidence,
         "predictions": [(p.display, p.confidence) for p in result.predictions],
         "num_frames": result.num_frames,
@@ -118,14 +118,96 @@ def predict():
         "modalities_used": " + ".join(result.modalities_used),
         "processing_fps": result.processing_fps,
         "total_seconds": result.total_seconds,
+        "timings": {
+            "decode_seconds": result.decode_seconds,
+            "landmark_extraction_seconds": result.extraction_seconds,
+            "model_seconds": result.inference_seconds,
+            "pipeline_seconds": result.end_to_end_seconds,
+            "request_seconds": request_seconds,  # incl. saving the upload
+        },
         "warning": result.warning,
+        "facial_analysis": result.facial_analysis,
     }
+
+
+def _record(entry: dict) -> None:
     _history.insert(0, entry)
     del _history[MAX_HISTORY:]
 
-    return render_template(
-        "index.html", history=_history, predictor_error=_predictor_error, result=entry
+
+def _page(status: int = 200, **kwargs):
+    return (
+        render_template(
+            "index.html",
+            history=_history,
+            predictor_error=_predictor_error,
+            facial_tasks=facial_analysis.facial_outputs(),
+            max_frames=MAX_FRAMES,
+            **kwargs,
+        ),
+        status,
     )
+
+
+@app.context_processor
+def _model_context() -> dict:
+    return {"model_name": _predictor.model_name if _predictor else "(no model loaded)"}
+
+
+@app.after_request
+def _security_headers(response):
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    # Camera only for this page itself; nothing else is requested.
+    response.headers.setdefault("Permissions-Policy", "camera=(self), microphone=(), geolocation=()")
+    return response
+
+
+@app.errorhandler(RequestEntityTooLarge)
+def _too_large(_exc):
+    message = f"File is larger than {MAX_CONTENT_LENGTH // (1024 * 1024)} MB."
+    if request.path.startswith("/api/"):
+        return jsonify({"ok": False, "error": message}), 413
+    return _page(413, error=message)
+
+
+@app.route("/")
+def index():
+    return _page()
+
+
+@app.route("/predict", methods=["POST"])
+def predict():
+    try:
+        entry = _run_prediction(request.files.get("video"))
+    except UploadError as exc:
+        return _page(exc.status, error=str(exc))
+    _record(entry)
+    return _page(result=entry)
+
+
+@app.route("/api/predict", methods=["POST"])
+def api_predict():
+    try:
+        entry = _run_prediction(request.files.get("video"))
+    except UploadError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), exc.status
+    _record(entry)
+    return jsonify({"ok": True, **entry, "predictions": [{"label": g, "confidence": c} for g, c in entry["predictions"]]})
+
+
+@app.route("/api/health")
+def api_health():
+    return jsonify(
+        {
+            "model_loaded": _predictor is not None,
+            "model_name": _predictor.model_name if _predictor else None,
+            "profile": config.INFERENCE_PROFILE,
+            "error": _predictor_error,
+            "facial_analysis": facial_analysis.facial_outputs(),
+        }
+    ), (200 if _predictor is not None else 503)
 
 
 @app.route("/clear-history", methods=["POST"])
