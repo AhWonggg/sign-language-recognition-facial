@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import logging
 import tempfile
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -61,9 +62,15 @@ _predictor: SignPredictor | None = None
 _predictor_error: str | None = None
 try:
     _predictor = SignPredictor()
+    logger.info("MediaPipe warm-up took %.2fs", _predictor.warm_up())
 except PredictorLoadError as exc:
     _predictor_error = str(exc)
     logger.error("Failed to load SignPredictor: %s", exc)
+
+# Flask's development server handles requests in threads, and SignPredictor
+# is not thread-safe, so predictions run one at a time. Concurrent uploads
+# wait rather than share model state.
+_predict_lock = threading.Lock()
 
 _history: list[dict] = []  # most-recent-first, capped at MAX_HISTORY
 
@@ -97,7 +104,8 @@ def _run_prediction(file) -> dict:
         if temp_path.stat().st_size == 0:
             raise UploadError("The uploaded file is empty.", 400)
         try:
-            result = _predictor.predict_video(temp_path, top_k=TOP_K, max_frames=MAX_FRAMES)
+            with _predict_lock:
+                result = _predictor.predict_video(temp_path, top_k=TOP_K, max_frames=MAX_FRAMES)
         except VideoInputError as exc:
             raise UploadError(str(exc), 422) from exc
         except Exception as exc:

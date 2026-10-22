@@ -6,9 +6,13 @@ Checks (written to outputs/custom10/dataset_audit.json + .md):
   every split; class balance per split
 * signer leakage: no signer key in more than one of train/val/test
 * exact duplicates: identical file SHA-1 in more than one split
+* training tensors: shape, finite values, mask/padding convention and label
+  agreement for every fused (features, mask, label) triple
+  (src/custom10.py::check_fused_tensors)
 * near-duplicates: a perceptual signature per clip (8x8 average hash of 8
   uniformly sampled grey frames = 512 bits); clip pairs from *different*
-  splits closer than --hamming bits are listed for manual review. A re-encoded
+  splits closer than --hamming bits are listed, and those with the same word
+  (the only ones that could be one recording) are flagged for manual review. A re-encoded
   or re-uploaded copy of the same recording lands well under the threshold;
   two different recordings of the same sign by the same person usually do not.
 * detection coverage per split and per word from detection_report.csv:
@@ -106,6 +110,19 @@ def main() -> None:
     if audit["signers_in_more_than_one_split"]:
         audit["problems"].append("signer leakage across splits")
 
+    split_table = pd.read_csv(config.CUSTOM10_SPLIT_PATH, dtype={"video_id": str, "signer_id": str})
+    if sorted(split_table[split_table["split"] != "excluded"]["video_id"]) != sorted(inc["video_id"]):
+        audit["problems"].append("custom10_split.csv and custom10_samples.csv list different included clips")
+    target_length = json.loads(config.CUSTOM10_SEQUENCE_STATS_PATH.read_text(encoding="utf-8"))["target_length"]
+    tensor_problems = custom10.check_fused_tensors(split_table, target_length)
+    audit["tensor_checks"] = {
+        "target_length": target_length,
+        "feature_dim": config.CUSTOM10_FEATURE_DIM,
+        "clips_checked": int((split_table["split"] != "excluded").sum()),
+        "problems": tensor_problems,
+    }
+    audit["problems"] += tensor_problems
+
     sha = inc.groupby("sha1")["split"].agg(lambda s: sorted(set(s)))
     exact = inc[inc["sha1"].isin(sha[sha.map(len) > 1].index)]
     audit["exact_duplicates_across_splits"] = exact[["video_id", "split", "sha1"]].to_dict("records")
@@ -138,8 +155,9 @@ def main() -> None:
         "p1": float(np.percentile(nearest_cross, 1)),
         "median": float(np.median(nearest_cross)),
     }
-    if near:
-        audit["problems"].append(f"{len(near)} cross-split clip pairs under the near-duplicate threshold - review them")
+    # A pair labelled with two different words cannot be one recording; only
+    # same-word pairs can be a duplicate and need a visual check.
+    audit["near_duplicate_pairs_needing_manual_review"] = [p for p in near if p["gloss_a"] == p["gloss_b"]]
 
     det = pd.read_csv(config.CUSTOM10_DETECTION_REPORT_PATH, dtype={"video_id": str})
     det = det[det["video_id"].isin(inc["video_id"])].merge(inc[["video_id"]], on="video_id")
@@ -161,6 +179,8 @@ def main() -> None:
         f"- Signers in more than one split: {len(audit['signers_in_more_than_one_split'])}",
         f"- Exact duplicate files across splits: {len(audit['exact_duplicates_across_splits'])} (any split: {audit['exact_duplicate_files_any_split']})",
         f"- Near-duplicate cross-split pairs (≤ {args.hamming}/512 bits): {len(near)}; closest cross-split pair: {audit['cross_split_hamming_distribution']['min']} bits, median {audit['cross_split_hamming_distribution']['median']:.0f}",
+        f"  - of which same word (need a visual check; reviewed 2026-10-22, see docs/repository_audit.md): {len(audit['near_duplicate_pairs_needing_manual_review'])}",
+        f"- Training tensors checked: {audit['tensor_checks']['clips_checked']} (shape ({target_length}, {config.CUSTOM10_FEATURE_DIM}), finite, mask, zero padding, label agreement): {len(tensor_problems)} problem(s)",
         f"- Problems: {audit['problems'] or 'none'}",
         "",
         "## Class counts",

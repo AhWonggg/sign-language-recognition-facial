@@ -19,6 +19,7 @@ re-generated. Nothing is estimated or filled in by hand.
 | Why does face-only fail? | (1) The face-only Transformer **cannot even fit the training set** (train acc ≤ 16%). Its input differs very little from clip to clip compared with the mean face shape. Standardizing the input raises train acc to about 55% but test only to 13–17%. (2) Face features identify the **signer** (79% vs 3.4% chance), which cannot transfer to unseen test signers. (3) A face signal does exist but is weak: a linear probe reaches 24% (p < 10⁻⁵ vs chance). | §6 |
 | RQ2: ImageNet CNN vs landmark Transformer | The landmark Transformer is **much more accurate**: 87.8% ± 1.1 vs 20.8% ± 6.4 (difference −67 points, CI [−74, −59]). The frozen CNN is **5.4× faster** end to end (234 ms vs 1,267 ms per clip) because MediaPipe hand tracking dominates the Transformer's latency. | §7 |
 | RQ3: is the prototype fast enough for practical use? | Record-then-predict: about 1.3 s per clip for the hand-only model and 1.8 s as the app currently runs it (face detection is also run, for reporting). Continuous real-time interpretation is not implemented. | §8 |
+| Robustness to missing hands | Removing 25% of hand detections barely matters (hand-only 87.8% → 87.1%). At 75% removed, hand-only falls to 56.7%, while face+hand (83.2%) and hand+pose (73.5%) degrade less. Face and pose information buys robustness to missing hands that clean accuracy does not show. Simulated, random drops only. | §5.4 |
 | Facial affect / question marker | **Not implemented, by decision:** no compatible labelled data. The two tasks are kept separate. The prototype shows them as "not available". | `docs/facial_tasks_feasibility.md` |
 
 ---
@@ -80,7 +81,21 @@ include a substantial portion of it. Videos and every derived array
   hash is coarse, so this check guards against re-uploads, not against
   identical backgrounds.
 - The same split file (`dataset/metadata/custom10_split.csv`) is used by every
-  experiment below, and all test results are on the same 126 clips.
+  experiment below, and all test results are on the same 126 clips. This is
+  enforced by `tests/test_reported_metrics.py`, which fails if any run's saved
+  predictions cover a different set of clips.
+- **Training tensors** (added 23 Oct): all 357 (features, mask, label) triples
+  were opened and checked: shape (134, 1598), finite values, mask marking
+  exactly the first min(frames, 134) frames, padding exactly zero, and label
+  file = split table = vocabulary. 0 problems
+  (`src/custom10.py::check_fused_tensors`, `tests/test_data_integrity.py`).
+- **Train/inference consistency:** for a real test clip, the production
+  extractor reproduces the stored training tensor within 1e-4 for face, hand
+  and pose features. End-to-end predictions match offline predictions on
+  126/126 test clips.
+- **Truncation:** 18 clips exceed 134 frames (10 train, 3 val, 5 test). Only
+  3 training clips lose any hand-detected frames (5.6% of their hand frames);
+  no test clip does.
 
 ## 4. Feature extraction and detection coverage ✅
 
@@ -197,6 +212,61 @@ No→Okay (6). Confusion matrices summed over seeds:
 `outputs/custom10/analysis/confusion_<group>.csv`; per seed:
 `.../seeds/<mode>/seed<k>/test_confusion_matrix.csv`.
 
+### 5.4 Missing-hand robustness ✅ (added 23 Oct; analysis only, no retraining)
+
+Script: `scripts/analyze_missing_data.py` → `outputs/custom10/robustness/`.
+It uses the same 126 test clips and the 5 existing checkpoints per mode.
+
+**Controlled stress test.** In every test clip, a fixed fraction of the
+frames in which a hand was detected has its hand landmarks removed. Features
+are recomputed with the offline feature code, so velocities stay consistent.
+The dropped frames come from a fixed RNG and are identical for every model
+(paired). The 0% condition reproduces the primary results exactly, which
+confirms the set-up.
+
+| Model | 0% dropped | 25% | 50% | 75% | Face removed (0% dropped) |
+|---|---|---|---|---|---|
+| hand | 0.878 ± 0.011 | 0.871 ± 0.015 | 0.810 ± 0.035 | 0.567 ± 0.065 | — |
+| hand + pose | 0.868 ± 0.016 | 0.865 ± 0.027 | 0.852 ± 0.027 | 0.735 ± 0.045 | — |
+| face + hand | 0.905 ± 0.024 | 0.898 ± 0.020 | 0.883 ± 0.029 | 0.832 ± 0.039 | 0.729 ± 0.053 |
+| face + hand + pose | 0.856 ± 0.018 | 0.844 ± 0.012 | 0.844 ± 0.012 | 0.741 ± 0.025 | 0.846 ± 0.015 |
+
+(Top-1, mean ± SD over 5 seeds; macro-F1 in `stress_test.csv`.)
+
+Reading:
+- **All models tolerate moderate loss.** With a quarter of the hand detections
+  removed, accuracy changes by at most 1.2 points.
+- **Extra modalities add robustness, not clean accuracy.** At 75% loss, hand-only
+  falls 31 points, while face + hand loses 7 and hand + pose loses 13. This is a
+  benefit of the extra modalities that §5.2's clean comparison cannot show.
+- **Face + hand relies on the face.** Blanking the face costs it 18 points;
+  face + hand + pose loses only 1. Blanking the face is an out-of-distribution
+  input (faces were present in 99.9% of training frames). It shows how much the
+  model leans on the face, not a realistic failure.
+- **Limitation:** drops are random frames. Real misses tend to be contiguous
+  (a hand leaving the frame), which was not simulated.
+
+**Observational breakdown** (seed-averaged accuracy, `accuracy_by_subgroup.csv`):
+
+| Subgroup | Clips | Signers | hand | face + hand | CNN |
+|---|---|---|---|---|---|
+| Hand rate < 0.20 | 4 | 3 | 0.700 | 0.800 | 0.250 |
+| Hand rate 0.20–0.35 | 34 | 10 | 0.888 | 0.929 | 0.176 |
+| Hand rate 0.35–0.50 | 48 | 11 | 0.892 | 0.883 | 0.229 |
+| Hand rate ≥ 0.50 | 40 | 11 | 0.870 | 0.920 | 0.205 |
+| ≤ 60 frames | 59 | 8 | 0.807 | 0.834 | 0.193 |
+| 61–90 frames | 44 | 10 | 0.950 | 0.991 | 0.195 |
+| 91–134 frames | 18 | 4 | 0.944 | 0.933 | 0.233 |
+| > 134 frames (truncated) | 5 | 1 | 0.840 | 0.880 | 0.400 |
+| ASL Citizen | 122 | 11 | 0.890 | 0.911 | 0.210 |
+| WLASL | 4 | 2 | 0.500 | 0.700 | 0.150 |
+
+Above 20%, a clip's hand-detection rate shows no clear relationship with
+accuracy. Short clips (≤ 60 frames) are classified less accurately. These
+subgroups are small and confounded with signer (59 short clips from 8
+signers) and with sign, so the table locates errors but does not establish
+causes. The 4 WLASL test clips are too few to support any claim about WLASL.
+
 ## 6. Why the face-only model fails ✅
 
 Script: `scripts/diagnose_face_only.py --retrain-standardized 42 43 44` →
@@ -250,6 +320,27 @@ test. Like the face, generic ImageNet features of a whole webcam frame
 encode the person and the room more than the hand shape. Per-class F1 ranges
 from 0.03 (*Really*) to 0.35 (*Go*).
 
+**Investigation of the collapsed seed (added 23 Oct).** In every CNN run, val
+loss sits at ≈ 2.30 (= ln 10, chance) for the first 10–16 epochs before it
+falls. Seed 42 only leaves the plateau at epoch 17. In seed 45, the lowest val
+loss was at epoch 2 (2.295) and it was not beaten within the 15-epoch
+patience, so training stopped at epoch 17 with train accuracy just starting to
+rise (0.28). The cause is the shared early-stopping rule meeting the CNN head's
+slow start on a 46-clip validation set; it is not a bug.
+
+**Post-hoc sensitivity check** (decided from validation-loss behaviour, *not*
+from test results; reported separately, the primary result above is unchanged):
+the same 5 seeds with patience 30
+(`outputs/models/custom10/sensitivity/cnn_mobilenet_v3_small_patience30/`).
+
+| CNN run set | Top-1 per seed (42–46) | Top-1 | Macro-F1 | Top-5 |
+|---|---|---|---|---|
+| Primary (patience 15) | .262 / .254 / .198 / .103 / .222 | 0.208 ± 0.064 | 0.176 ± 0.091 | 0.714 |
+| Sensitivity (patience 30) | .262 / .254 / .262 / .278 / .222 | 0.256 ± 0.021 | 0.237 ± 0.027 | 0.787 |
+
+Seed 45 recovers. The CNN stays about 62 points below the landmark Transformer
+either way, so the RQ2 conclusion does not depend on the stopping rule.
+
 ### 7.2 Computational cost
 
 Script: `scripts/benchmark_latency.py` → `outputs/custom10/latency/`. Each
@@ -272,9 +363,16 @@ clips: 83 s; decode 53 ms, preprocessing 82 ms, CNN forward 95 ms per clip).
 
 **Reading.** In the landmark pipelines, more than 94% of the time goes to MediaPipe.
 The Transformer itself takes 2–3 ms. Each extra detector adds about 0.55 s (face) or
-1.0 s (pose) per clip. The landmark extractor in `src/inference.py` also creates
-its MediaPipe landmarkers on every request, and that start-up time is inside
-the "Features" column. The CNN pipeline is 5.4× faster end to end
+1.0 s (pose) per clip. The landmark extractor in `src/inference.py` creates its MediaPipe landmarkers
+on every request. That cost was measured on 23 Oct: after the first landmarker
+in a process (0.77 s, one-off), a HandLandmarker takes ~24 ms to create,
+FaceLandmarker ~20 ms and PoseLandmarker ~85 ms. That is 2–5% of the per-clip
+time, so detector *inference* (~16 ms per frame for hands), not start-up,
+dominates. Landmarkers are deliberately not reused across clips: VIDEO-mode
+tracking carries state between frames, so sharing a tracker would make a
+prediction depend on the previous upload and diverge from the offline
+pipeline. The app warms MediaPipe once at startup (0.18 s), which saved
+0.06–0.19 s on the first request in two paired cold-start trials. The CNN pipeline is 5.4× faster end to end
 (4.28 vs 0.79 clips/s), but it is 67 points less accurate. Memory is about 1.0–1.15 GB for all
 pipelines, dominated by the PyTorch/MediaPipe runtimes rather than the models.
 
@@ -299,6 +397,9 @@ API: `POST /api/predict`, `GET /api/health`.
 | Latency | ✅ measured: 1.27 s mean / 2.29 s p95 (hand-only model), 1.81 s mean as configured (face detection for reporting) | §7.2 |
 | Robustness / error handling | ✅ tested: missing file 400, wrong type 415, empty 400, too large 413, undecodable or over-long 422, inference failure 500, model missing 503 | `tests/test_app.py` |
 | Privacy | ✅ tested: each upload goes to a fresh OS temp directory, deleted on success *and* on every failure path; history is in memory only; nothing leaves the machine; host 127.0.0.1 | `tests/test_app.py` |
+| Concurrency | ✅ tested: predictions are serialized by a lock (Flask's dev server is threaded; the predictor is not thread-safe). The test fails if the lock is removed. | `tests/test_app.py::test_concurrent_requests_are_serialized` |
+| Missing landmarks | ✅ tested: a video with no hands returns a prediction plus a "Hand detected in only 0% of frames" warning, not an error | `tests/test_app.py` |
+| Score presentation | ✅ shown as "model score" with a note that softmax scores rank the ten signs but are not calibrated probabilities, and that an out-of-vocabulary sign still gets ten scores | `templates/index.html` |
 | Security | 🟡 basic: no user-supplied paths, Jinja autoescaping, `nosniff`/`DENY`/`no-referrer`/Permissions-Policy headers. No auth or CSRF (single-user local tool) | `app.py` |
 | Accessibility | 🟡 implemented, not user-tested: labelled controls, ARIA live status, `role=alert` errors, focus outlines, keyboard-operable, dark mode, reduced motion | `templates/index.html` |
 | Browser recording | 🟡 code done; WebM (VP8) decoding is tested. **Not tested with a real camera here** (no camera in this environment) | `tests/test_app.py::test_webm_recordings_can_be_decoded` |
@@ -349,8 +450,15 @@ API: `POST /api/predict`, `GET /api/health`.
 python scripts/audit_custom10_dataset.py
 python scripts/run_custom10_seeds.py                       # ~1 h on this CPU
 python scripts/train_custom10_cnn.py --extract && python scripts/train_custom10_cnn.py
+python scripts/train_custom10_cnn.py --patience 30 --output-root outputs/models/custom10/sensitivity/cnn_mobilenet_v3_small_patience30
 python scripts/diagnose_face_only.py --retrain-standardized 42 43 44
+python scripts/analyze_missing_data.py
 python scripts/benchmark_latency.py                        # run on an idle machine
-python scripts/analyze_custom10_seeds.py
-python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py tests/test_stats.py tests/test_cnn_baseline.py tests/test_app.py
+python scripts/analyze_custom10_seeds.py                   # also writes analysis/experiment_summary.json
+python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py tests/test_stats.py tests/test_cnn_baseline.py tests/test_app.py tests/test_data_integrity.py tests/test_reported_metrics.py
 ```
+
+`outputs/custom10/analysis/experiment_summary.json` lists every group's
+configuration, per-seed metrics and artifact paths, plus the sensitivity
+check and the other result files. The repository audit (status, bugs found,
+fixes) is `docs/repository_audit.md`.

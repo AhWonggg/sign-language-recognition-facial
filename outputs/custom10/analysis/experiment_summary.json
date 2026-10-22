@@ -1,0 +1,989 @@
+{
+  "generated_by": "scripts/analyze_custom10_seeds.py",
+  "test_split": {
+    "path": "dataset/metadata/custom10_split.csv",
+    "clips": 126,
+    "signers": 13
+  },
+  "metrics_definition": "top-1/top-5 accuracy; macro precision/recall/F1 over the 10 classes, zero_division=0; means and sample SDs (ddof=1) over seeds computed from unrounded per-run values",
+  "groups": {
+    "transformer:face": {
+      "mode": "face",
+      "params": 482347,
+      "trainable_params": 482347,
+      "training_args": {
+        "mode": "face",
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "d_model": 96,
+        "nhead": 4,
+        "num_layers": 2,
+        "dropout": 0.4,
+        "patience": 15,
+        "class_weighted": true,
+        "label_smoothing": 0.1,
+        "augment": true
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_mean": {
+        "accuracy": 0.10317460317460317,
+        "top5_accuracy": 0.5174603174603174,
+        "macro_precision": 0.010317460317460317,
+        "macro_recall": 0.1,
+        "macro_f1": 0.018671240306843175
+      },
+      "test_sd": {
+        "accuracy": 0.016835875742536845,
+        "top5_accuracy": 0.0240726204573065,
+        "macro_precision": 0.0016835875742536848,
+        "macro_recall": 0.0,
+        "macro_f1": 0.002768472581089708
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "test": {
+            "accuracy": 0.10317460317460317,
+            "top5_accuracy": 0.5,
+            "macro_precision": 0.010317460317460317,
+            "macro_recall": 0.1,
+            "macro_f1": 0.01870503597122302
+          },
+          "val_accuracy": 0.10869565217391304,
+          "best_epoch": 3,
+          "training_time_seconds": 38.8957085609436,
+          "artifacts": "outputs/models/custom10/seeds/face/seed42"
+        },
+        {
+          "seed": 43,
+          "test": {
+            "accuracy": 0.10317460317460317,
+            "top5_accuracy": 0.5317460317460317,
+            "macro_precision": 0.010317460317460317,
+            "macro_recall": 0.1,
+            "macro_f1": 0.01870503597122302
+          },
+          "val_accuracy": 0.10869565217391304,
+          "best_epoch": 1,
+          "training_time_seconds": 32.22694683074951,
+          "artifacts": "outputs/models/custom10/seeds/face/seed43"
+        },
+        {
+          "seed": 44,
+          "test": {
+            "accuracy": 0.10317460317460317,
+            "top5_accuracy": 0.5396825396825397,
+            "macro_precision": 0.010317460317460317,
+            "macro_recall": 0.1,
+            "macro_f1": 0.01870503597122302
+          },
+          "val_accuracy": 0.15217391304347827,
+          "best_epoch": 1,
+          "training_time_seconds": 32.41647148132324,
+          "artifacts": "outputs/models/custom10/seeds/face/seed44"
+        },
+        {
+          "seed": 45,
+          "test": {
+            "accuracy": 0.07936507936507936,
+            "top5_accuracy": 0.48412698412698413,
+            "macro_precision": 0.007936507936507936,
+            "macro_recall": 0.1,
+            "macro_f1": 0.014705882352941176
+          },
+          "val_accuracy": 0.13043478260869565,
+          "best_epoch": 2,
+          "training_time_seconds": 34.4859037399292,
+          "artifacts": "outputs/models/custom10/seeds/face/seed45"
+        },
+        {
+          "seed": 46,
+          "test": {
+            "accuracy": 0.12698412698412698,
+            "top5_accuracy": 0.5317460317460317,
+            "macro_precision": 0.012698412698412698,
+            "macro_recall": 0.1,
+            "macro_f1": 0.022535211267605635
+          },
+          "val_accuracy": 0.10869565217391304,
+          "best_epoch": 8,
+          "training_time_seconds": 47.418638944625854,
+          "artifacts": "outputs/models/custom10/seeds/face/seed46"
+        }
+      ]
+    },
+    "transformer:face_hand": {
+      "mode": "face_hand",
+      "params": 483563,
+      "trainable_params": 483563,
+      "training_args": {
+        "mode": "face_hand",
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "d_model": 96,
+        "nhead": 4,
+        "num_layers": 2,
+        "dropout": 0.4,
+        "patience": 15,
+        "class_weighted": true,
+        "label_smoothing": 0.1,
+        "augment": true
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_mean": {
+        "accuracy": 0.9047619047619048,
+        "top5_accuracy": 0.9904761904761905,
+        "macro_precision": 0.9067534246798953,
+        "macro_recall": 0.9043240925740926,
+        "macro_f1": 0.9011288485187059
+      },
+      "test_sd": {
+        "accuracy": 0.024461960329241993,
+        "top5_accuracy": 0.010347940325718508,
+        "macro_precision": 0.026771708883669,
+        "macro_recall": 0.026021646569207205,
+        "macro_f1": 0.027041312291367553
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "test": {
+            "accuracy": 0.8888888888888888,
+            "top5_accuracy": 0.9841269841269841,
+            "macro_precision": 0.8867871017871017,
+            "macro_recall": 0.8855111555111556,
+            "macro_f1": 0.8814447692120325
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 42,
+          "training_time_seconds": 246.48747205734253,
+          "artifacts": "outputs/models/custom10/seeds/face_hand/seed42"
+        },
+        {
+          "seed": 43,
+          "test": {
+            "accuracy": 0.873015873015873,
+            "top5_accuracy": 0.9761904761904762,
+            "macro_precision": 0.8746789321789322,
+            "macro_recall": 0.8711272061272061,
+            "macro_f1": 0.8667140564973383
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 50,
+          "training_time_seconds": 262.5364110469818,
+          "artifacts": "outputs/models/custom10/seeds/face_hand/seed43"
+        },
+        {
+          "seed": 44,
+          "test": {
+            "accuracy": 0.9285714285714286,
+            "top5_accuracy": 1.0,
+            "macro_precision": 0.9359411421911421,
+            "macro_recall": 0.9323697136197137,
+            "macro_f1": 0.9292738095238097
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 76,
+          "training_time_seconds": 359.62364506721497,
+          "artifacts": "outputs/models/custom10/seeds/face_hand/seed44"
+        },
+        {
+          "seed": 45,
+          "test": {
+            "accuracy": 0.9047619047619048,
+            "top5_accuracy": 0.9920634920634921,
+            "macro_precision": 0.9054046933458698,
+            "macro_recall": 0.9068498168498168,
+            "macro_f1": 0.9035193067801763
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 95,
+          "training_time_seconds": 395.7605164051056,
+          "artifacts": "outputs/models/custom10/seeds/face_hand/seed45"
+        },
+        {
+          "seed": 46,
+          "test": {
+            "accuracy": 0.9285714285714286,
+            "top5_accuracy": 1.0,
+            "macro_precision": 0.9309552538964304,
+            "macro_recall": 0.9257625707625708,
+            "macro_f1": 0.9246923005801724
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 46,
+          "training_time_seconds": 242.5597984790802,
+          "artifacts": "outputs/models/custom10/seeds/face_hand/seed46"
+        }
+      ]
+    },
+    "transformer:face_hand_pose": {
+      "mode": "face_hand_pose",
+      "params": 486635,
+      "trainable_params": 486635,
+      "training_args": {
+        "mode": "face_hand_pose",
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "d_model": 96,
+        "nhead": 4,
+        "num_layers": 2,
+        "dropout": 0.4,
+        "patience": 15,
+        "class_weighted": true,
+        "label_smoothing": 0.1,
+        "augment": true
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_mean": {
+        "accuracy": 0.8555555555555555,
+        "top5_accuracy": 0.9841269841269842,
+        "macro_precision": 0.8590420053802406,
+        "macro_recall": 0.8523841991341993,
+        "macro_f1": 0.8503461808496267
+      },
+      "test_sd": {
+        "accuracy": 0.01809802262062126,
+        "top5_accuracy": 0.005611958580845635,
+        "macro_precision": 0.017452818948529302,
+        "macro_recall": 0.017049212606627163,
+        "macro_f1": 0.018254224074742642
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "test": {
+            "accuracy": 0.873015873015873,
+            "top5_accuracy": 0.9841269841269841,
+            "macro_precision": 0.8730824730824731,
+            "macro_recall": 0.873118548118548,
+            "macro_f1": 0.868960910265258
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 88,
+          "training_time_seconds": 407.79824900627136,
+          "artifacts": "outputs/models/custom10/seeds/face_hand_pose/seed42"
+        },
+        {
+          "seed": 43,
+          "test": {
+            "accuracy": 0.8650793650793651,
+            "top5_accuracy": 0.9841269841269841,
+            "macro_precision": 0.8701482830894596,
+            "macro_recall": 0.8571961371961372,
+            "macro_f1": 0.8581648103570301
+          },
+          "val_accuracy": 0.9347826086956522,
+          "best_epoch": 47,
+          "training_time_seconds": 246.66092252731323,
+          "artifacts": "outputs/models/custom10/seeds/face_hand_pose/seed43"
+        },
+        {
+          "seed": 44,
+          "test": {
+            "accuracy": 0.8571428571428571,
+            "top5_accuracy": 0.9761904761904762,
+            "macro_precision": 0.8604960317460316,
+            "macro_recall": 0.8547689810189809,
+            "macro_f1": 0.8539740657395793
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 53,
+          "training_time_seconds": 269.05208134651184,
+          "artifacts": "outputs/models/custom10/seeds/face_hand_pose/seed44"
+        },
+        {
+          "seed": 45,
+          "test": {
+            "accuracy": 0.8571428571428571,
+            "top5_accuracy": 0.9841269841269841,
+            "macro_precision": 0.8622037684537684,
+            "macro_recall": 0.8509461371961372,
+            "macro_f1": 0.8504850501858512
+          },
+          "val_accuracy": 0.9347826086956522,
+          "best_epoch": 44,
+          "training_time_seconds": 233.92981934547424,
+          "artifacts": "outputs/models/custom10/seeds/face_hand_pose/seed45"
+        },
+        {
+          "seed": 46,
+          "test": {
+            "accuracy": 0.8253968253968254,
+            "top5_accuracy": 0.9920634920634921,
+            "macro_precision": 0.8292794705294705,
+            "macro_recall": 0.8258911921411922,
+            "macro_f1": 0.8201460677004155
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 67,
+          "training_time_seconds": 325.5871419906616,
+          "artifacts": "outputs/models/custom10/seeds/face_hand_pose/seed46"
+        }
+      ]
+    },
+    "transformer:hand": {
+      "mode": "hand",
+      "params": 219691,
+      "trainable_params": 219691,
+      "training_args": {
+        "mode": "hand",
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "d_model": 96,
+        "nhead": 4,
+        "num_layers": 2,
+        "dropout": 0.4,
+        "patience": 15,
+        "class_weighted": true,
+        "label_smoothing": 0.1,
+        "augment": true
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_mean": {
+        "accuracy": 0.8777777777777779,
+        "top5_accuracy": 0.9936507936507937,
+        "macro_precision": 0.8831169206610383,
+        "macro_recall": 0.8785342157842158,
+        "macro_f1": 0.8755652310278172
+      },
+      "test_sd": {
+        "accuracy": 0.010647942749998961,
+        "top5_accuracy": 0.00869400884928838,
+        "macro_precision": 0.010535096924375735,
+        "macro_recall": 0.010888336261858773,
+        "macro_f1": 0.01144033302112641
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "test": {
+            "accuracy": 0.8650793650793651,
+            "top5_accuracy": 1.0,
+            "macro_precision": 0.8767942106912695,
+            "macro_recall": 0.8680590243090244,
+            "macro_f1": 0.8639579243983292
+          },
+          "val_accuracy": 0.9565217391304348,
+          "best_epoch": 50,
+          "training_time_seconds": 150.37709188461304,
+          "artifacts": "outputs/models/custom10/seeds/hand/seed42"
+        },
+        {
+          "seed": 43,
+          "test": {
+            "accuracy": 0.8888888888888888,
+            "top5_accuracy": 1.0,
+            "macro_precision": 0.8976551226551226,
+            "macro_recall": 0.8896336996336995,
+            "macro_f1": 0.8903080347709503
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 29,
+          "training_time_seconds": 71.23590087890625,
+          "artifacts": "outputs/models/custom10/seeds/hand/seed43"
+        },
+        {
+          "seed": 44,
+          "test": {
+            "accuracy": 0.8888888888888888,
+            "top5_accuracy": 0.9841269841269841,
+            "macro_precision": 0.8910274039685804,
+            "macro_recall": 0.890975690975691,
+            "macro_f1": 0.8850981610981611
+          },
+          "val_accuracy": 0.9565217391304348,
+          "best_epoch": 38,
+          "training_time_seconds": 85.93616032600403,
+          "artifacts": "outputs/models/custom10/seeds/hand/seed44"
+        },
+        {
+          "seed": 45,
+          "test": {
+            "accuracy": 0.873015873015873,
+            "top5_accuracy": 0.9841269841269841,
+            "macro_precision": 0.8751482830894595,
+            "macro_recall": 0.871243756243756,
+            "macro_f1": 0.8688286682382792
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 36,
+          "training_time_seconds": 82.61674547195435,
+          "artifacts": "outputs/models/custom10/seeds/hand/seed45"
+        },
+        {
+          "seed": 46,
+          "test": {
+            "accuracy": 0.873015873015873,
+            "top5_accuracy": 1.0,
+            "macro_precision": 0.8749595829007593,
+            "macro_recall": 0.8727589077589076,
+            "macro_f1": 0.8696333666333667
+          },
+          "val_accuracy": 0.9782608695652174,
+          "best_epoch": 25,
+          "training_time_seconds": 64.91679883003235,
+          "artifacts": "outputs/models/custom10/seeds/hand/seed46"
+        }
+      ]
+    },
+    "transformer:hand_pose": {
+      "mode": "hand_pose",
+      "params": 222763,
+      "trainable_params": 222763,
+      "training_args": {
+        "mode": "hand_pose",
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "d_model": 96,
+        "nhead": 4,
+        "num_layers": 2,
+        "dropout": 0.4,
+        "patience": 15,
+        "class_weighted": true,
+        "label_smoothing": 0.1,
+        "augment": true
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_mean": {
+        "accuracy": 0.8682539682539682,
+        "top5_accuracy": 0.9904761904761905,
+        "macro_precision": 0.8706655011655012,
+        "macro_recall": 0.8691514319014318,
+        "macro_f1": 0.8637809418044577
+      },
+      "test_sd": {
+        "accuracy": 0.016457493137561674,
+        "top5_accuracy": 0.010347940325718508,
+        "macro_precision": 0.01939296040047075,
+        "macro_recall": 0.017321132019601823,
+        "macro_f1": 0.01736999640160585
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "test": {
+            "accuracy": 0.8650793650793651,
+            "top5_accuracy": 0.9761904761904762,
+            "macro_precision": 0.863452380952381,
+            "macro_recall": 0.8670017482517484,
+            "macro_f1": 0.8580523459030719
+          },
+          "val_accuracy": 0.9565217391304348,
+          "best_epoch": 68,
+          "training_time_seconds": 135.0052797794342,
+          "artifacts": "outputs/models/custom10/seeds/hand_pose/seed42"
+        },
+        {
+          "seed": 43,
+          "test": {
+            "accuracy": 0.8809523809523809,
+            "top5_accuracy": 0.9841269841269841,
+            "macro_precision": 0.8878184315684315,
+            "macro_recall": 0.8807380119880118,
+            "macro_f1": 0.8766290551618695
+          },
+          "val_accuracy": 0.9347826086956522,
+          "best_epoch": 38,
+          "training_time_seconds": 84.07519793510437,
+          "artifacts": "outputs/models/custom10/seeds/hand_pose/seed43"
+        },
+        {
+          "seed": 44,
+          "test": {
+            "accuracy": 0.8888888888888888,
+            "top5_accuracy": 1.0,
+            "macro_precision": 0.8940388777888778,
+            "macro_recall": 0.8918206793206792,
+            "macro_f1": 0.8870336900027631
+          },
+          "val_accuracy": 0.9347826086956522,
+          "best_epoch": 47,
+          "training_time_seconds": 100.18569898605347,
+          "artifacts": "outputs/models/custom10/seeds/hand_pose/seed44"
+        },
+        {
+          "seed": 45,
+          "test": {
+            "accuracy": 0.8571428571428571,
+            "top5_accuracy": 1.0,
+            "macro_precision": 0.8593426018426019,
+            "macro_recall": 0.8570933233433233,
+            "macro_f1": 0.8504721359145216
+          },
+          "val_accuracy": 0.9347826086956522,
+          "best_epoch": 100,
+          "training_time_seconds": 159.91826677322388,
+          "artifacts": "outputs/models/custom10/seeds/hand_pose/seed45"
+        },
+        {
+          "seed": 46,
+          "test": {
+            "accuracy": 0.8492063492063492,
+            "top5_accuracy": 0.9920634920634921,
+            "macro_precision": 0.8486752136752138,
+            "macro_recall": 0.8491033966033965,
+            "macro_f1": 0.8467174820400626
+          },
+          "val_accuracy": 0.9130434782608695,
+          "best_epoch": 45,
+          "training_time_seconds": 96.42258310317993,
+          "artifacts": "outputs/models/custom10/seeds/hand_pose/seed46"
+        }
+      ]
+    },
+    "cnn:mobilenet_v3_small": {
+      "mode": "cnn_pixels",
+      "params": 1179531,
+      "trainable_params": 252523,
+      "training_args": {
+        "extract": false,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "patience": 15,
+        "label_smoothing": 0.1,
+        "overwrite": false
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_mean": {
+        "accuracy": 0.20793650793650792,
+        "top5_accuracy": 0.7142857142857142,
+        "macro_precision": 0.21244772769713943,
+        "macro_recall": 0.21325907425907425,
+        "macro_f1": 0.17611218874440757
+      },
+      "test_sd": {
+        "accuracy": 0.06383834143552446,
+        "top5_accuracy": 0.12586310735836276,
+        "macro_precision": 0.11759414160182433,
+        "macro_recall": 0.06644445950933979,
+        "macro_f1": 0.09142774079949907
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "test": {
+            "accuracy": 0.2619047619047619,
+            "top5_accuracy": 0.7777777777777778,
+            "macro_precision": 0.26333672124976476,
+            "macro_recall": 0.26236430236430236,
+            "macro_f1": 0.2424542257221079
+          },
+          "val_accuracy": 0.3695652173913043,
+          "best_epoch": 22,
+          "training_time_seconds": 15.447893857955933,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small/seed42"
+        },
+        {
+          "seed": 43,
+          "test": {
+            "accuracy": 0.25396825396825395,
+            "top5_accuracy": 0.7936507936507936,
+            "macro_precision": 0.2696678321678322,
+            "macro_recall": 0.2569501332001332,
+            "macro_f1": 0.2385078672617372
+          },
+          "val_accuracy": 0.30434782608695654,
+          "best_epoch": 24,
+          "training_time_seconds": 14.359052419662476,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small/seed43"
+        },
+        {
+          "seed": 44,
+          "test": {
+            "accuracy": 0.1984126984126984,
+            "top5_accuracy": 0.7380952380952381,
+            "macro_precision": 0.3053200990541144,
+            "macro_recall": 0.21119713619713623,
+            "macro_f1": 0.19007088696743868
+          },
+          "val_accuracy": 0.32608695652173914,
+          "best_epoch": 27,
+          "training_time_seconds": 15.049529314041138,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small/seed44"
+        },
+        {
+          "seed": 45,
+          "test": {
+            "accuracy": 0.10317460317460317,
+            "top5_accuracy": 0.49206349206349204,
+            "macro_precision": 0.0104,
+            "macro_recall": 0.1,
+            "macro_f1": 0.01884057971014493
+          },
+          "val_accuracy": 0.13043478260869565,
+          "best_epoch": 2,
+          "training_time_seconds": 6.23429274559021,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small/seed45"
+        },
+        {
+          "seed": 46,
+          "test": {
+            "accuracy": 0.2222222222222222,
+            "top5_accuracy": 0.7698412698412699,
+            "macro_precision": 0.213513986013986,
+            "macro_recall": 0.23578379953379952,
+            "macro_f1": 0.1906873840606092
+          },
+          "val_accuracy": 0.30434782608695654,
+          "best_epoch": 23,
+          "training_time_seconds": 13.83845829963684,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small/seed46"
+        }
+      ]
+    }
+  },
+  "paired_comparisons": {
+    "baseline": "transformer:hand",
+    "family_for_holm": [
+      "cnn:mobilenet_v3_small",
+      "transformer:face",
+      "transformer:face_hand",
+      "transformer:face_hand_pose",
+      "transformer:hand_pose"
+    ],
+    "results": {
+      "transformer:face": {
+        "bootstrap_seed_mean_accuracy_diff": {
+          "observed_diff": -0.7746031746031745,
+          "ci_low": -0.8226108541473944,
+          "ci_high": -0.7210526315789474,
+          "p_value": 0.0,
+          "n_boot": 10000,
+          "n_clusters": 13
+        },
+        "mcnemar_per_seed": [
+          {
+            "seed": 42,
+            "a_only_correct": 3,
+            "b_only_correct": 99,
+            "p_value": 6.979604631123946e-26
+          },
+          {
+            "seed": 43,
+            "a_only_correct": 2,
+            "b_only_correct": 101,
+            "p_value": 1.05648196731724e-27
+          },
+          {
+            "seed": 44,
+            "a_only_correct": 0,
+            "b_only_correct": 99,
+            "p_value": 3.1554436208840472e-30
+          },
+          {
+            "seed": 45,
+            "a_only_correct": 1,
+            "b_only_correct": 101,
+            "p_value": 4.062633661888211e-29
+          },
+          {
+            "seed": 46,
+            "a_only_correct": 0,
+            "b_only_correct": 94,
+            "p_value": 1.0097419586828951e-28
+          }
+        ],
+        "wilcoxon_seed_accuracy": {
+          "n": 5,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "min_attainable_p": 0.0625
+        },
+        "holm_bootstrap_p": 0.0
+      },
+      "transformer:face_hand": {
+        "bootstrap_seed_mean_accuracy_diff": {
+          "observed_diff": 0.02698412698412698,
+          "ci_low": -2.7994745580697354e-18,
+          "ci_high": 0.05714839424141742,
+          "p_value": 0.0602,
+          "n_boot": 10000,
+          "n_clusters": 13
+        },
+        "mcnemar_per_seed": [
+          {
+            "seed": 42,
+            "a_only_correct": 7,
+            "b_only_correct": 4,
+            "p_value": 0.548828125
+          },
+          {
+            "seed": 43,
+            "a_only_correct": 5,
+            "b_only_correct": 7,
+            "p_value": 0.7744140625
+          },
+          {
+            "seed": 44,
+            "a_only_correct": 7,
+            "b_only_correct": 2,
+            "p_value": 0.1796875
+          },
+          {
+            "seed": 45,
+            "a_only_correct": 9,
+            "b_only_correct": 5,
+            "p_value": 0.4239501953125
+          },
+          {
+            "seed": 46,
+            "a_only_correct": 9,
+            "b_only_correct": 2,
+            "p_value": 0.0654296875
+          }
+        ],
+        "wilcoxon_seed_accuracy": {
+          "n": 5,
+          "statistic": 1.0,
+          "p_value": 0.125,
+          "min_attainable_p": 0.0625
+        },
+        "holm_bootstrap_p": 0.18059999999999998
+      },
+      "transformer:face_hand_pose": {
+        "bootstrap_seed_mean_accuracy_diff": {
+          "observed_diff": -0.02222222222222222,
+          "ci_low": -0.05871596039027231,
+          "ci_high": 0.012614198705747981,
+          "p_value": 0.2422,
+          "n_boot": 10000,
+          "n_clusters": 13
+        },
+        "mcnemar_per_seed": [
+          {
+            "seed": 42,
+            "a_only_correct": 5,
+            "b_only_correct": 4,
+            "p_value": 1.0
+          },
+          {
+            "seed": 43,
+            "a_only_correct": 4,
+            "b_only_correct": 7,
+            "p_value": 0.548828125
+          },
+          {
+            "seed": 44,
+            "a_only_correct": 4,
+            "b_only_correct": 8,
+            "p_value": 0.3876953125
+          },
+          {
+            "seed": 45,
+            "a_only_correct": 5,
+            "b_only_correct": 7,
+            "p_value": 0.7744140625
+          },
+          {
+            "seed": 46,
+            "a_only_correct": 6,
+            "b_only_correct": 12,
+            "p_value": 0.237884521484375
+          }
+        ],
+        "wilcoxon_seed_accuracy": {
+          "n": 5,
+          "statistic": 1.0,
+          "p_value": 0.125,
+          "min_attainable_p": 0.0625
+        },
+        "holm_bootstrap_p": 0.4844
+      },
+      "transformer:hand_pose": {
+        "bootstrap_seed_mean_accuracy_diff": {
+          "observed_diff": -0.009523809523809523,
+          "ci_low": -0.03970588235294118,
+          "ci_high": 0.02,
+          "p_value": 0.5534,
+          "n_boot": 10000,
+          "n_clusters": 13
+        },
+        "mcnemar_per_seed": [
+          {
+            "seed": 42,
+            "a_only_correct": 5,
+            "b_only_correct": 5,
+            "p_value": 1.0
+          },
+          {
+            "seed": 43,
+            "a_only_correct": 6,
+            "b_only_correct": 7,
+            "p_value": 1.0
+          },
+          {
+            "seed": 44,
+            "a_only_correct": 6,
+            "b_only_correct": 6,
+            "p_value": 1.0
+          },
+          {
+            "seed": 45,
+            "a_only_correct": 4,
+            "b_only_correct": 6,
+            "p_value": 0.75390625
+          },
+          {
+            "seed": 46,
+            "a_only_correct": 5,
+            "b_only_correct": 8,
+            "p_value": 0.5810546875
+          }
+        ],
+        "wilcoxon_seed_accuracy": {
+          "n": 5,
+          "statistic": 1.5,
+          "p_value": 0.25,
+          "min_attainable_p": 0.0625
+        },
+        "holm_bootstrap_p": 0.5534
+      },
+      "cnn:mobilenet_v3_small": {
+        "bootstrap_seed_mean_accuracy_diff": {
+          "observed_diff": -0.6698412698412699,
+          "ci_low": -0.7442896825396825,
+          "ci_high": -0.5923611734770247,
+          "p_value": 0.0,
+          "n_boot": 10000,
+          "n_clusters": 13
+        },
+        "mcnemar_per_seed": [
+          {
+            "seed": 42,
+            "a_only_correct": 4,
+            "b_only_correct": 80,
+            "p_value": 2.0972709481945113e-19
+          },
+          {
+            "seed": 43,
+            "a_only_correct": 1,
+            "b_only_correct": 81,
+            "p_value": 3.432799542095065e-23
+          },
+          {
+            "seed": 44,
+            "a_only_correct": 0,
+            "b_only_correct": 87,
+            "p_value": 1.2924697071141057e-26
+          },
+          {
+            "seed": 45,
+            "a_only_correct": 2,
+            "b_only_correct": 99,
+            "p_value": 4.064211383698653e-27
+          },
+          {
+            "seed": 46,
+            "a_only_correct": 1,
+            "b_only_correct": 83,
+            "p_value": 8.788794008375919e-24
+          }
+        ],
+        "wilcoxon_seed_accuracy": {
+          "n": 5,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "min_attainable_p": 0.0625
+        },
+        "holm_bootstrap_p": 0.0
+      }
+    }
+  },
+  "sensitivity_checks": {
+    "cnn_mobilenet_v3_small_patience30": {
+      "note": "post-hoc sensitivity check, not part of the primary comparison",
+      "args": {
+        "extract": false,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "epochs": 100,
+        "batch_size": 16,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "patience": 30,
+        "output_root": "outputs\\models\\custom10\\sensitivity\\cnn_mobilenet_v3_small_patience30",
+        "label_smoothing": 0.1,
+        "overwrite": false
+      },
+      "test_accuracy_per_seed": [
+        0.2619047619047619,
+        0.25396825396825395,
+        0.2619047619047619,
+        0.2777777777777778,
+        0.2222222222222222
+      ],
+      "test_accuracy_mean": 0.25555555555555554,
+      "test_accuracy_sd": 0.020543141437372684,
+      "test_macro_f1_mean": 0.23688897971277317,
+      "artifacts": "outputs/models/custom10/sensitivity/cnn_mobilenet_v3_small_patience30"
+    }
+  },
+  "other_artifacts": {
+    "dataset_audit": "outputs/custom10/dataset_audit.json",
+    "detection_summary": "outputs/custom10/detection_summary.json",
+    "face_only_diagnosis": "outputs/custom10/face_only_diagnosis.json",
+    "latency_benchmark": "outputs/custom10/latency/summary.md",
+    "missing_data_robustness": "outputs/custom10/robustness/summary.md"
+  }
+}

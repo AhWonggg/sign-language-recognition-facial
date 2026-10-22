@@ -1,8 +1,6 @@
 {
   "label_maps_match_vocabulary": true,
-  "problems": [
-    "21 cross-split clip pairs under the near-duplicate threshold - review them"
-  ],
+  "problems": [],
   "class_counts": {
     "train": {
       "sorry": 18,
@@ -110,6 +108,12 @@
     "test": 13
   },
   "signers_in_more_than_one_split": [],
+  "tensor_checks": {
+    "target_length": 134,
+    "feature_dim": 1598,
+    "clips_checked": 357,
+    "problems": []
+  },
   "exact_duplicates_across_splits": [],
   "exact_duplicate_files_any_split": 0,
   "near_duplicate_threshold_bits": 48,
@@ -352,6 +356,30 @@
     "p1": 80.0,
     "median": 213.0
   },
+  "near_duplicate_pairs_needing_manual_review": [
+    {
+      "a": "asl_citizen_P15_6266741051790852-OK",
+      "b": "asl_citizen_P40_8444466395156511-OK",
+      "hamming_bits": 45,
+      "split_a": "test",
+      "split_b": "train",
+      "gloss_a": "ok",
+      "gloss_b": "ok",
+      "signer_a": "ASL_Citizen:P15",
+      "signer_b": "ASL_Citizen:P40"
+    },
+    {
+      "a": "asl_citizen_P50_6137110171725737-NO",
+      "b": "asl_citizen_P9_5328649685588343-NO",
+      "hamming_bits": 42,
+      "split_a": "train",
+      "split_b": "test",
+      "gloss_a": "no",
+      "gloss_b": "no",
+      "signer_a": "ASL_Citizen:P50",
+      "signer_b": "ASL_Citizen:P9"
+    }
+  ],
   "detection_coverage": {
     "all_included": {
       "clips": 357,

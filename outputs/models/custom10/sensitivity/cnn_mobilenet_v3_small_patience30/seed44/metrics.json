@@ -1,0 +1,123 @@
+{
+  "model": "custom10_cnn_mobilenet_v3_small",
+  "run_name": "sensitivity/cnn_mobilenet_v3_small_patience30/seed44",
+  "mode": "cnn_pixels",
+  "params": 1179531,
+  "trainable_params": 252523,
+  "frozen_backbone_params": 927008,
+  "num_frames": 32,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 91,
+  "epochs_run": 100,
+  "training_time_seconds": 32.30871510505676,
+  "training_time_note": "head only, on cached embeddings; one-off embedding extraction time is in cnn_embeddings/timing.csv",
+  "train": {
+    "loss": 0.06624898503761034,
+    "accuracy": 1.0,
+    "top5_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0
+  },
+  "val": {
+    "loss": 1.8814344095147175,
+    "accuracy": 0.391304347826087,
+    "top5_accuracy": 0.782608695652174,
+    "macro_f1": 0.38451381951381947,
+    "macro_precision": 0.4638095238095238,
+    "macro_recall": 0.40214285714285714
+  },
+  "test": {
+    "loss": 2.4805002250368635,
+    "accuracy": 0.2619047619047619,
+    "top5_accuracy": 0.8174603174603174,
+    "macro_f1": 0.25466170768802343,
+    "macro_precision": 0.3040909090909091,
+    "macro_recall": 0.26622211122211126
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.2,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 0.5,
+      "recall": 0.07142857142857142,
+      "f1-score": 0.125,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 0.4,
+      "recall": 0.15384615384615385,
+      "f1-score": 0.2222222222222222,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 0.16666666666666666,
+      "recall": 0.3,
+      "f1-score": 0.21428571428571427,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 0.4,
+      "recall": 0.25,
+      "f1-score": 0.3076923076923077,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.3333333333333333,
+      "recall": 0.4166666666666667,
+      "f1-score": 0.37037037037037035,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 0.25,
+      "recall": 0.18181818181818182,
+      "f1-score": 0.21052631578947367,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.35714285714285715,
+      "recall": 0.4166666666666667,
+      "f1-score": 0.38461538461538464,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.09090909090909091,
+      "recall": 0.07692307692307693,
+      "f1-score": 0.08333333333333333,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 0.4,
+      "recall": 0.46153846153846156,
+      "f1-score": 0.42857142857142855,
+      "support": 13.0
+    }
+  },
+  "args": {
+    "extract": false,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "patience": 30,
+    "output_root": "outputs\\models\\custom10\\sensitivity\\cnn_mobilenet_v3_small_patience30",
+    "label_smoothing": 0.1,
+    "overwrite": false,
+    "seed": 44
+  }
+}

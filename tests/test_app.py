@@ -149,6 +149,55 @@ def test_missing_model_gives_503_and_health_reports_it(monkeypatch, client) -> N
     assert health.status_code == 503 and health.get_json()["model_loaded"] is False
 
 
+def test_concurrent_requests_are_serialized(monkeypatch, client) -> None:
+    """The dev server is threaded and SignPredictor is not thread-safe."""
+    import threading
+    import time
+
+    state = {"active": 0, "max": 0}
+    guard = threading.Lock()
+    inner = FakePredictor()
+
+    class SlowPredictor(FakePredictor):
+        def predict_video(self, *args, **kwargs):
+            with guard:
+                state["active"] += 1
+                state["max"] = max(state["max"], state["active"])
+            time.sleep(0.15)
+            try:
+                return inner.predict_video(*args, **kwargs)
+            finally:
+                with guard:
+                    state["active"] -= 1
+
+    monkeypatch.setattr(app_module, "_predictor", SlowPredictor())
+    codes = []
+
+    def post() -> None:
+        with app_module.app.test_client() as c:
+            codes.append(c.post("/api/predict", data=_upload(), content_type="multipart/form-data").status_code)
+
+    threads = [threading.Thread(target=post) for _ in range(3)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert codes == [200, 200, 200]
+    assert state["max"] == 1, "predictions overlapped"
+    _assert_cleaned(inner)
+
+
+def test_result_page_describes_scores_as_uncalibrated(client) -> None:
+    html = client.post("/predict", data=_upload(), content_type="multipart/form-data").get_data(as_text=True)
+    assert "model score" in html and "not calibrated" in html
+
+
+def test_error_page_keeps_both_input_routes_usable(client) -> None:
+    html = client.post("/predict", data=_upload(name="x.txt"), content_type="multipart/form-data").get_data(as_text=True)
+    assert 'role="alert"' in html
+    assert 'id="upload-form"' in html and 'id="rec-btn"' in html
+
+
 def test_clear_history(client) -> None:
     client.post("/api/predict", data=_upload(), content_type="multipart/form-data")
     assert app_module._history
@@ -203,6 +252,25 @@ def test_undecodable_and_overlong_videos_raise_video_input_error(predictor, tmp_
     long_clip = _write_video(tmp_path / "long.mp4", frames=40)
     with pytest.raises(VideoInputError, match="longer than"):
         predictor.predict_video(long_clip, max_frames=20)
+
+
+def test_warm_up_runs_and_leaves_predictions_working(predictor) -> None:
+    assert predictor.warm_up() > 0
+    preds = predictor._predict_from_features(np.zeros((30, config.CUSTOM10_FEATURE_DIM), np.float32), top_k=3)
+    assert len(preds) == 3
+
+
+def test_video_without_hands_returns_a_prediction_with_a_warning(monkeypatch, predictor, tmp_path) -> None:
+    """Missing landmarks must not crash the API; the response says the result is unreliable."""
+    clip = _write_video(tmp_path / "blank.mp4", frames=30)
+    monkeypatch.setattr(app_module, "_predictor", predictor)
+    with app_module.app.test_client() as c:
+        res = c.post("/api/predict", data={"video": (clip.open("rb"), "blank.mp4")}, content_type="multipart/form-data")
+    body = res.get_json()
+    assert res.status_code == 200, body
+    assert body["hand_detection_rate"] == 0.0
+    assert body["warning"] and "Hand detected in only 0%" in body["warning"]
+    app_module._history.clear()
 
 
 def test_webm_recordings_can_be_decoded(predictor, tmp_path) -> None:

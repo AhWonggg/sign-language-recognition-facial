@@ -118,7 +118,7 @@ class PredictorLoadError(RuntimeError):
 class SignPredictor:
     """Loads one trained model; call .predict_video() or .predict_frames()
     as many times as needed. Not thread-safe - create one instance per
-    process/worker."""
+    process/worker, or serialize calls (app.py holds a lock)."""
 
     def __init__(
         self,
@@ -204,6 +204,25 @@ class SignPredictor:
             self.model.load_state_dict(ckpt["model_state_dict"])
         except Exception as exc:
             raise PredictorLoadError(f"Failed to load checkpoint {checkpoint_path}: {exc}") from exc
+
+    def warm_up(self) -> float:
+        """Creates and closes each MediaPipe landmarker this predictor uses,
+        once. The first landmarker in a process pays a one-off runtime start-up
+        (measured ~0.8 s for HandLandmarker on the development CPU; later
+        ones ~20-90 ms), which would otherwise land on the first user request.
+        Landmarkers are still created fresh per clip afterwards: VIDEO-mode
+        trackers carry state between frames, and sharing one across clips
+        would change predictions relative to the offline pipeline.
+        Returns the seconds spent."""
+        t0 = time.perf_counter()
+        models = [HandLandmarkerModel(running_mode="VIDEO")]
+        if "pose" in self.modalities:
+            models.append(PoseLandmarkerModel(running_mode="VIDEO"))
+        if self.run_face:
+            models.append(FaceLandmarkerModel(running_mode="VIDEO"))
+        for m in models:
+            m.close()
+        return time.perf_counter() - t0
 
     # --- feature extraction -------------------------------------------------
 

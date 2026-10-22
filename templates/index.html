@@ -79,12 +79,14 @@
 
   {% if result %}
   <section class="card" aria-labelledby="result-h">
-    <h2 id="result-h">2. Sign prediction: {{ result.top1_gloss }} ({{ (result.top1_confidence * 100) | round(1) }}%)</h2>
-    <p style="margin-top:0;color:var(--muted)">Source: {{ result.source_name }}</p>
+    <h2 id="result-h">2. Sign prediction: {{ result.top1_gloss }} (model score {{ (result.top1_confidence * 100) | round(1) }}%)</h2>
+    <p style="margin-top:0;color:var(--muted)">Source: {{ result.source_name }}.
+      Scores are the model's softmax outputs over the ten signs. They rank the signs but are not calibrated
+      probabilities, and a sign outside these ten still gets ten scores.</p>
     {% if result.warning %}
       <div class="warning" role="alert">{{ result.warning }}</div>
     {% endif %}
-    <div role="list" aria-label="Ranked predictions">
+    <div role="list" aria-label="Ranked predictions with model scores">
     {% for gloss, conf in result.predictions %}
       <div class="bar-row" role="listitem">
         <div class="bar-label">{{ loop.index }}. {{ gloss }}</div>
@@ -129,7 +131,7 @@
     </div>
     {% if history %}
     <table>
-      <tr><th scope="col">Time</th><th scope="col">File</th><th scope="col">Top-1</th><th scope="col">Confidence</th><th scope="col">Pipeline s</th></tr>
+      <tr><th scope="col">Time</th><th scope="col">File</th><th scope="col">Top-1</th><th scope="col">Model score</th><th scope="col">Pipeline s</th></tr>
       {% for h in history %}
       <tr>
         <td>{{ h.timestamp }}</td>

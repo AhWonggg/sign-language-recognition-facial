@@ -5,7 +5,9 @@
 - Signers in more than one split: 0
 - Exact duplicate files across splits: 0 (any split: 0)
 - Near-duplicate cross-split pairs (≤ 48/512 bits): 21; closest cross-split pair: 25 bits, median 213
-- Problems: ['21 cross-split clip pairs under the near-duplicate threshold - review them']
+  - of which same word (need a visual check; reviewed 2026-10-22, see docs/repository_audit.md): 2
+- Training tensors checked: 357 (shape (134, 1598), finite, mask, zero padding, label agreement): 0 problem(s)
+- Problems: none
 
 ## Class counts
 

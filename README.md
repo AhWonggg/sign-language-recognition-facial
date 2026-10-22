@@ -24,6 +24,7 @@ NumPy, pandas, scikit-learn, SciPy, Flask.
 | Web prototype: browser recording + upload, JSON API, error handling, temp-file privacy, timing display | ✅ implemented and covered by automated tests; 🟡 real-camera and user testing pending | `app.py`, `templates/index.html` |
 | Facial affect and question-marker classifiers | ⏳ **not implemented**: no compatible labelled data; feasibility study only, and shown as "not available" in the app | `docs/facial_tasks_feasibility.md`, `src/facial_analysis.py` |
 | Test with an additional person | ⏳ planned | `docs/participant_test_checklist.md` |
+| Repository audit: tensor integrity, train/inference parity, metric reproducibility, missing-hand robustness, CNN sensitivity, request serialization | ✅ done (23 Oct) | `docs/repository_audit.md` |
 
 ### Results so far (test split: 126 clips, 13 unseen signers; mean ± SD over 5 seeds)
 
@@ -118,9 +119,11 @@ python scripts/train_custom10.py --mode hand --run-name hand_only_transformer --
 python scripts/run_custom10_seeds.py                       # 5 modes x 5 seeds (~1 h CPU)
 python scripts/train_custom10_cnn.py --extract             # cache CNN frame embeddings
 python scripts/train_custom10_cnn.py                       # 5 CNN seeds
+python scripts/train_custom10_cnn.py --patience 30 --output-root outputs/models/custom10/sensitivity/cnn_mobilenet_v3_small_patience30   # post-hoc sensitivity check
 python scripts/diagnose_face_only.py --retrain-standardized 42 43 44
+python scripts/analyze_missing_data.py                     # missing-hand stress test + subgroup accuracy
 python scripts/benchmark_latency.py                        # idle machine
-python scripts/analyze_custom10_seeds.py                   # tables + paired tests -> outputs/custom10/analysis/
+python scripts/analyze_custom10_seeds.py                   # tables, paired tests, experiment_summary.json -> outputs/custom10/analysis/
 
 # End-to-end check of the production predictor on raw test videos
 python scripts/evaluate_custom10.py
@@ -130,9 +133,13 @@ python app.py                                              # http://127.0.0.1:50
 python scripts/run_webcam_demo.py                          # OpenCV window demo
 
 # Tests
-python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py tests/test_stats.py tests/test_cnn_baseline.py tests/test_app.py
+python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py tests/test_stats.py tests/test_cnn_baseline.py tests/test_app.py tests/test_data_integrity.py tests/test_reported_metrics.py
 ```
 
+`tests/test_data_integrity.py` (every training tensor, split integrity,
+train/inference feature parity) and `tests/test_reported_metrics.py` (every
+reported metric re-derived from saved predictions) run against the local
+dataset and run outputs, and skip on a checkout without them.
 `tests/smoke_test.py` is a manual webcam check (no test functions). Tests
 write only to pytest's temp dirs. Don't run a bare `pytest tests/` from older
 checkouts; archived suites may touch data.
@@ -144,7 +151,8 @@ checkouts; archived suites may touch data.
 - Hands appear in only 43.8% of frames (rest periods). Face features mostly encode signer identity.
 - Facial affect and question marking: no labelled data. See `docs/facial_tasks_feasibility.md` for possible next steps (licensed FER dataset for affect; ASLLRP annotations for questions).
 - The prototype is record-then-predict (~1.3 s per clip), not continuous real-time. It has not yet been tried with a real browser camera or by another person.
-- Latency could be cut by keeping MediaPipe landmarkers alive between requests and by not running FaceLandmarker for a hand-only model (`SLR_REPORT_FACE=0` saves ~0.55 s per clip).
+- MediaPipe per-frame inference dominates latency. Landmarker start-up is only ~20–90 ms per request, and trackers are deliberately not reused across clips (VIDEO-mode state would leak between uploads). Not running FaceLandmarker for a hand-only model (`SLR_REPORT_FACE=0`) saves ~0.55 s per clip.
+- Removing 75% of hand detections drops hand-only accuracy to 56.7%. Hand + face and hand + pose degrade less (see report §5.4).
 - A fine-tuned or hand-cropped CNN (needs GPU) was not tested.
 
 ### Archived WLASL300 model

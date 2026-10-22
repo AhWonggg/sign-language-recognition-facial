@@ -280,6 +280,7 @@ outputs/logs/*.log
 # scripts/run_custom10_seeds.py; their metrics/predictions stay tracked.
 outputs/models/custom10/seeds/**/checkpoint.pt
 outputs/models/custom10/cnn/**/checkpoint.pt
+outputs/models/custom10/sensitivity/**/checkpoint.pt
 # Cached per-frame CNN embeddings are derived from the (non-redistributable) videos
 outputs/custom10/cnn_embeddings/
 

@@ -236,7 +236,77 @@ def main() -> None:
     ]
     pd.DataFrame(flat).to_csv(ANALYSIS_DIR / "comparisons.csv", index=False)
     write_markdown(summary, comparisons, args.baseline, ANALYSIS_DIR / "summary.md")
+    write_experiment_summary(by_group, summary, comparisons, args.baseline)
     print((ANALYSIS_DIR / "summary.md").read_text(encoding="utf-8"))
+
+
+def _rel(path: Path) -> str:
+    return str(Path(path).resolve().relative_to(config.PROJECT_ROOT)).replace("\\", "/")
+
+
+def write_experiment_summary(by_group: dict, summary: pd.DataFrame, comparisons: dict, baseline: str) -> None:
+    """One machine-readable file tying every reported number to its
+    configuration and artifact paths (experiment_summary.json)."""
+    groups = {}
+    for group, runs in by_group.items():
+        runs = sorted(runs, key=lambda r: r["seed"])
+        first = runs[0]["metrics"]
+        s = summary.set_index("group").loc[group]
+        groups[group] = {
+            "mode": first.get("mode"),
+            "params": first.get("params"),
+            "trainable_params": first.get("trainable_params", first.get("params")),
+            "training_args": {k: v for k, v in first.get("args", {}).items() if k not in ("seed", "run_name", "output_dir", "output_root")},
+            "seeds": [r["seed"] for r in runs],
+            "test_mean": {m: float(s[f"test_{m}_mean"]) for m in METRICS},
+            "test_sd": {m: float(s[f"test_{m}_sd"]) for m in METRICS},
+            "runs": [
+                {
+                    "seed": r["seed"],
+                    "test": {m: r["metrics"]["test"][m] for m in METRICS},
+                    "val_accuracy": r["metrics"]["val"]["accuracy"],
+                    "best_epoch": r["metrics"].get("best_epoch"),
+                    "training_time_seconds": r["metrics"].get("training_time_seconds"),
+                    "artifacts": _rel(r["dir"]),
+                }
+                for r in runs
+            ],
+        }
+
+    sensitivity = {}
+    sens_root = config.CUSTOM10_MODELS_OUTPUT_DIR / "sensitivity"
+    for run_root in sorted(sens_root.glob("*")) if sens_root.exists() else []:
+        ms = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(run_root.glob("seed*/metrics.json"))]
+        if ms:
+            acc = [m["test"]["accuracy"] for m in ms]
+            sensitivity[run_root.name] = {
+                "note": "post-hoc sensitivity check, not part of the primary comparison",
+                "args": {k: v for k, v in ms[0].get("args", {}).items() if k != "seed"},
+                "test_accuracy_per_seed": acc,
+                "test_accuracy_mean": float(np.mean(acc)),
+                "test_accuracy_sd": float(np.std(acc, ddof=1)) if len(acc) > 1 else None,
+                "test_macro_f1_mean": float(np.mean([m["test"]["macro_f1"] for m in ms])),
+                "artifacts": _rel(run_root),
+            }
+
+    other = {
+        "dataset_audit": config.CUSTOM10_REPORTS_DIR / "dataset_audit.json",
+        "detection_summary": config.CUSTOM10_DETECTION_SUMMARY_PATH,
+        "face_only_diagnosis": config.CUSTOM10_REPORTS_DIR / "face_only_diagnosis.json",
+        "latency_benchmark": config.CUSTOM10_REPORTS_DIR / "latency" / "summary.md",
+        "missing_data_robustness": config.CUSTOM10_REPORTS_DIR / "robustness" / "summary.md",
+    }
+    out = {
+        "generated_by": "scripts/analyze_custom10_seeds.py",
+        "test_split": {"path": _rel(config.CUSTOM10_SPLIT_PATH), "clips": 126, "signers": 13},
+        "metrics_definition": "top-1/top-5 accuracy; macro precision/recall/F1 over the 10 classes, zero_division=0; "
+        "means and sample SDs (ddof=1) over seeds computed from unrounded per-run values",
+        "groups": groups,
+        "paired_comparisons": {"baseline": baseline, "family_for_holm": sorted(comparisons), "results": comparisons},
+        "sensitivity_checks": sensitivity,
+        "other_artifacts": {k: _rel(v) for k, v in other.items() if Path(v).exists()},
+    }
+    (ANALYSIS_DIR / "experiment_summary.json").write_text(json.dumps(out, indent=2, default=float), encoding="utf-8")
 
 
 if __name__ == "__main__":

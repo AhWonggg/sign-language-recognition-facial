@@ -18,6 +18,10 @@ Usage:
     python scripts/train_custom10_cnn.py --extract
     python scripts/train_custom10_cnn.py --seeds 42 43 44 45 46
     python scripts/analyze_custom10_seeds.py
+
+Sensitivity check (not part of the primary comparison - kept out of the
+folders scripts/analyze_custom10_seeds.py reads):
+    python scripts/train_custom10_cnn.py --patience 30         --output-root outputs/models/custom10/sensitivity/cnn_mobilenet_v3_small_patience30
 """
 
 from __future__ import annotations
@@ -101,7 +105,7 @@ def extract(split: pd.DataFrame) -> None:
 
 
 def train_one(split: pd.DataFrame, seed: int, args: argparse.Namespace) -> None:
-    out_dir = OUTPUT_ROOT / f"seed{seed}"
+    out_dir = (args.output_root.resolve() if args.output_root else OUTPUT_ROOT) / f"seed{seed}"
     if (out_dir / "metrics.json").exists() and not args.overwrite:
         print(f"skip seed {seed} (done)")
         return
@@ -133,7 +137,7 @@ def train_one(split: pd.DataFrame, seed: int, args: argparse.Namespace) -> None:
     )
     report = {
         "model": f"custom10_cnn_{cnn_baseline.BACKBONE_NAME}",
-        "run_name": f"cnn/{cnn_baseline.BACKBONE_NAME}/seed{seed}",
+        "run_name": str(out_dir.relative_to(config.CUSTOM10_MODELS_OUTPUT_DIR)).replace("\\", "/"),
         "mode": "cnn_pixels",
         "params": head_params + backbone_params,
         "trainable_params": head_params,
@@ -174,6 +178,11 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--weight-decay", type=float, default=1e-3)
     parser.add_argument("--patience", type=int, default=15)
+    parser.add_argument(
+        "--output-root", type=Path, default=None,
+        help="Write runs here instead of the primary cnn/<backbone>/ folder (used for sensitivity checks, "
+        "which must stay out of the primary analysis)",
+    )
     parser.add_argument("--label-smoothing", type=float, default=0.1)
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
