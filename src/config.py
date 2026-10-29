@@ -331,3 +331,14 @@ SELF_RECORDED_MANIFEST_PATH = PROJECT_ROOT / "data" / "metadata" / "self_recorde
 # uses hands, so the demo reports hand and face detection side by side. Costs
 # extra time per frame; set SLR_REPORT_FACE=0 to skip it for a hand-only model.
 INFERENCE_REPORT_FACE_DETECTION = _os.environ.get("SLR_REPORT_FACE", "1") == "1"
+
+# --- FER-2013 facial-affect pilot (docs/fer2013_results.md) -----------------
+# External dataset: <root>/{train,val,test}/<Class>/<n>.png, 48x48 greyscale.
+# Set FER2013_ROOT to where it lives; images there are only ever read.
+FER2013_ROOT = Path(_os.environ.get("FER2013_ROOT", str(PROJECT_ROOT / "external" / "FER-2013")))
+FER2013_OUTPUT_DIR = OUTPUTS_DIR / "fer2013"
+FER2013_MANIFEST_PATH = FER2013_OUTPUT_DIR / "manifest.csv"
+# Derived image arrays and the upload bundle (git-ignored: copies of the images).
+FER2013_DATA_DIR = FER2013_OUTPUT_DIR / "data"
+FER2013_UPLOAD_DIR = FER2013_OUTPUT_DIR / "upload"
+FER2013_RUNS_DIR = FER2013_OUTPUT_DIR / "runs"

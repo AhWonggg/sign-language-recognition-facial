@@ -290,3 +290,10 @@ Thumbs.db
 
 # IDE settings
 .idea/
+# FER-2013 affect pilot (2026-10): image arrays and the GPU upload bundle are
+# copies of the third-party images; checkpoints are reproducible from
+# scripts/train_fer2013.py. Metrics, confusion matrices and the manifest stay tracked.
+outputs/fer2013/data/
+outputs/fer2013/upload/
+outputs/fer2013/runs_smoke/
+outputs/fer2013/**/*.pt

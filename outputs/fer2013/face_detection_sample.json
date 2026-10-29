@@ -1,0 +1,26 @@
+{
+  "detector": "MediaPipe FaceLandmarker (IMAGE mode, models/face_landmarker.task)",
+  "sample": "100 train images per class, seed 42",
+  "n": 500,
+  "detection_rate": {
+    "detected_48": 0.908,
+    "detected_192": 0.882
+  },
+  "detection_rate_by_label": {
+    "detected_48": {
+      "angry": 0.87,
+      "happy": 0.95,
+      "neutral": 0.94,
+      "sad": 0.88,
+      "surprise": 0.9
+    },
+    "detected_192": {
+      "angry": 0.83,
+      "happy": 0.94,
+      "neutral": 0.92,
+      "sad": 0.82,
+      "surprise": 0.9
+    }
+  },
+  "purpose": "Measurement only - FER-2013 images are used as already face-cropped; nothing is re-cropped."
+}

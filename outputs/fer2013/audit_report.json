@@ -1,0 +1,104 @@
+{
+  "dataset_root_name": "FER-2013 Dataset",
+  "total_files": 35887,
+  "split_sizes": {
+    "train": 28709,
+    "test": 3589,
+    "val": 3589
+  },
+  "matches_original_split_sizes": true,
+  "original_split_sizes": {
+    "train": 28709,
+    "val": 3589,
+    "test": 3589
+  },
+  "image_formats": {
+    "48x48 L": 35887
+  },
+  "unreadable": 0,
+  "duplicates": {
+    "groups": 1516,
+    "images_in_groups": 3369,
+    "groups_spanning_splits": 557,
+    "groups_with_conflicting_classes": 57,
+    "groups_pixel_equal_but_bytes_differ": 0,
+    "within_test_groups": 16
+  },
+  "near_duplicate_rows_across_splits": 199,
+  "blank_images": {
+    "std_threshold": 2.0,
+    "count_by_split": {
+      "train": 12,
+      "val": 1
+    },
+    "examples": [
+      "train/Angry/11286.png",
+      "train/Angry/13148.png",
+      "train/Angry/13402.png",
+      "train/Angry/15894.png",
+      "train/Angry/22198.png",
+      "train/Angry/28601.png",
+      "train/Angry/6458.png",
+      "train/Happy/7629.png",
+      "train/Neutral/2171.png",
+      "train/Neutral/22927.png"
+    ],
+    "note": "Reported only; not removed (no approved policy for non-face images)."
+  },
+  "excluded_by_reason_and_split": {
+    "conflicting_duplicate": {
+      "train": 51,
+      "val": 1
+    },
+    "duplicate_of_test": {
+      "train": 301,
+      "val": 43
+    },
+    "duplicate_of_val": {
+      "train": 246
+    },
+    "duplicate_within_split": {
+      "train": 813,
+      "val": 16
+    },
+    "excluded_class": {
+      "train": 4533,
+      "test": 583,
+      "val": 552
+    }
+  },
+  "kept_by_split_and_label": {
+    "test": {
+      "angry": 491,
+      "happy": 879,
+      "neutral": 626,
+      "sad": 594,
+      "surprise": 416
+    },
+    "train": {
+      "angry": 3776,
+      "happy": 7030,
+      "neutral": 4822,
+      "sad": 4677,
+      "surprise": 2460
+    },
+    "val": {
+      "angry": 458,
+      "happy": 889,
+      "neutral": 599,
+      "sad": 649,
+      "surprise": 382
+    }
+  },
+  "label_set": [
+    "angry",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "excluded_classes": [
+    "Disgust",
+    "Fear"
+  ]
+}
