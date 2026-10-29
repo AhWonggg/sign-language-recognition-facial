@@ -51,6 +51,12 @@ MAX_FRAMES = 450  # ~15 s at 30 fps; one isolated sign is a few seconds
 MAX_HISTORY = 20
 TOP_K = 5
 UPLOAD_PREFIX = "slr_upload_"
+# Below this top-1 score the clip is reported as "no sign result" and the
+# user is asked to record/upload again. On the 126 saved test predictions
+# (hand_only_transformer/pipeline_eval_test.csv) 0.5 rejects 8 clips - 6
+# errors, 2 correct - and raises accuracy on accepted clips from 86.5% to
+# 90.7%. It does not catch confident errors or every out-of-vocabulary sign.
+MIN_CONFIDENCE = 0.5
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
@@ -119,6 +125,9 @@ def _run_prediction(file) -> dict:
         "top1_gloss": result.top1.display,
         "top1_label": result.top1.gloss,
         "top1_confidence": result.top1.confidence,
+        # top1_* stay the raw model output; accepted says whether to show it as the answer.
+        "accepted": result.top1.confidence >= MIN_CONFIDENCE,
+        "min_confidence": MIN_CONFIDENCE,
         "predictions": [(p.display, p.confidence) for p in result.predictions],
         "num_frames": result.num_frames,
         "hand_detection_rate": result.hand_detection_rate,

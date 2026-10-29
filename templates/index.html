@@ -79,7 +79,17 @@
 
   {% if result %}
   <section class="card" aria-labelledby="result-h">
+    {% if result.accepted %}
     <h2 id="result-h">2. Sign prediction: {{ result.top1_gloss }} (model score {{ (result.top1_confidence * 100) | round(1) }}%)</h2>
+    {% else %}
+    <h2 id="result-h">2. Sign prediction: no sign result</h2>
+    <div class="warning" role="alert">
+      <b>Not confident enough to give a sign.</b> The highest score was {{ (result.top1_confidence * 100) | round(1) }}%
+      ({{ result.top1_gloss }}), below the {{ (result.min_confidence * 100) | round(0) | int }}% needed for a result.
+      Please record or upload the sign again: keep both hands and your face in view, face the camera, and sign one of
+      the ten words. The scores below are shown for reference only.
+    </div>
+    {% endif %}
     <p style="margin-top:0;color:var(--muted)">Source: {{ result.source_name }}.
       Scores are the model's softmax outputs over the ten signs. They rank the signs but are not calibrated
       probabilities, and a sign outside these ten still gets ten scores.</p>
@@ -136,7 +146,7 @@
       <tr>
         <td>{{ h.timestamp }}</td>
         <td>{{ h.source_name }}</td>
-        <td>{{ h.top1_gloss }}</td>
+        <td>{% if h.accepted %}{{ h.top1_gloss }}{% else %}No sign result <span style="color:var(--muted)">({{ h.top1_gloss }})</span>{% endif %}</td>
         <td>{{ (h.top1_confidence * 100) | round(1) }}%</td>
         <td>{{ '%.2f' % h.timings.pipeline_seconds }}</td>
       </tr>

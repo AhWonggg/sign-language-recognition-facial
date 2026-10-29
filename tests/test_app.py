@@ -25,8 +25,9 @@ from src.inference import InferenceResult, Prediction, SignPredictor, VideoInput
 class FakePredictor:
     model_name = "fake"
 
-    def __init__(self, error: Exception | None = None) -> None:
+    def __init__(self, error: Exception | None = None, top1_confidence: float = 0.5) -> None:
         self.error = error
+        self.top1_confidence = top1_confidence
         self.seen_paths: list[Path] = []
 
     def predict_video(self, path: Path, top_k: int = 5, max_frames: int | None = None) -> InferenceResult:
@@ -38,7 +39,7 @@ class FakePredictor:
         if self.error:
             raise self.error
         labels = list(vocabulary.TARGET_WORDS)[:top_k]
-        confs = np.linspace(0.5, 0.05, top_k)
+        confs = np.linspace(self.top1_confidence, 0.05, top_k)
         return InferenceResult(
             predictions=[Prediction(g, float(c), vocabulary.display_name(g)) for g, c in zip(labels, confs)],
             num_frames=40, hand_detected_frames=30, hand_detection_rate=0.75,
@@ -102,6 +103,20 @@ def test_form_predict_renders_result_page(client) -> None:
     assert res.status_code == 200
     assert "Sign prediction: Sorry" in res.get_data(as_text=True)
     _assert_cleaned(client.fake)
+
+
+@pytest.mark.parametrize("conf, accepted", [(app_module.MIN_CONFIDENCE, True), (app_module.MIN_CONFIDENCE - 0.01, False)])
+def test_low_confidence_is_reported_as_no_sign_result(client, conf, accepted) -> None:
+    client.fake.top1_confidence = conf
+    body = client.post("/api/predict", data=_upload(), content_type="multipart/form-data").get_json()
+    assert body["accepted"] is accepted and body["min_confidence"] == app_module.MIN_CONFIDENCE
+    # The raw top-1 stays in the response for analysis either way.
+    assert body["top1_gloss"] == "Sorry" and body["top1_confidence"] == pytest.approx(conf)
+
+    html = client.post("/predict", data=_upload(), content_type="multipart/form-data").get_data(as_text=True)
+    assert ("Sign prediction: no sign result" in html) is not accepted
+    assert ("record or upload the sign again" in html) is not accepted
+    assert ("Sign prediction: Sorry" in html) is accepted
 
 
 @pytest.mark.parametrize(
