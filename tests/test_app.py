@@ -18,16 +18,17 @@ import numpy as np
 import pytest
 
 import app as app_module
-from src import config, custom10, vocabulary
+from src import config, custom10, facial_analysis, vocabulary
 from src.inference import InferenceResult, Prediction, SignPredictor, VideoInputError
 
 
 class FakePredictor:
     model_name = "fake"
 
-    def __init__(self, error: Exception | None = None, top1_confidence: float = 0.5) -> None:
+    def __init__(self, error: Exception | None = None, top1_confidence: float = 0.5, affect: dict | None = None) -> None:
         self.error = error
         self.top1_confidence = top1_confidence
+        self.affect = affect  # an experimental affect entry, as SignPredictor gives with SLR_FACIAL_AFFECT=1
         self.seen_paths: list[Path] = []
 
     def predict_video(self, path: Path, top_k: int = 5, max_frames: int | None = None) -> InferenceResult:
@@ -40,13 +41,16 @@ class FakePredictor:
             raise self.error
         labels = list(vocabulary.TARGET_WORDS)[:top_k]
         confs = np.linspace(self.top1_confidence, 0.05, top_k)
-        return InferenceResult(
+        result = InferenceResult(
             predictions=[Prediction(g, float(c), vocabulary.display_name(g)) for g, c in zip(labels, confs)],
             num_frames=40, hand_detected_frames=30, hand_detection_rate=0.75,
             extraction_seconds=0.5, inference_seconds=0.01, total_seconds=0.51, processing_fps=78.0,
             face_detected_frames=40, face_detection_rate=1.0, both_detected_frames=30,
             modalities_used=("hand",), decode_seconds=0.05,
         )
+        if self.affect is not None:
+            result.facial_analysis = facial_analysis.facial_outputs(affect=self.affect)
+        return result
 
 
 @pytest.fixture
@@ -96,6 +100,30 @@ def test_api_predict_returns_ranked_predictions_timings_and_cleans_up(client) ->
         assert body["facial_analysis"][task]["validated"] is False
     _assert_cleaned(client.fake)
     assert len(app_module._history) == 1
+    assert "facial_affect_seconds" not in body["timings"]
+
+
+def _experimental_affect(scores: dict | None) -> dict:
+    return facial_analysis.experimental_affect_output(scores=scores, frames_sampled=16, frames_with_face=16 if scores else 0, model_name="FER-2013 test", seconds=0.2)
+
+
+def test_experimental_affect_is_shown_apart_and_marked_not_validated(client) -> None:
+    client.fake.affect = _experimental_affect({"angry": 0.1, "happy": 0.6, "neutral": 0.2, "sad": 0.05, "surprise": 0.05})
+    body = client.post("/api/predict", data=_upload(), content_type="multipart/form-data").get_json()
+    affect = body["facial_analysis"]["affect"]
+    assert affect["status"] == "experimental" and affect["prediction"] == "happy" and affect["validated"] is False
+    assert body["facial_analysis"]["question"]["status"] == "not_available"
+    assert body["top1_gloss"] == "Sorry" and body["timings"]["facial_affect_seconds"] == pytest.approx(0.2)
+
+    html = client.post("/predict", data=_upload(), content_type="multipart/form-data").get_data(as_text=True)
+    assert '<span class="badge">experimental</span>' in html and "<strong>happy</strong>" in html
+    assert "not been validated on signing" in html and "Facial affect - experimental" in html
+
+
+def test_experimental_affect_without_a_face_gives_no_label(client) -> None:
+    client.fake.affect = _experimental_affect(None)
+    html = client.post("/predict", data=_upload(), content_type="multipart/form-data").get_data(as_text=True)
+    assert "no face found in 16 sampled frames" in html
 
 
 def test_form_predict_renders_result_page(client) -> None:

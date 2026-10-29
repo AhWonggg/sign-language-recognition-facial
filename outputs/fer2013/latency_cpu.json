@@ -1,0 +1,18 @@
+{
+  "device": "local CPU",
+  "torch_threads": 8,
+  "per_arch": {
+    "small_cnn": {
+      "median_ms": 2.42239999352023,
+      "p95_ms": 2.9922000830993056,
+      "repeats": 200,
+      "parameters": 1173925
+    },
+    "resnet18": {
+      "median_ms": 9.877750009763986,
+      "p95_ms": 10.827499907463789,
+      "repeats": 200,
+      "parameters": 11179077
+    }
+  }
+}

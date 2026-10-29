@@ -1,0 +1,25 @@
+{
+  "model": "resnet18 seed 44",
+  "classes": {
+    "Disgust": {
+      "n": 55,
+      "predicted_share": {
+        "angry": 0.6909,
+        "happy": 0.0364,
+        "neutral": 0.0545,
+        "sad": 0.1636,
+        "surprise": 0.0545
+      }
+    },
+    "Fear": {
+      "n": 528,
+      "predicted_share": {
+        "angry": 0.2386,
+        "happy": 0.0473,
+        "neutral": 0.142,
+        "sad": 0.3485,
+        "surprise": 0.2235
+      }
+    }
+  }
+}

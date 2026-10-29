@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-10-29T11:16:10+00:00",
+  "git_commit": "36c99f5a125c0a7cd457418736e16c8b807adbfe",
+  "git_dirty": true,
+  "counts": {
+    "train": 22765,
+    "val": 2977
+  },
+  "label_names": [
+    "angry",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "files": {
+    "data/fer5_48_trainval.npz": {
+      "sha256": "a3bfef8242a9346816bda55952807ada3fb8e07b36fcdeef0b72cdb3c9aeb257",
+      "bytes": 57463955
+    },
+    "data/manifest_trainval.csv": {
+      "sha256": "44fef08fee0da346b0183c81d9512fda5edc7d0bc52a140afe2f6716b75fb3a8",
+      "bytes": 2622624
+    },
+    "src/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src/fer_labels.py": {
+      "sha256": "4981d1825c9ad420ee2b6747df016a3ce6a6fadc493c452b36307013299ae462",
+      "bytes": 1968
+    },
+    "src/fer_affect.py": {
+      "sha256": "f56df9d77e7a7a8120b7f64b71c4a30163385bb147b70af0457eb0f0e7da967c",
+      "bytes": 7919
+    },
+    "scripts/train_fer2013.py": {
+      "sha256": "9da734f584a40045f2ef727c4029956cc4fb31de3bd9b274a4d829973352fb9e",
+      "bytes": 16677
+    },
+    "data/resnet18-f37072fd.pth": {
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "bytes": 46830571
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-10-29T13:24:08+00:00",
+  "rule": "arch = highest mean validation macro-F1 over seeds; deployed seed = highest validation macro-F1 within that arch",
+  "uses": "validation split only (FER-2013 PublicTest); no test result existed when this file was written",
+  "per_arch": {
+    "small_cnn": {
+      "seeds": {
+        "42": 0.7259002738294218,
+        "43": 0.7338405214169358,
+        "44": 0.7002334410014303
+      },
+      "mean_val_macro_f1": 0.719991412082596,
+      "sd_val_macro_f1": 0.017565447585270642
+    },
+    "resnet18": {
+      "seeds": {
+        "42": 0.7454837690054263,
+        "43": 0.7468073700433737,
+        "44": 0.7481359250332992
+      },
+      "mean_val_macro_f1": 0.7468090213606997,
+      "sd_val_macro_f1": 0.001326078785058502
+    }
+  },
+  "selected_arch": "resnet18",
+  "selected_seed": 44,
+  "selected_checkpoint": "outputs/fer2013/runs/resnet18/seed44/best.pt",
+  "selected_checkpoint_sha256": "d65525dce336b8642803a0fd51c82bfa2d2eb081237fcfc525164a5cbc727386"
+}

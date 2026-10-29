@@ -1,0 +1,74 @@
+{
+  "clips": 126,
+  "sign_outputs_identical_off_vs_on": true,
+  "clips_matching_saved_pipeline_eval": 126,
+  "question_entry_unchanged": true,
+  "sign_top1_accuracy": 0.8651,
+  "affect_model": "FER-2013 resnet18 (seed 44)",
+  "affect_clips_with_label": 126,
+  "affect_label_share_on_signer_clips": {
+    "neutral": 0.5714,
+    "angry": 0.246,
+    "sad": 0.1429,
+    "happy": 0.0397
+  },
+  "affect_label_share_by_sign": {
+    "come": {
+      "neutral": 0.538,
+      "angry": 0.231,
+      "sad": 0.154,
+      "happy": 0.077
+    },
+    "fine": {
+      "neutral": 0.562,
+      "angry": 0.25,
+      "sad": 0.125,
+      "happy": 0.062
+    },
+    "go": {
+      "neutral": 0.538,
+      "angry": 0.231,
+      "sad": 0.231
+    },
+    "no": {
+      "neutral": 0.545,
+      "angry": 0.273,
+      "sad": 0.182
+    },
+    "ok": {
+      "neutral": 0.8,
+      "angry": 0.2
+    },
+    "really": {
+      "neutral": 0.538,
+      "angry": 0.231,
+      "happy": 0.154,
+      "sad": 0.077
+    },
+    "sorry": {
+      "neutral": 0.75,
+      "angry": 0.167,
+      "sad": 0.083
+    },
+    "stop": {
+      "neutral": 0.5,
+      "sad": 0.333,
+      "angry": 0.167
+    },
+    "what": {
+      "neutral": 0.5,
+      "angry": 0.357,
+      "sad": 0.143
+    },
+    "wow": {
+      "neutral": 0.5,
+      "angry": 0.333,
+      "happy": 0.083,
+      "sad": 0.083
+    }
+  },
+  "mean_face_frames_share": 1.0,
+  "affect_seconds_median": 0.2434,
+  "sign_pipeline_seconds_median": 1.867,
+  "note": "Affect shares are descriptive: the clips have no affect labels, and the signers were prompted to sign single words."
+}

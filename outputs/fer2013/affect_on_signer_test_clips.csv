@@ -1,0 +1,127 @@
+video_id,true,sign_top1,sign_identical_off_vs_on,matches_saved_eval,question_entry_unchanged,affect_status,affect,p_angry,p_happy,p_neutral,p_sad,p_surprise,frames_sampled,frames_with_face,affect_seconds,sign_pipeline_seconds
+asl_citizen_P15_258135021561094-SORRY,sorry,sorry,True,True,True,experimental,angry,0.9945,0.0004,0.005,0.0001,0.0,16,16,0.2482,2.534
+asl_citizen_P17_8594289353554898-SORRY,sorry,sorry,True,True,True,experimental,neutral,0.0437,0.0069,0.9187,0.0266,0.0041,16,16,0.2806,1.903
+asl_citizen_P18_14951164356135682-SORRY,sorry,sorry,True,True,True,experimental,neutral,0.3748,0.0004,0.6165,0.0083,0.0,16,16,0.2473,1.222
+asl_citizen_P22_010369524824967558-SORRY,sorry,sorry,True,True,True,experimental,neutral,0.0001,0.0,0.9987,0.0012,0.0,16,16,0.241,1.356
+asl_citizen_P35_1812960858393966-SORRY,sorry,sorry,True,True,True,experimental,neutral,0.0236,0.037,0.8753,0.064,0.0001,16,16,0.278,2.484
+asl_citizen_P35_8284103400294454-SORRY,sorry,sorry,True,True,True,experimental,neutral,0.0,0.0,0.9822,0.0178,0.0,16,16,0.2392,1.985
+asl_citizen_P42_6724466474942836-SORRY,sorry,sorry,True,True,True,experimental,neutral,0.0307,0.0446,0.8825,0.0422,0.0,16,16,0.2661,2.244
+asl_citizen_P48_9645970507449169-SORRY,sorry,sorry,True,True,True,experimental,sad,0.07,0.0021,0.2121,0.7158,0.0001,16,16,0.2381,2.391
+asl_citizen_P49_7965960158855614-SORRY,sorry,sorry,True,True,True,experimental,neutral,0.0216,0.0002,0.71,0.2681,0.0,16,16,0.2384,1.436
+asl_citizen_P6_5157432639091493-SORRY,sorry,sorry,True,True,True,experimental,neutral,0.0001,0.3426,0.6568,0.0005,0.0,16,16,0.2789,1.714
+asl_citizen_P6_5199425437483545-SORRY,sorry,sorry,True,True,True,experimental,neutral,0.0004,0.3658,0.6334,0.0003,0.0,16,16,0.264,1.861
+asl_citizen_P9_7585555932220547-SORRY,sorry,sorry,True,True,True,experimental,angry,0.7751,0.0029,0.0051,0.2168,0.0,16,16,0.3113,4.485
+62967,what,stop,True,True,True,experimental,angry,0.6675,0.1304,0.1836,0.0184,0.0,16,16,0.3325,1.267
+asl_citizen_P15_8745067191819265-WHAT 2,what,what,True,True,True,experimental,angry,0.9975,0.0005,0.0004,0.0016,0.0,16,16,0.245,4.018
+asl_citizen_P17_46005351531190786-WHAT 2,what,wow,True,True,True,experimental,neutral,0.087,0.0002,0.7215,0.1913,0.0,16,16,0.239,1.554
+asl_citizen_P18_8880006166221515-WHAT 2,what,what,True,True,True,experimental,angry,0.8101,0.0332,0.1353,0.0202,0.0012,16,16,0.2722,2.14
+asl_citizen_P22_404671863993352-WHAT 2,what,what,True,True,True,experimental,sad,0.0425,0.009,0.3685,0.5799,0.0001,16,16,0.2423,0.98
+asl_citizen_P22_6718223980213671-WHAT 2,what,fine,True,True,True,experimental,angry,0.9569,0.0004,0.0151,0.0276,0.0,16,16,0.2551,0.987
+asl_citizen_P35_30590478365410667-WHAT 2,what,what,True,True,True,experimental,neutral,0.0027,0.0043,0.9621,0.0036,0.0272,16,16,0.2482,1.83
+asl_citizen_P42_6451705780589494-WHAT 2,what,what,True,True,True,experimental,neutral,0.2637,0.1623,0.3485,0.2231,0.0024,16,16,0.2598,2.046
+asl_citizen_P47_48553283978859585-WHAT 2,what,what,True,True,True,experimental,neutral,0.0126,0.0001,0.9827,0.0046,0.0,16,16,0.2461,2.809
+asl_citizen_P48_7084601978683813-WHAT 2,what,what,True,True,True,experimental,sad,0.0654,0.0012,0.3336,0.5997,0.0,16,16,0.2547,1.866
+asl_citizen_P49_0902884729181257-WHAT 2,what,what,True,True,True,experimental,neutral,0.0675,0.0023,0.6177,0.3123,0.0001,16,16,0.2473,1.049
+asl_citizen_P49_9155674205578053-WHAT 2,what,what,True,True,True,experimental,neutral,0.0518,0.001,0.7338,0.2133,0.0001,16,16,0.265,2.015
+asl_citizen_P6_9031186843157322-WHAT 2,what,sorry,True,True,True,experimental,neutral,0.0205,0.1925,0.5208,0.2662,0.0,16,16,0.2855,1.845
+asl_citizen_P9_16203881271680576-WHAT 2,what,sorry,True,True,True,experimental,angry,0.5503,0.0029,0.0544,0.3923,0.0,16,16,0.2674,3.456
+69445,really,really,True,True,True,experimental,happy,0.066,0.6984,0.2151,0.0173,0.0033,16,16,0.2947,2.692
+asl_citizen_P15_6569272275713307-REALLY,really,really,True,True,True,experimental,angry,0.994,0.0,0.0005,0.0055,0.0,16,16,0.2717,2.666
+asl_citizen_P17_5912119864011021-REALLY,really,go,True,True,True,experimental,neutral,0.2377,0.0005,0.6352,0.1263,0.0002,16,16,0.2465,1.606
+asl_citizen_P18_9407815519770177-REALLY,really,really,True,True,True,experimental,happy,0.0111,0.5809,0.4025,0.0052,0.0002,16,16,0.2482,1.701
+asl_citizen_P22_17947981022974036-REALLY,really,really,True,True,True,experimental,neutral,0.2399,0.0018,0.2868,0.277,0.1945,16,16,0.2485,1.029
+asl_citizen_P35_5282378888311965-REALLY,really,really,True,True,True,experimental,neutral,0.0148,0.1676,0.8016,0.0123,0.0037,16,16,0.2411,1.404
+asl_citizen_P42_48057975889534643-REALLY,really,really,True,True,True,experimental,neutral,0.4479,0.0534,0.4987,0.0,0.0,16,16,0.265,1.648
+asl_citizen_P47_20285956576490838-REALLY,really,really,True,True,True,experimental,neutral,0.0,0.0,0.9991,0.0009,0.0,16,16,0.2487,2.519
+asl_citizen_P48_38972976252907654-REALLY,really,really,True,True,True,experimental,sad,0.1908,0.0005,0.1202,0.6884,0.0,16,16,0.2451,1.897
+asl_citizen_P49_7501055819897349-REALLY,really,ok,True,True,True,experimental,neutral,0.2999,0.0536,0.4434,0.2018,0.0014,16,16,0.2468,0.791
+asl_citizen_P6_2816661891091392-REALLY,really,come,True,True,True,experimental,neutral,0.2911,0.2899,0.338,0.0059,0.075,16,16,0.2523,0.936
+asl_citizen_P9_21728674123075908-REALLY,really,really,True,True,True,experimental,angry,0.7594,0.001,0.1204,0.119,0.0002,16,16,0.2455,2.437
+asl_citizen_P9_4730809052488725-REALLY,really,really,True,True,True,experimental,angry,0.8155,0.0028,0.0005,0.0324,0.1487,16,16,0.2381,2.966
+asl_citizen_P15_6266741051790852-OK,ok,ok,True,True,True,experimental,angry,0.7825,0.1692,0.0301,0.0182,0.0,16,16,0.2563,4.226
+asl_citizen_P17_9759813192587696-OK,ok,ok,True,True,True,experimental,neutral,0.0205,0.2511,0.5356,0.1335,0.0594,16,16,0.2394,1.55
+asl_citizen_P18_017520927484665938-OK,ok,ok,True,True,True,experimental,neutral,0.2386,0.1075,0.6525,0.0004,0.001,16,16,0.2408,2.0
+asl_citizen_P22_2795008669013317-OK,ok,ok,True,True,True,experimental,neutral,0.001,0.0026,0.9898,0.0066,0.0,16,16,0.2434,1.05
+asl_citizen_P35_14498064704076463-OK,ok,ok,True,True,True,experimental,neutral,0.0002,0.042,0.948,0.0099,0.0,16,16,0.3023,1.824
+asl_citizen_P42_7305424734559558-OK,ok,ok,True,True,True,experimental,neutral,0.0111,0.0244,0.6207,0.3423,0.0016,16,16,0.2611,1.62
+asl_citizen_P47_8271131552601028-OK,ok,ok,True,True,True,experimental,neutral,0.0,0.0,0.996,0.004,0.0,16,16,0.278,3.219
+asl_citizen_P48_2523790933236125-OK,ok,ok,True,True,True,experimental,neutral,0.0307,0.0017,0.6687,0.2978,0.0011,16,16,0.2491,2.593
+asl_citizen_P49_5940829370614598-OK,ok,ok,True,True,True,experimental,neutral,0.0131,0.0004,0.7258,0.2602,0.0004,16,16,0.2407,1.605
+asl_citizen_P9_7268076203273222-OK,ok,ok,True,True,True,experimental,angry,0.6096,0.0006,0.0781,0.3029,0.0088,16,16,0.2655,2.543
+asl_citizen_P15_8329988968480724-FINE,fine,fine,True,True,True,experimental,angry,0.9987,0.0,0.0011,0.0001,0.0,16,16,0.2877,2.818
+asl_citizen_P17_17156030645430365-FINE,fine,fine,True,True,True,experimental,angry,0.531,0.0004,0.4453,0.0232,0.0,16,16,0.2489,1.654
+asl_citizen_P18_12191689555814977-FINE,fine,fine,True,True,True,experimental,neutral,0.3181,0.0001,0.6818,0.0,0.0,16,16,0.3141,1.813
+asl_citizen_P22_2690912082374577-FINE,fine,fine,True,True,True,experimental,neutral,0.1313,0.0047,0.8147,0.0493,0.0,16,16,0.2901,1.305
+asl_citizen_P35_5298380938535534-FINE,fine,fine,True,True,True,experimental,neutral,0.0,0.0,0.9947,0.0052,0.0,16,16,0.2567,1.65
+asl_citizen_P35_7550465099881678-FINE,fine,fine,True,True,True,experimental,neutral,0.0019,0.0284,0.9653,0.0043,0.0001,16,16,0.3007,2.092
+asl_citizen_P35_7839604835224319-FINE,fine,fine,True,True,True,experimental,neutral,0.0,0.0,0.9996,0.0002,0.0002,16,16,0.2638,1.697
+asl_citizen_P42_5393407731733888-FINE,fine,fine,True,True,True,experimental,neutral,0.0219,0.0052,0.9697,0.0032,0.0,16,16,0.2665,1.427
+asl_citizen_P42_946484904568228-FINE,fine,fine,True,True,True,experimental,neutral,0.0032,0.0007,0.996,0.0,0.0,16,16,0.2796,2.066
+asl_citizen_P47_3913088846381303-FINE,fine,fine,True,True,True,experimental,neutral,0.0,0.0,0.9998,0.0002,0.0,16,16,0.2598,3.097
+asl_citizen_P48_6478807707974723-FINE,fine,fine,True,True,True,experimental,sad,0.2409,0.003,0.0509,0.7051,0.0,16,16,0.241,1.824
+asl_citizen_P49_28357839470280455-FINE,fine,wow,True,True,True,experimental,neutral,0.1576,0.0599,0.4807,0.3017,0.0001,16,16,0.2901,0.851
+asl_citizen_P6_3827741794247175-FINE,fine,fine,True,True,True,experimental,happy,0.0,0.5108,0.4661,0.0231,0.0,16,16,0.2347,1.393
+asl_citizen_P6_5817524945804566-FINE,fine,fine,True,True,True,experimental,sad,0.0031,0.0314,0.0621,0.9027,0.0006,16,16,0.2441,1.11
+asl_citizen_P9_5630437733218496-FINE,fine,fine,True,True,True,experimental,angry,0.9649,0.001,0.0338,0.0003,0.0,16,16,0.2338,2.591
+asl_citizen_P9_6759197415113356-FINE,fine,fine,True,True,True,experimental,angry,0.9764,0.0002,0.0217,0.0017,0.0,16,16,0.2342,2.819
+63955,wow,wow,True,True,True,experimental,happy,0.1821,0.5754,0.2424,0.0001,0.0,16,16,0.2863,1.44
+asl_citizen_P15_03945007591252714-WOW,wow,what,True,True,True,experimental,angry,0.5183,0.0056,0.109,0.3601,0.007,16,16,0.2351,4.099
+asl_citizen_P17_42320422183529693-WOW,wow,wow,True,True,True,experimental,neutral,0.0,0.0001,0.9983,0.0016,0.0,16,16,0.2353,2.121
+asl_citizen_P18_5744417518874771-WOW,wow,wow,True,True,True,experimental,neutral,0.1083,0.0668,0.8225,0.0022,0.0001,16,16,0.2376,1.902
+asl_citizen_P22_19002120726939387-WOW,wow,wow,True,True,True,experimental,angry,0.9984,0.0004,0.0,0.0012,0.0,16,16,0.2364,1.938
+asl_citizen_P35_665862690743207-WOW,wow,wow,True,True,True,experimental,neutral,0.0041,0.0,0.9932,0.0027,0.0,16,16,0.2412,2.087
+asl_citizen_P42_7571480950826832-WOW,wow,wow,True,True,True,experimental,neutral,0.02,0.0545,0.6633,0.2619,0.0003,16,16,0.2593,1.692
+asl_citizen_P47_6053421818563727-WOW,wow,wow,True,True,True,experimental,neutral,0.0,0.0,0.9996,0.0004,0.0,16,16,0.2396,2.93
+asl_citizen_P48_04482146862387171-WOW,wow,wow,True,True,True,experimental,sad,0.0299,0.0021,0.0294,0.9211,0.0175,16,16,0.2449,1.868
+asl_citizen_P49_707808614524269-WOW,wow,wow,True,True,True,experimental,neutral,0.1076,0.0073,0.5522,0.3328,0.0001,16,16,0.2362,1.509
+asl_citizen_P6_9478695493211129-WOW,wow,wow,True,True,True,experimental,angry,0.4097,0.0098,0.3642,0.0125,0.2038,16,16,0.231,1.623
+asl_citizen_P9_9690538715878685-WOW,wow,wow,True,True,True,experimental,angry,0.6182,0.0194,0.017,0.3455,0.0,16,16,0.2364,2.75
+asl_citizen_P15_7525332129995586-NO,no,no,True,True,True,experimental,angry,0.9973,0.0001,0.0,0.0026,0.0,16,16,0.2423,2.325
+asl_citizen_P17_7931075492698656-NO,no,no,True,True,True,experimental,angry,0.4018,0.1579,0.3581,0.0817,0.0004,16,16,0.2352,1.703
+asl_citizen_P18_08228267952066615-NO,no,no,True,True,True,experimental,neutral,0.2617,0.2167,0.4566,0.065,0.0,16,16,0.2349,2.2
+asl_citizen_P22_6645554412949413-NO,no,wow,True,True,True,experimental,sad,0.055,0.2983,0.0249,0.6218,0.0,16,16,0.2337,1.06
+asl_citizen_P35_8920807082520505-NO,no,no,True,True,True,experimental,neutral,0.0029,0.0,0.9965,0.0006,0.0,16,16,0.243,2.051
+asl_citizen_P42_46074251080029494-NO,no,no,True,True,True,experimental,neutral,0.0002,0.004,0.9956,0.0001,0.0001,16,16,0.2526,1.878
+asl_citizen_P47_5278795760893484-NO,no,no,True,True,True,experimental,neutral,0.0,0.0001,0.9861,0.0138,0.0,16,16,0.2331,2.062
+asl_citizen_P48_9542027365188674-NO,no,no,True,True,True,experimental,sad,0.0269,0.0008,0.2235,0.7488,0.0,16,16,0.2421,1.821
+asl_citizen_P49_2732741727030885-NO,no,no,True,True,True,experimental,neutral,0.0021,0.0001,0.5229,0.4749,0.0,16,16,0.2409,1.429
+asl_citizen_P6_3247833356457248-NO,no,ok,True,True,True,experimental,neutral,0.0701,0.0018,0.8692,0.0586,0.0003,16,16,0.2314,1.328
+asl_citizen_P9_5328649685588343-NO,no,no,True,True,True,experimental,angry,0.86,0.0078,0.0905,0.0418,0.0,16,16,0.247,2.816
+asl_citizen_P15_31921160795841863-STOP,stop,stop,True,True,True,experimental,angry,0.8662,0.0662,0.0563,0.0112,0.0001,16,16,0.2346,4.296
+asl_citizen_P17_5495256812953944-STOP,stop,wow,True,True,True,experimental,neutral,0.0108,0.0008,0.832,0.1563,0.0,16,16,0.2353,1.749
+asl_citizen_P18_38330302294288865-STOP,stop,come,True,True,True,experimental,angry,0.4704,0.0578,0.4703,0.0015,0.0001,16,16,0.2343,1.805
+asl_citizen_P22_10938335699122836-STOP,stop,stop,True,True,True,experimental,sad,0.4837,0.0002,0.0033,0.5128,0.0001,16,16,0.2365,1.903
+asl_citizen_P35_21416838482074008-STOP,stop,stop,True,True,True,experimental,neutral,0.0001,0.0,0.9963,0.0036,0.0,16,16,0.2283,1.653
+asl_citizen_P42_680707762189654-STOP,stop,stop,True,True,True,experimental,neutral,0.0332,0.0898,0.7285,0.1462,0.0023,16,16,0.2502,2.148
+asl_citizen_P47_692674622436245-STOP,stop,stop,True,True,True,experimental,neutral,0.0,0.0,0.999,0.001,0.0,16,16,0.2338,2.57
+asl_citizen_P48_19109474570600948-STOP,stop,stop,True,True,True,experimental,sad,0.0512,0.0799,0.1686,0.7002,0.0,16,16,0.2499,2.61
+asl_citizen_P49_564285386999722-STOP,stop,wow,True,True,True,experimental,sad,0.071,0.1455,0.3589,0.4244,0.0002,16,16,0.241,1.211
+asl_citizen_P49_6864058804402533-STOP,stop,stop,True,True,True,experimental,sad,0.2507,0.0099,0.2927,0.4466,0.0001,16,16,0.2384,2.119
+asl_citizen_P6_975560309489212-STOP,stop,stop,True,True,True,experimental,neutral,0.0192,0.1411,0.8355,0.0042,0.0,16,16,0.2385,1.458
+asl_citizen_P9_5241068902608812-STOP,stop,stop,True,True,True,experimental,neutral,0.4137,0.0457,0.4359,0.1046,0.0002,16,16,0.2416,2.588
+69275,come,stop,True,True,True,experimental,neutral,0.0011,0.0001,0.6821,0.0722,0.2447,16,16,0.2631,2.721
+asl_citizen_P15_7366178620686341-COME,come,come,True,True,True,experimental,angry,0.9331,0.0076,0.0006,0.0587,0.0,16,16,0.2341,3.539
+asl_citizen_P17_34581625896023915-COME,come,come,True,True,True,experimental,neutral,0.0002,0.0005,0.9893,0.01,0.0,16,16,0.2312,1.219
+asl_citizen_P18_5556821084355537-COME,come,come,True,True,True,experimental,happy,0.0005,0.91,0.0894,0.0001,0.0,16,16,0.2457,1.76
+asl_citizen_P22_5602506471677693-COME,come,come,True,True,True,experimental,sad,0.4677,0.0003,0.0002,0.5318,0.0,16,16,0.2346,1.76
+asl_citizen_P22_7634160961141707-COME,come,come,True,True,True,experimental,angry,0.9886,0.0004,0.0001,0.0108,0.0,16,16,0.2313,0.636
+asl_citizen_P35_5170125336404756-COME,come,wow,True,True,True,experimental,neutral,0.0001,0.0,0.9884,0.0114,0.0,16,16,0.2418,1.692
+asl_citizen_P42_43531964221110075-COME,come,come,True,True,True,experimental,neutral,0.1086,0.062,0.4942,0.3339,0.0012,16,16,0.2513,1.865
+asl_citizen_P47_21374230308157083-COME,come,come,True,True,True,experimental,neutral,0.0,0.0,0.9998,0.0002,0.0,16,16,0.2319,2.688
+asl_citizen_P48_7399984921358038-COME,come,come,True,True,True,experimental,sad,0.0601,0.0,0.0024,0.9374,0.0001,16,16,0.2321,2.016
+asl_citizen_P49_7403167170909308-COME,come,come,True,True,True,experimental,neutral,0.1981,0.0071,0.6474,0.1474,0.0,16,16,0.2318,1.661
+asl_citizen_P6_5358275641298946-COME,come,come,True,True,True,experimental,neutral,0.0677,0.0785,0.7193,0.1309,0.0037,16,16,0.2434,1.422
+asl_citizen_P9_7589467495928648-COME,come,come,True,True,True,experimental,angry,0.5751,0.2445,0.1366,0.0438,0.0,16,16,0.2369,3.003
+asl_citizen_P15_5446297670875129-GO,go,go,True,True,True,experimental,angry,0.7875,0.0811,0.0034,0.1279,0.0,16,16,0.2428,2.107
+asl_citizen_P17_22762374635521176-GO,go,go,True,True,True,experimental,neutral,0.0238,0.001,0.9559,0.0192,0.0,16,16,0.2415,2.026
+asl_citizen_P18_032373382598848366-GO,go,go,True,True,True,experimental,sad,0.0049,0.0003,0.1818,0.8128,0.0002,16,16,0.2387,1.556
+asl_citizen_P18_8187982746646938-GO,go,go,True,True,True,experimental,neutral,0.4883,0.0,0.5114,0.0002,0.0,16,16,0.232,2.004
+asl_citizen_P22_7100160952925088-GO,go,go,True,True,True,experimental,angry,0.8526,0.0008,0.0308,0.1158,0.0,16,16,0.2452,1.119
+asl_citizen_P35_2791819246477536-GO,go,go,True,True,True,experimental,neutral,0.0006,0.1567,0.6306,0.2121,0.0,16,16,0.238,2.15
+asl_citizen_P42_3904115149763827-GO,go,go,True,True,True,experimental,angry,0.5562,0.0876,0.3415,0.0146,0.0002,16,16,0.2594,1.296
+asl_citizen_P47_8834363279772663-GO,go,go,True,True,True,experimental,neutral,0.0,0.0,0.9998,0.0002,0.0,16,16,0.2383,2.652
+asl_citizen_P48_6413893522655711-GO,go,go,True,True,True,experimental,sad,0.0429,0.0005,0.2684,0.672,0.0162,16,16,0.2358,2.348
+asl_citizen_P49_16923876012285466-GO,go,go,True,True,True,experimental,neutral,0.022,0.3224,0.3726,0.2828,0.0002,16,16,0.2419,1.097
+asl_citizen_P6_19195912453679753-GO,go,go,True,True,True,experimental,neutral,0.0798,0.0623,0.8056,0.0064,0.0459,16,16,0.2492,1.851
+asl_citizen_P6_26737390960725627-GO,go,go,True,True,True,experimental,sad,0.0073,0.0206,0.2337,0.6674,0.071,16,16,0.2326,1.564
+asl_citizen_P9_4795164850135014-GO,go,go,True,True,True,experimental,neutral,0.0061,0.005,0.7545,0.2344,0.0,16,16,0.2381,3.037

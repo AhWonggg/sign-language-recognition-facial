@@ -1,0 +1,152 @@
+{
+  "arch": "small_cnn",
+  "seed": 44,
+  "split": "val",
+  "n": 2977,
+  "accuracy": 0.710446758481693,
+  "macro_f1": 0.7002334410014303,
+  "per_class": {
+    "angry": {
+      "precision": 0.5957446808510638,
+      "recall": 0.6724890829694323,
+      "f1": 0.6317948717948718,
+      "support": 458
+    },
+    "happy": {
+      "precision": 0.8827014218009479,
+      "recall": 0.8380202474690663,
+      "f1": 0.8597807270628967,
+      "support": 889
+    },
+    "neutral": {
+      "precision": 0.6477987421383647,
+      "recall": 0.5158597662771286,
+      "f1": 0.5743494423791822,
+      "support": 599
+    },
+    "sad": {
+      "precision": 0.597457627118644,
+      "recall": 0.6517719568567026,
+      "f1": 0.6234340456890198,
+      "support": 649
+    },
+    "surprise": {
+      "precision": 0.765661252900232,
+      "recall": 0.8638743455497382,
+      "f1": 0.8118081180811808,
+      "support": 382
+    }
+  },
+  "confusion_matrix": [
+    [
+      308,
+      18,
+      37,
+      73,
+      22
+    ],
+    [
+      33,
+      745,
+      43,
+      34,
+      34
+    ],
+    [
+      65,
+      44,
+      309,
+      163,
+      18
+    ],
+    [
+      93,
+      27,
+      79,
+      423,
+      27
+    ],
+    [
+      18,
+      10,
+      9,
+      15,
+      330
+    ]
+  ],
+  "best_epoch": 13,
+  "epochs_run": 21,
+  "stopped_early": true,
+  "train_seconds": 57.99897643800068,
+  "parameters": 1173925,
+  "hardware": {
+    "device": "cuda",
+    "torch": "2.14.1",
+    "python": "3.12.16",
+    "platform": "Linux-6.14.0-1018-aws-x86_64-with-glibc2.39",
+    "gpu": "NVIDIA L4",
+    "cuda": "12.9",
+    "cudnn": 91002
+  },
+  "config": {
+    "arch": "small_cnn",
+    "seed": 44,
+    "recipe": {
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "max_epochs": 40,
+      "patience": 8,
+      "eval_batch_size": 512,
+      "lr": 0.001
+    },
+    "subset": null,
+    "arch_spec": {
+      "input_size": 48,
+      "in_channels": 1,
+      "mean": [
+        0.5
+      ],
+      "std": [
+        0.5
+      ],
+      "source_size": 48
+    },
+    "augmentation": {
+      "hflip_p": 0.5,
+      "max_rotation_deg": 10.0,
+      "scale_range": [
+        0.9,
+        1.1
+      ],
+      "brightness_range": [
+        0.8,
+        1.2
+      ],
+      "contrast_range": [
+        0.8,
+        1.2
+      ]
+    },
+    "label_names": [
+      "angry",
+      "happy",
+      "neutral",
+      "sad",
+      "surprise"
+    ],
+    "data_file": "fer5_48_trainval.npz",
+    "data_sha256": "a3bfef8242a9346816bda55952807ada3fb8e07b36fcdeef0b72cdb3c9aeb257",
+    "pretrained": null,
+    "source_commit": "36c99f5a125c0a7cd457418736e16c8b807adbfe",
+    "checkpoint_format": 1,
+    "class_weights": [
+      1.2057733050847457,
+      0.6476529160739687,
+      0.9442140190792202,
+      0.973487278169767,
+      1.8508130081300813
+    ],
+    "n_train": 22765,
+    "n_val": 2977
+  }
+}

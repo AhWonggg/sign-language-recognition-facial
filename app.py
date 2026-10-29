@@ -6,7 +6,9 @@ Record a sign in the browser (MediaRecorder, webcam) or upload a short video
 of a single sign -> ranked predictions for the ten signs with confidence,
 hand/face detection rates, a per-stage timing breakdown, and the status of
 the separate facial tasks (affect, question marker), which are shown as
-unavailable because no facial classifier has been validated.
+unavailable because no facial classifier has been validated. With
+SLR_FACIAL_AFFECT=1 the experimental FER-2013 affect label is shown in that
+panel instead, marked as not validated on signing (src/facial_affect.py).
 
 Routes:
     GET  /                 page
@@ -119,6 +121,16 @@ def _run_prediction(file) -> dict:
             raise UploadError(f"Prediction failed: {exc}", 500) from exc
     request_seconds = time.perf_counter() - t_request
 
+    timings = {
+        "decode_seconds": result.decode_seconds,
+        "landmark_extraction_seconds": result.extraction_seconds,
+        "model_seconds": result.inference_seconds,
+        "pipeline_seconds": result.end_to_end_seconds,
+        "request_seconds": request_seconds,  # incl. saving the upload
+    }
+    if "seconds" in result.facial_analysis["affect"]:  # experimental affect stage ran (after the sign pipeline)
+        timings["facial_affect_seconds"] = result.facial_analysis["affect"]["seconds"]
+
     return {
         "source_name": file.filename,
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -135,13 +147,7 @@ def _run_prediction(file) -> dict:
         "modalities_used": " + ".join(result.modalities_used),
         "processing_fps": result.processing_fps,
         "total_seconds": result.total_seconds,
-        "timings": {
-            "decode_seconds": result.decode_seconds,
-            "landmark_extraction_seconds": result.extraction_seconds,
-            "model_seconds": result.inference_seconds,
-            "pipeline_seconds": result.end_to_end_seconds,
-            "request_seconds": request_seconds,  # incl. saving the upload
-        },
+        "timings": timings,
         "warning": result.warning,
         "facial_analysis": result.facial_analysis,
     }

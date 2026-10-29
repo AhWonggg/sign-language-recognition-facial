@@ -118,18 +118,19 @@
       <tr><td>Landmark extraction (MediaPipe)</td><td>{{ '%.3f' % result.timings.landmark_extraction_seconds }}</td></tr>
       <tr><td>Model (Transformer)</td><td>{{ '%.3f' % result.timings.model_seconds }}</td></tr>
       <tr><th scope="row">Pipeline total</th><th>{{ '%.3f' % result.timings.pipeline_seconds }}</th></tr>
-      <tr><td>Whole request (incl. saving the upload)</td><td>{{ '%.3f' % result.timings.request_seconds }}</td></tr>
+      <tr><td>Whole request (incl. saving the upload)</td><td>{{ '%.3f' % result.timings.request_seconds }}</td></tr>{% if result.timings.facial_affect_seconds is defined %}
+      <tr><td>Facial affect - experimental, separate stage after the sign prediction</td><td>{{ '%.3f' % result.timings.facial_affect_seconds }}</td></tr>{% endif %}
     </table>
   </section>
   {% endif %}
 
-  <section class="card" aria-labelledby="facial-h">
-    <h2 id="facial-h">3. Facial analysis <span class="badge">not available</span></h2>
-    <p style="margin-top:0">Shown separately from the sign prediction. Neither facial task has a validated classifier, so no facial label is given.</p>
+  {% set facial = result.facial_analysis if result else facial_tasks %}{% set experimental = facial.affect.status == 'experimental' %}<section class="card" aria-labelledby="facial-h">
+    <h2 id="facial-h">3. Facial analysis <span class="badge">{% if experimental %}experimental{% else %}not available{% endif %}</span></h2>
+    <p style="margin-top:0">{% if experimental %}Shown separately from the sign prediction and never used by it. The facial-affect label comes from a FER-2013 model that has <strong>not been validated on signing</strong>; treat it as a demonstration, not a result. The question marker has no classifier.{% else %}Shown separately from the sign prediction. Neither facial task has a validated classifier, so no facial label is given.{% endif %}</p>
     <table>
       <tr><th scope="col">Task</th><th scope="col">Status</th><th scope="col">Reason</th></tr>
-      {% for name, task in (result.facial_analysis if result else facial_tasks).items() %}
-      <tr><td>{{ 'Facial affect' if name == 'affect' else 'Question marker' }}</td><td>{{ task.status | replace('_', ' ') }}</td><td>{{ task.reason }}</td></tr>
+      {% for name, task in facial.items() %}
+      <tr><td>{{ 'Facial affect' if name == 'affect' else 'Question marker' }}</td><td>{{ task.status | replace('_', ' ') }}{% if task.status == 'experimental' %}: {% if task.prediction %}<strong>{{ task.prediction }}</strong> (model score {{ '%.0f' % (100 * task.scores[task.prediction]) }}%; face in {{ task.frames_with_face }}/{{ task.frames_sampled }} sampled frames)<br><small>{% for label, score in task.scores.items() %}{{ label }} {{ '%.0f' % (100 * score) }}%{% if not loop.last %} · {% endif %}{% endfor %}</small>{% else %}no face found in {{ task.frames_sampled }} sampled frames{% endif %}{% endif %}</td><td>{{ task.reason }}</td></tr>
       {% endfor %}
     </table>
   </section>

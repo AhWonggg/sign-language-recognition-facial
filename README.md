@@ -22,7 +22,7 @@ NumPy, pandas, scikit-learn, SciPy, Flask.
 | Face-only failure analysis | ✅ done | `scripts/diagnose_face_only.py` |
 | CNN (frozen MobileNetV3-Small) vs Transformer: accuracy, size, training time, latency, memory | ✅ done | `scripts/train_custom10_cnn.py`, `scripts/benchmark_latency.py` |
 | Web prototype: browser recording + upload, JSON API, error handling, temp-file privacy, timing display | ✅ implemented and covered by automated tests; 🟡 real-camera and user testing pending | `app.py`, `templates/index.html` |
-| Facial affect and question-marker classifiers | ⏳ **not implemented**: no compatible labelled data; feasibility study only, and shown as "not available" in the app | `docs/facial_tasks_feasibility.md`, `src/facial_analysis.py` |
+| Facial affect and question-marker classifiers | ⏳ question marker **not implemented** (no labelled data). Affect: **experimental FER-2013 pilot** (5 classes, ResNet-18, test macro-F1 0.754 ± 0.006 on FER-2013 itself), not validated on signing, **off by default** in the app (`SLR_FACIAL_AFFECT=1`) | `docs/fer2013_results.md`, `docs/facial_tasks_feasibility.md`, `src/facial_analysis.py`, `src/facial_affect.py` |
 | Test with an additional person | ⏳ planned | `docs/participant_test_checklist.md` |
 | Repository audit: tensor integrity, train/inference parity, metric reproducibility, missing-hand robustness, CNN sensitivity, request serialization | ✅ done (23 Oct) | `docs/repository_audit.md` |
 
@@ -53,7 +53,7 @@ flowchart TD
     E --> F[Transformer encoder<br/>attention pooling → 10 logits]
     F --> G[Top-5 ranked signs + confidence]
     D --> H[Detection rates + low-detection warnings]
-    B --> I[Facial affect / question marker:<br/>status 'not available', no label]
+    B --> I[Facial affect / question marker:<br/>status 'not available', no label<br/>affect: experimental FER-2013 label only if SLR_FACIAL_AFFECT=1]
     G & H & I --> J[Result page / JSON with per-stage timings]
     J --> K[Temp dir deleted]
 ```
@@ -149,7 +149,7 @@ checkouts; archived suites may touch data.
 - Test set: 126 clips from 13 signers, almost all from ASL Citizen. Differences of 2–3 points cannot be resolved.
 - Variant mapping and exclusions were judged by a non-signer and need confirming by an ASL-fluent person.
 - Hands appear in only 43.8% of frames (rest periods). Face features mostly encode signer identity.
-- Facial affect and question marking: no labelled data. See `docs/facial_tasks_feasibility.md` for possible next steps (licensed FER dataset for affect; ASLLRP annotations for questions).
+- Facial affect and question marking: no labelled signer data. The FER-2013 affect pilot (`docs/fer2013_results.md`) is evaluated on FER-2013 only (non-signers); on signer clips its output has no ground truth. See `docs/facial_tasks_feasibility.md` for the question task (ASLLRP annotations).
 - The prototype is record-then-predict (~1.3 s per clip), not continuous real-time. It has not yet been tried with a real browser camera or by another person.
 - MediaPipe per-frame inference dominates latency. Landmarker start-up is only ~20–90 ms per request, and trackers are deliberately not reused across clips (VIDEO-mode state would leak between uploads). Not running FaceLandmarker for a hand-only model (`SLR_REPORT_FACE=0`) saves ~0.55 s per clip.
 - Removing 75% of hand detections drops hand-only accuracy to 56.7%. Hand + face and hand + pose degrade less (see report §5.4).

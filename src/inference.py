@@ -21,8 +21,10 @@ are counted; they are never interpolated.
 
 A reported face detection means MediaPipe located a face mesh. This module
 does not classify facial expressions; every result carries the status of
-the separate facial tasks from src/facial_analysis.py (currently: not
-available, no validated classifier).
+the separate facial tasks from src/facial_analysis.py (not available, no
+validated classifier). Only if the experimental FER-2013 affect stage is
+switched on (config.FACIAL_AFFECT_ENABLED) does src/facial_affect.py run
+after the sign prediction and fill in the affect entry.
 """
 
 from __future__ import annotations
@@ -127,6 +129,7 @@ class SignPredictor:
         device: str | None = None,
         profile: str | None = None,
         report_face_detection: bool | None = None,
+        facial_affect: bool | None = None,
     ) -> None:
         self.profile = profile or config.INFERENCE_PROFILE
         if self.profile not in PROFILES:
@@ -143,6 +146,22 @@ class SignPredictor:
             report_face_detection = config.INFERENCE_REPORT_FACE_DETECTION
         self.run_face = "face" in self.modalities or report_face_detection
         self.model.to(self.device).eval()
+
+        # Experimental facial affect (src/facial_affect.py): a separate stage
+        # that runs after the sign prediction and never feeds it. A load
+        # failure is reported in the affect entry, not raised - the sign
+        # model still works.
+        if facial_affect is None:
+            facial_affect = config.FACIAL_AFFECT_ENABLED
+        self.affect_predictor = None
+        self.affect_error: str | None = None
+        if facial_affect:
+            from src.facial_affect import AffectPredictor
+
+            try:
+                self.affect_predictor = AffectPredictor()
+            except Exception as exc:
+                self.affect_error = f"Facial affect is switched on but its model could not be loaded: {exc}"
 
     # --- loading ----------------------------------------------------------
 
@@ -365,7 +384,7 @@ class SignPredictor:
             )
 
         total = t2 - t0
-        return InferenceResult(
+        result = InferenceResult(
             predictions=predictions,
             num_frames=num_frames,
             hand_detected_frames=hand_frames,
@@ -380,6 +399,16 @@ class SignPredictor:
             both_detected_frames=int((hand_flags & face_flags).sum()) if face_flags is not None else None,
             modalities_used=tuple(sorted(self.modalities)),
         )
+        # After the sign result is final; timed separately (not in total_seconds).
+        if self.affect_predictor is not None:
+            try:
+                affect = self.affect_predictor.predict(frames_bgr)
+            except Exception as exc:
+                affect = facial_analysis.affect_unavailable_output(f"Facial affect failed for this clip: {exc}")
+            result.facial_analysis = facial_analysis.facial_outputs(affect=affect)
+        elif self.affect_error is not None:
+            result.facial_analysis = facial_analysis.facial_outputs(affect=facial_analysis.affect_unavailable_output(self.affect_error))
+        return result
 
     def predict_video(self, video_path: Path, top_k: int = 5, max_frames: int | None = None) -> InferenceResult:
         """Raises VideoInputError when the file cannot be decoded, has no

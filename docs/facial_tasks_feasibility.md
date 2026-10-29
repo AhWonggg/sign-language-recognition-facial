@@ -7,6 +7,12 @@ available time"). No facial classifier has been trained, so the prototype shows
 both facial tasks as *not available*. That status is set in
 `src/facial_analysis.py`.
 
+**Update 2026-10-29:** an affect-only pilot on FER-2013 was then run as the
+stretch goal named in §6 (`docs/fer2013_results.md`). It reports its
+classifier on FER-2013's own test set only. In the prototype it is off by
+default and, when switched on, labelled *experimental, not validated on
+signing*. The question-marker task is unchanged: not implemented.
+
 ## 1. Two tasks, not one
 
 The project breakdown lists six facial categories: happy, angry, sad,
@@ -109,6 +115,12 @@ take priority (RQ1, RQ2).
   prediction. Tests: `tests/test_app.py`.
 - **Not implemented:** any facial classifier. No labels were invented, and no
   ground truth was inferred from facial landmarks.
+- **Done afterwards (2026-10-29):** step (1) below, as a FER-2013 pilot
+  (`docs/fer2013_results.md`). Pixels rather than landmarks were used (§5 step
+  2 suggested landmarks), because FER-2013 is 48×48 greyscale. MediaPipe still
+  finds a face mesh in 91% of a 500-image sample, so a landmark variant stays
+  possible. The pilot does not change the conclusion of §3: there is still no
+  signer-domain evaluation.
 - **Next steps (future work):** (1) ask the supervisor whether an affect-only
   pilot on a licensed FER dataset is wanted as a stretch goal; (2) request
   ASLLRP access for the question task; (3) if self-recording is ever

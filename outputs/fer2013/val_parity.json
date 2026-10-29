@@ -1,0 +1,78 @@
+{
+  "tolerance": "macro-F1 diff < 0.002 and agreement > 99.5%",
+  "all_within_tolerance": true,
+  "runs": [
+    {
+      "arch": "small_cnn",
+      "seed": 42,
+      "gpu_val_macro_f1": 0.7259002738294218,
+      "cpu_val_macro_f1": 0.7253917212716771,
+      "macro_f1_abs_diff": 0.0005085525577447347,
+      "prediction_agreement": 0.9996640913671482,
+      "max_abs_prob_diff": 0.001957347885131855,
+      "gpu": "NVIDIA L4",
+      "gpu_torch": "2.14.1",
+      "cpu_torch": "2.13.0+cpu"
+    },
+    {
+      "arch": "small_cnn",
+      "seed": 43,
+      "gpu_val_macro_f1": 0.7338405214169358,
+      "cpu_val_macro_f1": 0.7338405214169358,
+      "macro_f1_abs_diff": 0.0,
+      "prediction_agreement": 1.0,
+      "max_abs_prob_diff": 0.0013065201091766454,
+      "gpu": "NVIDIA L4",
+      "gpu_torch": "2.14.1",
+      "cpu_torch": "2.13.0+cpu"
+    },
+    {
+      "arch": "small_cnn",
+      "seed": 44,
+      "gpu_val_macro_f1": 0.7002334410014303,
+      "cpu_val_macro_f1": 0.7002334410014303,
+      "macro_f1_abs_diff": 0.0,
+      "prediction_agreement": 1.0,
+      "max_abs_prob_diff": 0.000611365840911815,
+      "gpu": "NVIDIA L4",
+      "gpu_torch": "2.14.1",
+      "cpu_torch": "2.13.0+cpu"
+    },
+    {
+      "arch": "resnet18",
+      "seed": 42,
+      "gpu_val_macro_f1": 0.7454837690054263,
+      "cpu_val_macro_f1": 0.7451561888410206,
+      "macro_f1_abs_diff": 0.00032758016440570525,
+      "prediction_agreement": 0.9996640913671482,
+      "max_abs_prob_diff": 0.003491790031433073,
+      "gpu": "NVIDIA L4",
+      "gpu_torch": "2.14.1",
+      "cpu_torch": "2.13.0+cpu"
+    },
+    {
+      "arch": "resnet18",
+      "seed": 43,
+      "gpu_val_macro_f1": 0.7468073700433737,
+      "cpu_val_macro_f1": 0.746423890513788,
+      "macro_f1_abs_diff": 0.0003834795295857285,
+      "prediction_agreement": 0.9989922741014444,
+      "max_abs_prob_diff": 0.004365255249023425,
+      "gpu": "NVIDIA L4",
+      "gpu_torch": "2.14.1",
+      "cpu_torch": "2.13.0+cpu"
+    },
+    {
+      "arch": "resnet18",
+      "seed": 44,
+      "gpu_val_macro_f1": 0.7481359250332992,
+      "cpu_val_macro_f1": 0.7481359250332992,
+      "macro_f1_abs_diff": 0.0,
+      "prediction_agreement": 1.0,
+      "max_abs_prob_diff": 0.0037894070644378663,
+      "gpu": "NVIDIA L4",
+      "gpu_torch": "2.14.1",
+      "cpu_torch": "2.13.0+cpu"
+    }
+  ]
+}

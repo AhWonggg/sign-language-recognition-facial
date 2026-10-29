@@ -20,7 +20,7 @@ re-generated. Nothing is estimated or filled in by hand.
 | RQ2: ImageNet CNN vs landmark Transformer | The landmark Transformer is **much more accurate**: 87.8% ± 1.1 vs 20.8% ± 6.4 (difference −67 points, CI [−74, −59]). The frozen CNN is **5.4× faster** end to end (234 ms vs 1,267 ms per clip) because MediaPipe hand tracking dominates the Transformer's latency. | §7 |
 | RQ3: is the prototype fast enough for practical use? | Record-then-predict: about 1.3 s per clip for the hand-only model and 1.8 s as the app currently runs it (face detection is also run, for reporting). Continuous real-time interpretation is not implemented. | §8 |
 | Robustness to missing hands | Removing 25% of hand detections barely matters (hand-only 87.8% → 87.1%). At 75% removed, hand-only falls to 56.7%, while face+hand (83.2%) and hand+pose (73.5%) degrade less. Face and pose information buys robustness to missing hands that clean accuracy does not show. Simulated, random drops only. | §5.4 |
-| Facial affect / question marker | **Not implemented, by decision:** no compatible labelled data. The two tasks are kept separate. The prototype shows them as "not available". | `docs/facial_tasks_feasibility.md` |
+| Facial affect / question marker | Question marker **not implemented** (no labelled data). Affect: **experimental FER-2013 pilot added 29 Oct** (test macro-F1 0.754 ± 0.006 on FER-2013, not validated on signing); off by default in the prototype, which otherwise shows both tasks as "not available". | `docs/fer2013_results.md`, `docs/facial_tasks_feasibility.md` |
 
 ---
 
@@ -389,7 +389,9 @@ supervisor notes).
 (MediaRecorder, WebM) or upload → validate (extension, non-empty, ≤ 100 MB,
 ≤ 450 frames) → decode (OpenCV) → MediaPipe → pad + mask → Transformer → top-5
 ranked signs. The page then shows the hand/face detection rates, a
-per-stage timing table, and the facial-task panel ("not available"). JSON
+per-stage timing table, and the facial-task panel ("not available"; with
+`SLR_FACIAL_AFFECT=1`, an experimental FER-2013 affect label, see
+`docs/fer2013_results.md`). JSON
 API: `POST /api/predict`, `GET /api/health`.
 
 | Criterion | Status | Evidence |
@@ -439,7 +441,7 @@ API: `POST /api/predict`, `GET /api/health`.
 | Face-only failure analysis | ✅ |
 | CNN vs Transformer: accuracy, size, training time, latency, throughput, memory | ✅ |
 | Prototype: recording, JSON API, error handling, temp-file privacy, timing display | ✅ implemented and tested (automated) |
-| Facial affect / question-marker classifiers | ⏳ not implemented (no labelled data, see feasibility doc) |
+| Facial affect / question-marker classifiers | ⏳ question marker not implemented; affect: experimental FER-2013 pilot, not validated on signing (`docs/fer2013_results.md`) |
 | Test with another person | ⏳ planned (checklist ready; ethics question to the supervisor) |
 | Real-camera browser test, accessibility check with a screen reader | ⏳ planned |
 | Fine-tuned / hand-cropped CNN (needs GPU) | ⏳ optional |

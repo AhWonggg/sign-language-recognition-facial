@@ -13,13 +13,22 @@ label. Nothing in this module infers an expression from landmarks.
 
 To enable a task later, a trained model must be registered here together
 with the path of its evaluation report; `validated` is never set by code.
+
+Affect has one such model: the FER-2013 pilot (EXPERIMENTAL_AFFECT,
+src/facial_affect.py, docs/fer2013_results.md). It is off by default
+(config.FACIAL_AFFECT_ENABLED); only when it is switched on does a result's
+affect entry become `status: experimental` with a label and scores, still
+`validated: False` because it has never been evaluated on signers.
 """
 
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
+from src import fer_labels
+
 FEASIBILITY_DOC = "docs/facial_tasks_feasibility.md"
+FER2013_REPORT = "docs/fer2013_results.md"
 
 
 @dataclass(frozen=True)
@@ -61,7 +70,49 @@ FACIAL_TASKS: dict[str, FacialTaskStatus] = {
 }
 
 
-def facial_outputs() -> dict[str, dict]:
-    """What a prediction response reports for the facial tasks. With no
-    validated model this is status only - never a label or a score."""
-    return {name: {"status": "not_available", **status.to_json(), "prediction": None} for name, status in FACIAL_TASKS.items()}
+EXPERIMENTAL_AFFECT = FacialTaskStatus(
+    task="affect",
+    label_set=fer_labels.AFFECT_LABELS,
+    available=True,
+    validated=False,
+    reason=(
+        "Experimental: trained on FER-2013 (posed/web photos of non-signers, 5 of its 7 classes) and never "
+        "evaluated on signing. ASL grammar moves the face too - a yes/no-question brow raise can read as "
+        "'surprise' and a wh-question brow furrow as 'angry'. Not used by the sign prediction. "
+        f"See {FER2013_REPORT}."
+    ),
+    evaluation_report=FER2013_REPORT,
+)
+
+
+def facial_outputs(affect: dict | None = None) -> dict[str, dict]:
+    """What a prediction response reports for the facial tasks. Without an
+    `affect` entry (the default: the experimental stage is off) this is
+    status only - never a label or a score."""
+    outputs = {name: {"status": "not_available", **status.to_json(), "prediction": None} for name, status in FACIAL_TASKS.items()}
+    if affect is not None:
+        outputs["affect"] = affect
+    return outputs
+
+
+def experimental_affect_output(
+    scores: dict[str, float] | None, frames_sampled: int, frames_with_face: int, model_name: str, seconds: float
+) -> dict:
+    """The affect entry when the experimental stage ran on a clip. `scores`
+    None = no face found in any sampled frame, so no label."""
+    prediction = max(scores, key=scores.get) if scores else None
+    return {
+        "status": "experimental",
+        **EXPERIMENTAL_AFFECT.to_json(),
+        "prediction": prediction,
+        "scores": scores,
+        "frames_sampled": frames_sampled,
+        "frames_with_face": frames_with_face,
+        "model": model_name,
+        "seconds": seconds,
+    }
+
+
+def affect_unavailable_output(reason: str) -> dict:
+    """The affect entry when the stage is switched on but could not run."""
+    return {"status": "not_available", **FACIAL_TASKS["affect"].to_json(), "reason": reason, "prediction": None}

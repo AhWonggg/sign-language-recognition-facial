@@ -36,7 +36,8 @@ def test_label_mapping_keeps_five_classes_and_excludes_fear_disgust() -> None:
 
 
 def test_facial_affect_status_is_still_unavailable() -> None:
-    """Until F5 registers the trained model, the app keeps reporting no affect."""
+    """The registered default stays 'unavailable': the experimental FER-2013
+    entry replaces it only per result, when SLR_FACIAL_AFFECT=1."""
     assert facial_analysis.FACIAL_TASKS["affect"].available is False
     assert facial_analysis.FACIAL_TASKS["affect"].validated is False
 
@@ -178,3 +179,59 @@ def test_interrupted_run_resumes_to_the_same_result(tmp_path: Path, monkeypatch:
 
     # A finished run is skipped, not retrained.
     assert train.main([*common, "--output-root", str(tmp_path / "b")])[0]["macro_f1"] == resumed["macro_f1"]
+
+
+# --- F5: experimental affect stage ------------------------------------------------
+
+
+def test_facial_outputs_default_is_unchanged_and_affect_entry_replaces_only_affect() -> None:
+    default = facial_analysis.facial_outputs()
+    assert default["affect"]["status"] == "not_available" and default["affect"]["prediction"] is None
+    entry = facial_analysis.experimental_affect_output({"angry": 0.7, "happy": 0.1, "neutral": 0.1, "sad": 0.05, "surprise": 0.05}, 16, 12, "m", 0.1)
+    out = facial_analysis.facial_outputs(affect=entry)
+    assert out["question"] == default["question"]
+    assert out["affect"]["prediction"] == "angry" and out["affect"]["status"] == "experimental"
+    assert out["affect"]["validated"] is False and out["affect"]["evaluation_report"] == "docs/fer2013_results.md"
+    assert tuple(out["affect"]["label_set"]) == fer_labels.AFFECT_LABELS
+    assert facial_analysis.experimental_affect_output(None, 16, 0, "m", 0.1)["prediction"] is None
+    assert facial_analysis.affect_unavailable_output("why")["reason"] == "why"
+
+
+def test_crop_face_gives_a_48px_square_even_at_the_frame_edge() -> None:
+    from src import facial_affect
+
+    frame = np.random.default_rng(0).integers(0, 256, (240, 320, 3), dtype=np.uint8)
+    centre = np.array([[0.4, 0.3], [0.6, 0.3], [0.5, 0.6]], dtype=np.float32)
+    assert facial_affect.crop_face(frame, centre).shape == (48, 48)
+    edge = np.array([[0.0, 0.0], [0.15, 0.0], [0.05, 0.2]], dtype=np.float32)  # box partly outside the frame
+    crop = facial_affect.crop_face(frame, edge)
+    assert crop.shape == (48, 48) and crop.dtype == np.uint8
+    with pytest.raises(ValueError):
+        facial_affect.crop_face(frame, np.array([[0.5, 0.5], [0.5, 0.5]], dtype=np.float32))
+
+
+def test_affect_predictor_reports_a_missing_selection(tmp_path: Path) -> None:
+    from src import facial_affect
+
+    with pytest.raises(facial_affect.AffectLoadError, match="select"):
+        facial_affect.AffectPredictor(selection_path=tmp_path / "selection.json")
+
+
+def _selected_checkpoint_present() -> bool:
+    from src import config
+
+    path = config.FACIAL_AFFECT_SELECTION_PATH
+    return path.exists() and (config.PROJECT_ROOT / json.loads(path.read_text(encoding="utf-8"))["selected_checkpoint"]).exists()
+
+
+@pytest.mark.skipif(not _selected_checkpoint_present(), reason="selected FER-2013 checkpoint not unpacked (git-ignored)")
+def test_affect_predictor_without_a_face_returns_no_label() -> None:
+    from src import facial_affect
+
+    predictor = facial_affect.AffectPredictor()
+    try:
+        out = predictor.predict([np.zeros((120, 160, 3), dtype=np.uint8)] * 5)
+    finally:
+        predictor.close()
+    assert out["status"] == "experimental" and out["prediction"] is None
+    assert out["frames_sampled"] == 5 and out["frames_with_face"] == 0

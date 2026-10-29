@@ -342,3 +342,14 @@ FER2013_MANIFEST_PATH = FER2013_OUTPUT_DIR / "manifest.csv"
 FER2013_DATA_DIR = FER2013_OUTPUT_DIR / "data"
 FER2013_UPLOAD_DIR = FER2013_OUTPUT_DIR / "upload"
 FER2013_RUNS_DIR = FER2013_OUTPUT_DIR / "runs"
+# Experimental facial-affect stage in the app (decision D7 = A): off by
+# default. SLR_FACIAL_AFFECT=1 loads the checkpoint named in selection.json
+# (scripts/evaluate_fer2013.py select) and runs src/facial_affect.py after
+# the sign prediction, which it never changes. Not validated on signers.
+FACIAL_AFFECT_ENABLED = _os.environ.get("SLR_FACIAL_AFFECT", "0") == "1"
+FACIAL_AFFECT_SELECTION_PATH = FER2013_OUTPUT_DIR / "selection.json"
+FACIAL_AFFECT_MAX_FRAMES = 16  # frames sampled uniformly per clip
+# Square crop side = this x the larger side of the face-mesh bounding box.
+# Fixed by eye to resemble FER-2013 framing (brow to chin); not tuned - there
+# is no labelled signer data to tune it on.
+FACIAL_AFFECT_CROP_MARGIN = 1.2
