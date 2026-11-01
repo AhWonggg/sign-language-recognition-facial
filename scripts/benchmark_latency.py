@@ -10,6 +10,9 @@ shared between them):
     face_hand       hand + face joint Transformer
     face_hand_pose  hand + face + pose joint Transformer
     cnn             frozen MobileNetV3-Small + Transformer head (seed 42 run)
+    cnn_finetuned   fine-tuned MobileNetV3-Small + head (seed 42 run; same
+                    architecture as cnn, so only the weights differ). Part of
+                    the default set once its checkpoint exists.
 
 Per clip: video decode, feature extraction (MediaPipe landmarks, or frame
 preprocessing + CNN backbone), model forward, total. The first --warmup
@@ -52,7 +55,8 @@ LANDMARK_RUNS = {
     "face_hand": ("face_hand_joint_transformer", True),
     "face_hand_pose": ("face_hand_pose_joint_transformer", True),
 }
-PIPELINES = (*LANDMARK_RUNS, "cnn")
+PIPELINES = (*LANDMARK_RUNS, "cnn", "cnn_finetuned")
+FINETUNED_CNN_RUN = config.CUSTOM10_MODELS_OUTPUT_DIR / "cnn" / "mobilenet_v3_small_finetuned" / "seed42"
 
 
 def _memory_mb() -> dict:
@@ -104,6 +108,15 @@ def measure(pipeline: str, video_ids: list[str], warmup: int) -> dict:
         )
         model = predictor.model
         detectors = sorted(predictor.modalities | ({"face"} if predictor.run_face else set()))
+    elif pipeline == "cnn_finetuned":
+        from src.models import cnn_baseline, model_factory
+        from src.vocabulary import ID_TO_LABEL
+
+        ckpt = FINETUNED_CNN_RUN / "checkpoint.pt"
+        if not ckpt.exists():
+            raise SystemExit(f"{ckpt} missing - run scripts/evaluate_custom10_cnn_finetune.py first.")
+        model = cnn_baseline.load_finetuned_classifier(ckpt, len(ID_TO_LABEL), model_factory.DEFAULT_HPARAMS)
+        detectors = ["none (pixels)"]
     else:
         from src.models import cnn_baseline, model_factory
         from src.vocabulary import ID_TO_LABEL
@@ -146,7 +159,7 @@ def measure(pipeline: str, video_ids: list[str], warmup: int) -> dict:
 
     clips = pd.DataFrame(rows)
     params = sum(p.numel() for p in model.parameters())
-    trainable = params if pipeline in LANDMARK_RUNS else sum(p.numel() for p in model.head.parameters())
+    trainable = sum(p.numel() for p in model.head.parameters()) if pipeline == "cnn" else params
 
     def stat(col: str) -> dict:
         v = clips[col].to_numpy()
@@ -205,7 +218,8 @@ def write_summary(results: list[dict]) -> None:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # report tables use ±, −, ≤
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--pipelines", nargs="+", choices=PIPELINES, default=list(PIPELINES))
+    default = [p for p in PIPELINES if p != "cnn_finetuned" or (FINETUNED_CNN_RUN / "checkpoint.pt").exists()]
+    parser.add_argument("--pipelines", nargs="+", choices=PIPELINES, default=default)
     parser.add_argument("--clips", type=int, default=30)
     parser.add_argument("--warmup", type=int, default=2)
     parser.add_argument("--_child", choices=PIPELINES, help=argparse.SUPPRESS)

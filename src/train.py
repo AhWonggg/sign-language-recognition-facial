@@ -67,10 +67,42 @@ def compute_class_weights(labels: list[int] | np.ndarray, num_classes: int) -> t
 
 
 def set_seed(seed: int = 42) -> None:
+    """Seeds every RNG and pins the GPU numerics: deterministic cuDNN kernels
+    and no TF32 (cuDNN enables TF32 convolutions by default on Ampere/Ada
+    GPUs such as the L4), so GPU runs compute in true fp32 like CPU runs and
+    CPU inference. None of these flags changes anything on CPU."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.matmul.allow_tf32 = False
+
+
+def hardware_info(device: torch.device) -> dict:
+    """What a run's training_time_seconds was measured on."""
+    import os
+    import platform
+
+    info = {
+        "device": str(device),
+        "torch": torch.__version__,
+        "torch_threads": torch.get_num_threads(),
+        "cpu": platform.processor() or platform.machine(),
+        "cpu_count": os.cpu_count(),
+        "platform": platform.platform(),
+    }
+    if device.type == "cuda":
+        info |= {
+            "gpu": torch.cuda.get_device_name(device),
+            "cuda": torch.version.cuda,
+            "cudnn": torch.backends.cudnn.version(),
+            "cudnn_allow_tf32": torch.backends.cudnn.allow_tf32,
+            "matmul_allow_tf32": torch.backends.cuda.matmul.allow_tf32,
+        }
+    return info
 
 
 def get_device() -> torch.device:
@@ -189,13 +221,22 @@ def evaluate(
         all_preds.append(logits.argmax(dim=1).cpu().numpy())
         all_labels.append(labels.cpu().numpy())
 
-    y_true = np.concatenate(all_labels)
-    y_pred = np.concatenate(all_preds)
-    y_probs = np.concatenate(all_probs)
+    return metrics_from_probs(
+        np.concatenate(all_labels), np.concatenate(all_probs), total_loss / n_samples, num_classes, np.concatenate(all_preds)
+    )
+
+
+def metrics_from_probs(
+    y_true: np.ndarray, y_probs: np.ndarray, loss: float, num_classes: int, y_pred: np.ndarray | None = None
+) -> EpochMetrics:
+    """The metric set every run reports, from true labels and (n, C) class
+    probabilities; the prediction defaults to the probability argmax."""
+    if y_pred is None:
+        y_pred = y_probs.argmax(axis=1)
     labels_range = list(range(num_classes))
 
     return EpochMetrics(
-        loss=total_loss / n_samples,
+        loss=loss,
         accuracy=accuracy_score(y_true, y_pred),
         top5_accuracy=top_k_accuracy_score(y_true, y_probs, k=5, labels=labels_range),
         macro_f1=f1_score(y_true, y_pred, labels=labels_range, average="macro", zero_division=0),

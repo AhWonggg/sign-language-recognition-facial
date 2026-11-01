@@ -283,6 +283,16 @@ outputs/models/custom10/cnn/**/checkpoint.pt
 outputs/models/custom10/sensitivity/**/checkpoint.pt
 # Cached per-frame CNN embeddings are derived from the (non-redistributable) videos
 outputs/custom10/cnn_embeddings/
+# Fine-tuned CNN comparison (2026-10/11): decoded frames and the GPU upload bundle
+# are copies of the videos; checkpoints are reproducible. Metrics, histories and
+# predictions stay tracked.
+outputs/custom10/cnn_finetune/data/
+outputs/custom10/cnn_finetune/upload/
+outputs/custom10/cnn_finetune/smoke/
+outputs/custom10/cnn_finetune/**/*.pt
+outputs/models/custom10/grid/**/checkpoint.pt
+outputs/models/custom10/grid/logs/
+outputs/models/custom10/device_runs/**/checkpoint.pt
 
 # OS junk files
 Thumbs.db
