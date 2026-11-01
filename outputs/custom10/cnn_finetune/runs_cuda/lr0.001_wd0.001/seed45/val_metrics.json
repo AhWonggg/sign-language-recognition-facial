@@ -1,0 +1,220 @@
+{
+  "config_name": "lr0.001_wd0.001",
+  "seed": 45,
+  "split": "val",
+  "loss": 1.441256450570148,
+  "accuracy": 0.5869565217391305,
+  "top5_accuracy": 0.9347826086956522,
+  "macro_precision": 0.6803679653679654,
+  "macro_recall": 0.6111904761904763,
+  "macro_f1": 0.5898809523809524,
+  "per_class_f1": [
+    0.4,
+    0.5,
+    0.8333333333333333,
+    0.5,
+    0.6666666666666665,
+    0.8571428571428571,
+    0.37499999999999994,
+    0.6666666666666666,
+    0.5,
+    0.6
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      3,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      3,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      3
+    ]
+  ],
+  "best_epoch": 32,
+  "epochs_run": 47,
+  "stopped_early": true,
+  "training_time_seconds": 254.2293125690012,
+  "training_time_note": "sum of per-epoch train + validation seconds; checkpoint writes excluded",
+  "params": 1179531,
+  "hardware": {
+    "device": "cuda",
+    "torch": "2.14.1",
+    "python": "3.12.16",
+    "platform": "Linux-6.14.0-1018-aws-x86_64-with-glibc2.39",
+    "torch_threads": 2,
+    "cpu_count": 4,
+    "cpus_usable": 4,
+    "gpu": "NVIDIA L4",
+    "cuda": "12.9",
+    "cudnn": 91002,
+    "cudnn_allow_tf32": false,
+    "matmul_allow_tf32": false
+  },
+  "config": {
+    "variant": "mobilenet_v3_small_finetuned",
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "seed": 45,
+    "backbone_lr": 0.0001,
+    "batch_size": 16,
+    "micro_batch": 16,
+    "max_epochs": 100,
+    "patience": 15,
+    "early_stopping": true,
+    "label_smoothing": 0.1,
+    "hparams": {
+      "d_model": 96,
+      "nhead": 4,
+      "num_layers": 2,
+      "dropout": 0.4
+    },
+    "num_frames": 32,
+    "augmentation": {
+      "crop_scale": [
+        0.9,
+        1.0
+      ],
+      "brightness": [
+        0.9,
+        1.1
+      ],
+      "contrast": [
+        0.9,
+        1.1
+      ],
+      "time_mask_prob": 0.3,
+      "time_mask_max_frames": 2,
+      "clip_consistent": true,
+      "horizontal_flip": false
+    },
+    "subset": null,
+    "data_file": "frames_trainval.npy",
+    "data_sha256": "dab42d6f638b729b49776db5ccd5a350858122a9c12300d956196d15c00c4e3b",
+    "label_names": [
+      "sorry",
+      "what",
+      "really",
+      "ok",
+      "fine",
+      "wow",
+      "no",
+      "stop",
+      "come",
+      "go"
+    ],
+    "source_commit": "7e7134f881df53f661ed6829a0fb09492fe4f635",
+    "checkpoint_format": 1
+  }
+}

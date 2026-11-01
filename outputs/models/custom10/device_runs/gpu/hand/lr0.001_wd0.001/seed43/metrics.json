@@ -1,0 +1,138 @@
+{
+  "model": "custom10_hand",
+  "run_name": "hand/lr0.001_wd0.001/seed43",
+  "mode": "hand",
+  "params": 219691,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 69,
+  "epochs_run": 84,
+  "training_time_seconds": 27.544896125793457,
+  "hardware": {
+    "device": "cuda",
+    "torch": "2.14.1",
+    "torch_threads": 2,
+    "cpu": "x86_64",
+    "cpu_count": 4,
+    "platform": "Linux-6.14.0-1018-aws-x86_64-with-glibc2.39",
+    "gpu": "NVIDIA L4",
+    "cuda": "12.9",
+    "cudnn": 91002,
+    "cudnn_allow_tf32": false,
+    "matmul_allow_tf32": false
+  },
+  "args": {
+    "mode": "hand",
+    "run_name": "hand/lr0.001_wd0.001/seed43",
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4,
+    "patience": 15,
+    "seed": 43,
+    "class_weighted": true,
+    "label_smoothing": 0.1,
+    "augment": true,
+    "output_dir": "/home/user/23020621/custom10_work/bundle/outputs/models/custom10/device_runs/gpu/hand/lr0.001_wd0.001/seed43",
+    "device": "cuda",
+    "skip_test": true,
+    "score_only": false
+  },
+  "train": {
+    "loss": 0.05730510043936807,
+    "accuracy": 1.0,
+    "top5_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0
+  },
+  "val": {
+    "loss": 0.18602039826952893,
+    "accuracy": 0.9565217391304348,
+    "top5_accuracy": 1.0,
+    "macro_f1": 0.9464646464646466,
+    "macro_precision": 0.95,
+    "macro_recall": 0.9466666666666667
+  },
+  "scored": {
+    "device": "cpu",
+    "note": "test evaluated with --score-only after selection on validation"
+  },
+  "test": {
+    "loss": 0.40031646138855387,
+    "accuracy": 0.873015873015873,
+    "top5_accuracy": 0.9920634920634921,
+    "macro_f1": 0.8717955431508063,
+    "macro_precision": 0.8805864968364968,
+    "macro_recall": 0.8749937562437562
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 0.8181818181818182,
+      "recall": 0.6428571428571429,
+      "f1-score": 0.72,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 1.0,
+      "recall": 0.8461538461538461,
+      "f1-score": 0.9166666666666666,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1-score": 0.9090909090909091,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 0.9375,
+      "recall": 0.9375,
+      "f1-score": 0.9375,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.7333333333333333,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.8148148148148148,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 1.0,
+      "recall": 0.7272727272727273,
+      "f1-score": 0.8421052631578947,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.7692307692307693,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.7857142857142857,
+      "recall": 0.8461538461538461,
+      "f1-score": 0.8148148148148148,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 0.9285714285714286,
+      "recall": 1.0,
+      "f1-score": 0.9629629629629629,
+      "support": 13.0
+    }
+  }
+}

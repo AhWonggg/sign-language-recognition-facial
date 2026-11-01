@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA L4",
+  "cnn_epochs": 10,
+  "cnn_epoch1_seconds": 7.83,
+  "cnn_epoch_seconds_median_2_10": 5.29,
+  "cnn_train_seconds_median": 4.98,
+  "cnn_val_seconds_median": 0.32,
+  "cnn_gpu_util_mean": 98.5,
+  "cnn_gpu_mem_peak_gb": 8.96,
+  "cnn_val_loss_by_epoch": [
+    2.313,
+    2.323,
+    2.304,
+    2.309,
+    2.313,
+    2.305,
+    2.306,
+    2.337,
+    2.337,
+    2.333
+  ],
+  "cnn_checkpoint_mb": 4.9,
+  "transformer_seconds": 17.1,
+  "transformer_epochs": 50,
+  "transformer_val_accuracy": 1.0,
+  "disk_gb": {
+    "work_total": 1.391,
+    "bundle": 1.361,
+    "zip": 0.791
+  },
+  "disk_free_gb": 5.6,
+  "timing_cell_minutes": 0.1
+}

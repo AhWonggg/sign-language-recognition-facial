@@ -1,0 +1,185 @@
+{
+  "model": "custom10_cnn_mobilenet_v3_small_finetuned",
+  "run_name": "cnn/mobilenet_v3_small_finetuned/seed45",
+  "mode": "cnn_pixels_finetuned",
+  "params": 1179531,
+  "trainable_params": 1179531,
+  "num_frames": 32,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 56,
+  "epochs_run": 71,
+  "training_time_seconds": 384.30771495199997,
+  "training_time_note": "sum of per-epoch train + validation seconds; checkpoint writes excluded",
+  "hardware": {
+    "device": "cuda",
+    "torch": "2.14.1",
+    "python": "3.12.16",
+    "platform": "Linux-6.14.0-1018-aws-x86_64-with-glibc2.39",
+    "torch_threads": 2,
+    "cpu_count": 4,
+    "cpus_usable": 4,
+    "gpu": "NVIDIA L4",
+    "cuda": "12.9",
+    "cudnn": 91002,
+    "cudnn_allow_tf32": false,
+    "matmul_allow_tf32": false
+  },
+  "train": {
+    "loss": 0.09294606794369337,
+    "accuracy": 0.9945945945945946,
+    "top5_accuracy": 1.0,
+    "macro_f1": 0.9942100909842846,
+    "macro_precision": 0.9949999999999999,
+    "macro_recall": 0.99375
+  },
+  "val": {
+    "loss": 1.2328165935085298,
+    "accuracy": 0.6521739130434783,
+    "top5_accuracy": 0.8913043478260869,
+    "macro_f1": 0.6484432234432234,
+    "macro_precision": 0.6911111111111111,
+    "macro_recall": 0.6604761904761905
+  },
+  "test": {
+    "loss": 1.7747689793760018,
+    "accuracy": 0.40476190476190477,
+    "top5_accuracy": 0.8809523809523809,
+    "macro_f1": 0.3980266267337206,
+    "macro_precision": 0.44783333333333336,
+    "macro_recall": 0.41715076590076594
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 0.23809523809523808,
+      "recall": 0.4166666666666667,
+      "f1-score": 0.30303030303030304,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 0.5,
+      "recall": 0.35714285714285715,
+      "f1-score": 0.4166666666666667,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 0.625,
+      "recall": 0.38461538461538464,
+      "f1-score": 0.47619047619047616,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 0.28,
+      "recall": 0.7,
+      "f1-score": 0.4,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 0.7142857142857143,
+      "recall": 0.3125,
+      "f1-score": 0.43478260869565216,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1-score": 0.5714285714285714,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 0.24,
+      "recall": 0.5454545454545454,
+      "f1-score": 0.3333333333333333,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.7142857142857143,
+      "recall": 0.4166666666666667,
+      "f1-score": 0.5263157894736842,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 0.5,
+      "recall": 0.5384615384615384,
+      "f1-score": 0.5185185185185185,
+      "support": 13.0
+    }
+  },
+  "selected_config": "lr0.0003_wd0.001",
+  "config": {
+    "variant": "mobilenet_v3_small_finetuned",
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "seed": 45,
+    "backbone_lr": 2.9999999999999997e-05,
+    "batch_size": 16,
+    "micro_batch": 16,
+    "max_epochs": 100,
+    "patience": 15,
+    "early_stopping": true,
+    "label_smoothing": 0.1,
+    "hparams": {
+      "d_model": 96,
+      "nhead": 4,
+      "num_layers": 2,
+      "dropout": 0.4
+    },
+    "num_frames": 32,
+    "augmentation": {
+      "crop_scale": [
+        0.9,
+        1.0
+      ],
+      "brightness": [
+        0.9,
+        1.1
+      ],
+      "contrast": [
+        0.9,
+        1.1
+      ],
+      "time_mask_prob": 0.3,
+      "time_mask_max_frames": 2,
+      "clip_consistent": true,
+      "horizontal_flip": false
+    },
+    "subset": null,
+    "data_file": "frames_trainval.npy",
+    "data_sha256": "dab42d6f638b729b49776db5ccd5a350858122a9c12300d956196d15c00c4e3b",
+    "label_names": [
+      "sorry",
+      "what",
+      "really",
+      "ok",
+      "fine",
+      "wow",
+      "no",
+      "stop",
+      "come",
+      "go"
+    ],
+    "source_commit": "7e7134f881df53f661ed6829a0fb09492fe4f635",
+    "checkpoint_format": 1
+  },
+  "scored": {
+    "device": "cpu",
+    "path": "read_sampled_frames + preprocess_frames on the raw videos",
+    "val_parity": {
+      "split": "val",
+      "training_device": "cuda",
+      "n_clips": 46,
+      "argmax_differs": 0,
+      "max_abs_prob_diff": 2.089977111818797e-06,
+      "note": "same weights; CPU decodes the raw videos, the training device read the pre-decoded frames"
+    }
+  }
+}
