@@ -686,12 +686,112 @@
           "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small/seed46"
         }
       ]
+    },
+    "cnn:mobilenet_v3_small_finetuned": {
+      "mode": "cnn_pixels_finetuned",
+      "params": 1179531,
+      "trainable_params": 1179531,
+      "training_args": {},
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_mean": {
+        "accuracy": 0.40476190476190477,
+        "top5_accuracy": 0.8793650793650795,
+        "macro_precision": 0.42593716303588425,
+        "macro_recall": 0.415257992007992,
+        "macro_f1": 0.3905055610897047
+      },
+      "test_sd": {
+        "accuracy": 0.0498801789284783,
+        "top5_accuracy": 0.00869400884928832,
+        "macro_precision": 0.057466704670647455,
+        "macro_recall": 0.04993832766473673,
+        "macro_f1": 0.05448097035680278
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "test": {
+            "accuracy": 0.3412698412698413,
+            "top5_accuracy": 0.8650793650793651,
+            "macro_precision": 0.34626941685765217,
+            "macro_recall": 0.3476889776889777,
+            "macro_f1": 0.31286360844648115
+          },
+          "val_accuracy": 0.4782608695652174,
+          "best_epoch": 41,
+          "training_time_seconds": 303.3944052170027,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small_finetuned/seed42"
+        },
+        {
+          "seed": 43,
+          "test": {
+            "accuracy": 0.38095238095238093,
+            "top5_accuracy": 0.8809523809523809,
+            "macro_precision": 0.3900974025974026,
+            "macro_recall": 0.39527347652347655,
+            "macro_f1": 0.37420967920967924
+          },
+          "val_accuracy": 0.5869565217391305,
+          "best_epoch": 37,
+          "training_time_seconds": 281.63268549500026,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small_finetuned/seed43"
+        },
+        {
+          "seed": 44,
+          "test": {
+            "accuracy": 0.42063492063492064,
+            "top5_accuracy": 0.8809523809523809,
+            "macro_precision": 0.4538052104899931,
+            "macro_recall": 0.43222402597402604,
+            "macro_f1": 0.40381093107099303
+          },
+          "val_accuracy": 0.5869565217391305,
+          "best_epoch": 48,
+          "training_time_seconds": 340.95296816699783,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small_finetuned/seed44"
+        },
+        {
+          "seed": 45,
+          "test": {
+            "accuracy": 0.40476190476190477,
+            "top5_accuracy": 0.8809523809523809,
+            "macro_precision": 0.44783333333333336,
+            "macro_recall": 0.41715076590076594,
+            "macro_f1": 0.3980266267337206
+          },
+          "val_accuracy": 0.6521739130434783,
+          "best_epoch": 56,
+          "training_time_seconds": 384.30771495199997,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small_finetuned/seed45"
+        },
+        {
+          "seed": 46,
+          "test": {
+            "accuracy": 0.47619047619047616,
+            "top5_accuracy": 0.8888888888888888,
+            "macro_precision": 0.49168045190104015,
+            "macro_recall": 0.4839527139527139,
+            "macro_f1": 0.46361695998764957
+          },
+          "val_accuracy": 0.5434782608695652,
+          "best_epoch": 68,
+          "training_time_seconds": 448.8379196910055,
+          "artifacts": "outputs/models/custom10/cnn/mobilenet_v3_small_finetuned/seed46"
+        }
+      ]
     }
   },
   "paired_comparisons": {
     "baseline": "transformer:hand",
     "family_for_holm": [
       "cnn:mobilenet_v3_small",
+      "cnn:mobilenet_v3_small_finetuned",
       "transformer:face",
       "transformer:face_hand",
       "transformer:face_hand_pose",
@@ -933,6 +1033,55 @@
             "a_only_correct": 1,
             "b_only_correct": 83,
             "p_value": 8.788794008375919e-24
+          }
+        ],
+        "wilcoxon_seed_accuracy": {
+          "n": 5,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "min_attainable_p": 0.0625
+        },
+        "holm_bootstrap_p": 0.0
+      },
+      "cnn:mobilenet_v3_small_finetuned": {
+        "bootstrap_seed_mean_accuracy_diff": {
+          "observed_diff": -0.473015873015873,
+          "ci_low": -0.5482152222777222,
+          "ci_high": -0.3908422109001082,
+          "p_value": 0.0,
+          "n_boot": 10000,
+          "n_clusters": 13
+        },
+        "mcnemar_per_seed": [
+          {
+            "seed": 42,
+            "a_only_correct": 4,
+            "b_only_correct": 70,
+            "p_value": 1.2898469490022716e-16
+          },
+          {
+            "seed": 43,
+            "a_only_correct": 3,
+            "b_only_correct": 67,
+            "p_value": 9.694461487914918e-17
+          },
+          {
+            "seed": 44,
+            "a_only_correct": 4,
+            "b_only_correct": 63,
+            "p_value": 1.1067861037383775e-14
+          },
+          {
+            "seed": 45,
+            "a_only_correct": 5,
+            "b_only_correct": 64,
+            "p_value": 4.119230997967627e-14
+          },
+          {
+            "seed": 46,
+            "a_only_correct": 4,
+            "b_only_correct": 54,
+            "p_value": 3.169950413273171e-12
           }
         ],
         "wilcoxon_seed_accuracy": {

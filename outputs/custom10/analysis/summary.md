@@ -5,6 +5,7 @@ Test split: 126 clips, 13 unseen signers. Mean ± SD over seeds; n = number of s
 | Group | n | Top-1 | Top-5 | Macro-P | Macro-R | Macro-F1 | Params | Train s |
 |---|---|---|---|---|---|---|---|---|
 | cnn:mobilenet_v3_small | 5 | 0.208 ± 0.064 | 0.714 ± 0.126 | 0.212 ± 0.118 | 0.213 ± 0.066 | 0.176 ± 0.091 | 1,179,531 | 13 |
+| cnn:mobilenet_v3_small_finetuned | 5 | 0.405 ± 0.050 | 0.879 ± 0.009 | 0.426 ± 0.057 | 0.415 ± 0.050 | 0.391 ± 0.054 | 1,179,531 | 352 |
 | transformer:face | 5 | 0.103 ± 0.017 | 0.517 ± 0.024 | 0.010 ± 0.002 | 0.100 ± 0.000 | 0.019 ± 0.003 | 482,347 | 37 |
 | transformer:face_hand | 5 | 0.905 ± 0.024 | 0.990 ± 0.010 | 0.907 ± 0.027 | 0.904 ± 0.026 | 0.901 ± 0.027 | 483,563 | 301 |
 | transformer:face_hand_pose | 5 | 0.856 ± 0.018 | 0.984 ± 0.006 | 0.859 ± 0.017 | 0.852 ± 0.017 | 0.850 ± 0.018 | 486,635 | 297 |
@@ -20,3 +21,10 @@ Test split: 126 clips, 13 unseen signers. Mean ± SD over seeds; n = number of s
 | transformer:face_hand_pose | -0.022 | [-0.059, +0.013] | 0.242 | 0.484 | 1.000 (5/4), 0.549 (4/7), 0.388 (4/8), 0.774 (5/7), 0.238 (6/12) | 0.125 (0.062) |
 | transformer:hand_pose | -0.010 | [-0.040, +0.020] | 0.553 | 0.553 | 1.000 (5/5), 1.000 (6/7), 1.000 (6/6), 0.754 (4/6), 0.581 (5/8) | 0.250 (0.062) |
 | cnn:mobilenet_v3_small | -0.670 | [-0.744, -0.592] | 0.000 | 0.000 | 0.000 (4/80), 0.000 (1/81), 0.000 (0/87), 0.000 (2/99), 0.000 (1/83) | 0.062 (0.062) |
+| cnn:mobilenet_v3_small_finetuned | -0.473 | [-0.548, -0.391] | 0.000 | 0.000 | 0.000 (4/70), 0.000 (3/67), 0.000 (4/63), 0.000 (5/64), 0.000 (4/54) | 0.062 (0.062) |
+
+## Secondary paired comparisons (outside the Holm family; difference = other − reference)
+
+| Other vs reference | Seed-mean acc. diff | 95% signer-cluster CI | bootstrap p | McNemar p per seed (other-only / ref-only) | Wilcoxon p (min attainable) |
+|---|---|---|---|---|---|
+| cnn:mobilenet_v3_small_finetuned vs cnn:mobilenet_v3_small | +0.197 | [+0.148, +0.245] | 0.000 | 0.087 (19/9), 0.026 (31/15), 0.000 (34/6), 0.000 (51/13), 0.000 (40/8) | 0.062 (0.062) |

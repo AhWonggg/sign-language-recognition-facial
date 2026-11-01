@@ -1,0 +1,133 @@
+{
+  "model": "custom10_face_hand",
+  "run_name": "face_hand/lr0.001_wd0.001/seed44",
+  "mode": "face_hand",
+  "params": 483563,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 76,
+  "epochs_run": 91,
+  "training_time_seconds": 410.6078531742096,
+  "hardware": {
+    "device": "cpu",
+    "torch": "2.13.0+cpu",
+    "torch_threads": 8,
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count": 16,
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "args": {
+    "mode": "face_hand",
+    "run_name": "face_hand/lr0.001_wd0.001/seed44",
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4,
+    "patience": 15,
+    "seed": 44,
+    "class_weighted": true,
+    "label_smoothing": 0.1,
+    "augment": true,
+    "output_dir": "outputs\\models\\custom10\\device_runs\\cpu\\face_hand\\lr0.001_wd0.001\\seed44",
+    "device": "cpu",
+    "skip_test": true,
+    "score_only": false
+  },
+  "train": {
+    "loss": 0.03425845872308757,
+    "accuracy": 1.0,
+    "top5_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0
+  },
+  "val": {
+    "loss": 0.139021472438522,
+    "accuracy": 0.9782608695652174,
+    "top5_accuracy": 1.0,
+    "macro_f1": 0.9746031746031747,
+    "macro_precision": 0.975,
+    "macro_recall": 0.9800000000000001
+  },
+  "scored": {
+    "device": "cpu",
+    "note": "test evaluated with --score-only after selection on validation"
+  },
+  "test": {
+    "loss": 0.2828720414212772,
+    "accuracy": 0.9285714285714286,
+    "top5_accuracy": 1.0,
+    "macro_f1": 0.9292738095238097,
+    "macro_precision": 0.9359411421911421,
+    "macro_recall": 0.9323697136197137
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 1.0,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.8333333333333334,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1-score": 0.9523809523809523,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 0.9375,
+      "recall": 0.9375,
+      "f1-score": 0.9375,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "f1-score": 0.9523809523809523,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.8461538461538461,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.88,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.9166666666666666,
+      "recall": 0.8461538461538461,
+      "f1-score": 0.88,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 13.0
+    }
+  }
+}

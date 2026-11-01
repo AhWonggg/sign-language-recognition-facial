@@ -245,6 +245,105 @@
         "min_attainable_p": 0.0625
       },
       "holm_bootstrap_p": 0.0
+    },
+    "cnn:mobilenet_v3_small_finetuned": {
+      "bootstrap_seed_mean_accuracy_diff": {
+        "observed_diff": -0.473015873015873,
+        "ci_low": -0.5482152222777222,
+        "ci_high": -0.3908422109001082,
+        "p_value": 0.0,
+        "n_boot": 10000,
+        "n_clusters": 13
+      },
+      "mcnemar_per_seed": [
+        {
+          "seed": 42,
+          "a_only_correct": 4,
+          "b_only_correct": 70,
+          "p_value": 1.2898469490022716e-16
+        },
+        {
+          "seed": 43,
+          "a_only_correct": 3,
+          "b_only_correct": 67,
+          "p_value": 9.694461487914918e-17
+        },
+        {
+          "seed": 44,
+          "a_only_correct": 4,
+          "b_only_correct": 63,
+          "p_value": 1.1067861037383775e-14
+        },
+        {
+          "seed": 45,
+          "a_only_correct": 5,
+          "b_only_correct": 64,
+          "p_value": 4.119230997967627e-14
+        },
+        {
+          "seed": 46,
+          "a_only_correct": 4,
+          "b_only_correct": 54,
+          "p_value": 3.169950413273171e-12
+        }
+      ],
+      "wilcoxon_seed_accuracy": {
+        "n": 5,
+        "statistic": 0.0,
+        "p_value": 0.0625,
+        "min_attainable_p": 0.0625
+      },
+      "holm_bootstrap_p": 0.0
+    }
+  },
+  "secondary": {
+    "cnn:mobilenet_v3_small_finetuned vs cnn:mobilenet_v3_small": {
+      "bootstrap_seed_mean_accuracy_diff": {
+        "observed_diff": 0.19682539682539676,
+        "ci_low": 0.14766355140186915,
+        "ci_high": 0.24492837883383892,
+        "p_value": 0.0,
+        "n_boot": 10000,
+        "n_clusters": 13
+      },
+      "mcnemar_per_seed": [
+        {
+          "seed": 42,
+          "a_only_correct": 19,
+          "b_only_correct": 9,
+          "p_value": 0.08715855330228806
+        },
+        {
+          "seed": 43,
+          "a_only_correct": 31,
+          "b_only_correct": 15,
+          "p_value": 0.02589608179323477
+        },
+        {
+          "seed": 44,
+          "a_only_correct": 34,
+          "b_only_correct": 6,
+          "p_value": 8.364584573428147e-06
+        },
+        {
+          "seed": 45,
+          "a_only_correct": 51,
+          "b_only_correct": 13,
+          "p_value": 1.8809621564294015e-06
+        },
+        {
+          "seed": 46,
+          "a_only_correct": 40,
+          "b_only_correct": 8,
+          "p_value": 3.3052667092192682e-06
+        }
+      ],
+      "wilcoxon_seed_accuracy": {
+        "n": 5,
+        "statistic": 0.0,
+        "p_value": 0.0625,
+        "min_attainable_p": 0.0625
+      }
     }
   }
 }

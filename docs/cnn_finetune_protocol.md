@@ -1,7 +1,7 @@
 # Fine-tuned CNN vs landmark Transformer: experimental protocol
 
-Status: protocol approved 2026-10-31, before any fine-tuned-CNN result existed. Results go in
-`docs/capstone2_evaluation_report.md` §7 once they are in.
+Status: protocol approved 2026-10-31, before any fine-tuned-CNN result existed. All runs completed 2026-11-02;
+results are in `docs/capstone2_evaluation_report.md` §7 (device comparison: `scripts/analyze_custom10_devices.py`).
 
 ## 1. Why this experiment
 

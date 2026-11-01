@@ -1,8 +1,10 @@
 # Capstone 2 Evaluation Report — Ten-Sign ASL Recognition
 
 **Scope:** ten isolated ASL signs (Sorry, What, Really, Okay, Fine, Wow, No,
-Stop, Come, Go); open data only (WLASL + ASL Citizen); CPU-only.
-**Date of runs:** 22 October 2026 (Week 3–4 of the supervisor's plan).
+Stop, Come, Go); open data only (WLASL + ASL Citizen); CPU deployment (a GPU was used only to train the
+fine-tuned CNN and for the CPU/GPU training comparison).
+**Date of runs:** 22 October 2026 (Week 3–4 of the supervisor's plan); fine-tuned CNN, CPU/GPU training comparison
+and latency re-measurement 31 October – 2 November 2026 (§7).
 **Status key:** ✅ completed and measured · 🟡 partially done · ⏳ planned, not done.
 
 Every number below was produced by a script in this repository. The script and
@@ -15,10 +17,10 @@ re-generated. Nothing is estimated or filled in by hand.
 
 | Research question | Finding | Evidence |
 |---|---|---|
-| RQ1: does face/pose information improve on hand-only? | **No reliable improvement.** Hand + face averages +2.7 points over hand-only (90.5% vs 87.8%, 5 seeds). The 95% signer-cluster CI [−0.0, +5.7] touches zero and the Holm-adjusted p is 0.18. Adding pose, alone or with face, is slightly worse (not significant). Face alone is at chance (10.3%). | §5 |
+| RQ1: does face/pose information improve on hand-only? | **No reliable improvement.** Hand + face averages +2.7 points over hand-only (90.5% vs 87.8%, 5 seeds). The 95% signer-cluster CI [−0.0, +5.7] touches zero and the Holm-adjusted p is 0.18. Adding pose, alone or with face, is slightly worse (not significant). Face alone is at chance (10.3%). The same face + hand recipe trained on a GPU scored 86.3%, below hand-only (88.1% on GPU), so the face's advantage is smaller than the variation from changing the training device. | §5, §7.3 |
 | Why does face-only fail? | (1) The face-only Transformer **cannot even fit the training set** (train acc ≤ 16%). Its input differs very little from clip to clip compared with the mean face shape. Standardizing the input raises train acc to about 55% but test only to 13–17%. (2) Face features identify the **signer** (79% vs 3.4% chance), which cannot transfer to unseen test signers. (3) A face signal does exist but is weak: a linear probe reaches 24% (p < 10⁻⁵ vs chance). | §6 |
-| RQ2: ImageNet CNN vs landmark Transformer | The landmark Transformer is **much more accurate**: 87.8% ± 1.1 vs 20.8% ± 6.4 (difference −67 points, CI [−74, −59]). The frozen CNN is **5.4× faster** end to end (234 ms vs 1,267 ms per clip) because MediaPipe hand tracking dominates the Transformer's latency. | §7 |
-| RQ3: is the prototype fast enough for practical use? | Record-then-predict: about 1.3 s per clip for the hand-only model and 1.8 s as the app currently runs it (face detection is also run, for reporting). Continuous real-time interpretation is not implemented. | §8 |
+| RQ2: ImageNet CNN vs landmark Transformer | The landmark Transformer is **much more accurate**: 87.8% ± 1.1 vs 40.5% ± 5.0 for a **fully fine-tuned** MobileNetV3-Small (difference −47 points, CI [−55, −39]) and 20.8% ± 6.4 for the frozen one. Both CNNs had the same tuning budget, stopping rule and seeds as the Transformer. Fine-tuning doubles the CNN's accuracy, but it reaches ≈ 100% train accuracy and transfers poorly to unseen signers. The gap is the same whether the models are trained on CPU or GPU. Both CNNs are **5.4× faster** end to end (259 vs 1,395 ms per clip) because MediaPipe hand tracking dominates the Transformer's latency. | §7 |
+| RQ3: is the prototype fast enough for practical use? | Record-then-predict: about 1.4 s per clip for the hand-only model and 2.1 s as the app currently runs it (face detection is also run, for reporting). Continuous real-time interpretation is not implemented. | §8 |
 | Robustness to missing hands | Removing 25% of hand detections barely matters (hand-only 87.8% → 87.1%). At 75% removed, hand-only falls to 56.7%, while face+hand (83.2%) and hand+pose (73.5%) degrade less. Face and pose information buys robustness to missing hands that clean accuracy does not show. Simulated, random drops only. | §5.4 |
 | Facial affect / question marker | Question marker **not implemented** (no labelled data). Affect: **experimental FER-2013 pilot added 29 Oct** (test macro-F1 0.754 ± 0.006 on FER-2013, not validated on signing); off by default in the prototype, which otherwise shows both tasks as "not available". | `docs/fer2013_results.md`, `docs/facial_tasks_feasibility.md` |
 
@@ -171,7 +173,8 @@ Tests (`src/stats.py`, all on the same 126 test clips):
    test signers with all their clips) of the seed-averaged accuracy
    difference. Resampling signers keeps within-signer correlation;
    averaging seeds includes training noise. A 95% CI that excludes 0 counts
-   as evidence. Holm correction is applied across the 5 comparisons.
+   as evidence. Holm correction is applied across the 6 comparisons in the
+   table (adding the fine-tuned CNN on 1 Nov left every other Holm p unchanged).
 2. **Exact McNemar per seed** (seed *k* vs seed *k*). It assumes independent
    clips, which is only approximately true, so it is a consistency check.
 3. **Wilcoxon signed-rank on the 5 per-seed accuracies.** With n = 5 the
@@ -184,7 +187,8 @@ Tests (`src/stats.py`, all on the same 126 test clips):
 | hand + pose | −0.010 | [−0.040, +0.020] | 0.553 | 0.553 | all ≥ 0.58 |
 | face + hand + pose | −0.022 | [−0.059, +0.013] | 0.242 | 0.484 | all ≥ 0.24 |
 | face only | −0.775 | [−0.823, −0.721] | < 0.001 | < 0.001 | all < 0.001 |
-| CNN (§7) | −0.670 | [−0.744, −0.592] | < 0.001 | < 0.001 | all < 0.001 |
+| Frozen CNN (§7) | −0.670 | [−0.744, −0.592] | < 0.001 | < 0.001 | all < 0.001 |
+| Fine-tuned CNN (§7, added 1 Nov) | −0.473 | [−0.548, −0.391] | < 0.001 | < 0.001 | all < 0.001 |
 
 **Interpretation.** Face + hand is the best mean and wins in 4 of 5 seeds,
 but no test shows a difference from hand-only at α = 0.05. Adding pose does
@@ -194,6 +198,12 @@ This matches the earlier WLASL300 finding (`docs/final_experiment_report.md`,
 296 classes), where adding face *lowered* accuracy. Across both studies, there is
 no evidence that face landmarks help isolated-sign recognition with this
 architecture.
+
+**Training-device check (added 1 Nov, §7.3).** The same face + hand recipe trained 5 times on a GPU scores
+0.863 ± 0.020, 4.1 points below its CPU-trained runs and below hand-only, whose GPU-trained runs match its CPU runs
+(0.881 vs 0.878). Across training runs that difference is weak evidence (Mann-Whitney p = 0.036, 0.107 after Holm),
+but it shows that face + hand's +2.7-point advantage is smaller than the variation from training on a different
+device. The primary results above are the CPU runs, unchanged.
 
 ### 5.3 Per-class F1 (mean over 5 seeds) and weak signs
 
@@ -291,28 +301,44 @@ variant is reported as a diagnostic only; it is not adopted.
 
 ## 7. CNN vs Transformer (RQ2) ✅
 
-**CNN pipeline** (`src/models/cnn_baseline.py`, `scripts/train_custom10_cnn.py`):
-32 frames sampled uniformly per clip, resized to 224×224 (whole frame, no crop),
-then an ImageNet-pretrained **MobileNetV3-Small, frozen** (927k params), giving
-576-dim embeddings per frame. These go into the **same Transformer head and
-recipe** as the landmark models (252k trainable params). Same split, labels,
-seeds, metrics and analysis.
+Two ImageNet CNNs are compared with the landmark Transformer:
 
-**Unavoidable differences:**
-(a) the CNN sees 32 sampled frames; the landmark model sees up to 134;
-(b) the embeddings are cached once, so the CNN gets no training-time
-augmentation, while the landmark model gets landmark-space augmentation;
-(c) the backbone is frozen. Fine-tuning was left out to keep the comparison
-CPU-feasible and to limit over-fitting on 185 clips.
+* **Frozen CNN** (22 Oct; `src/models/cnn_baseline.py`, `scripts/train_custom10_cnn.py`): 32 frames sampled
+  uniformly per clip, resized to 224×224 (whole frame, no crop), then an ImageNet-pretrained **MobileNetV3-Small,
+  frozen** (927k params), giving 576-dim embeddings per frame. These go into the **same Transformer head and recipe**
+  as the landmark models (252k trainable params). The embeddings are cached once, so this model gets no
+  training-time augmentation.
+* **Fine-tuned CNN** (added 1 Nov; protocol fixed beforehand in `docs/cnn_finetune_protocol.md`): the same
+  architecture and frames, but **every backbone weight is trained** (BatchNorm statistics frozen, backbone at 0.1 ×
+  the head's learning rate), with clip-consistent crop / brightness / contrast augmentation and temporal cutout.
+  Trained on a GPU (NVIDIA L4); test clips never left this machine and were scored once on CPU.
+
+Both use the same split, labels, seeds 42–46, early-stopping rule (validation loss, patience 15, cap 100), metrics
+and analysis as the landmark models.
+
+**Differences that remain:** (a) the CNN sees 32 sampled frames; the landmark model sees up to 134; (b) the CNN sees
+the whole frame (signer, clothing, room), the landmark model only hand geometry; (c) the fine-tuned CNN's temporal
+cutout is about 1.4× stronger than the Transformer's (measured, protocol §5). The comparison is between two
+pipelines, not two encodings of the same information.
 
 ### 7.1 Predictive performance (5 seeds)
 
-| Model | Top-1 | Top-5 | Macro-F1 | Train acc (best ckpt) |
-|---|---|---|---|---|
-| Landmark Transformer (hand) | 0.878 ± 0.011 | 0.994 ± 0.009 | 0.876 ± 0.011 | 1.00 (all seeds) |
-| Frozen MobileNetV3-Small + Transformer head | 0.208 ± 0.064 | 0.714 ± 0.126 | 0.176 ± 0.091 | 0.78–0.84 (seed 45: 0.09) |
+| Model | Top-1 | Top-5 | Macro-F1 | Train acc (best ckpt) | Δ top-1 vs hand Transformer [95% signer-cluster CI] |
+|---|---|---|---|---|---|
+| Landmark Transformer (hand) | 0.878 ± 0.011 | 0.994 ± 0.009 | 0.876 ± 0.011 | 1.00 (all seeds) | — |
+| **Fine-tuned** MobileNetV3-Small + Transformer head | 0.405 ± 0.050 | 0.879 ± 0.009 | 0.391 ± 0.054 | 0.995–1.00 | −0.473 [−0.548, −0.391], Holm p < 0.001 |
+| Frozen MobileNetV3-Small + Transformer head | 0.208 ± 0.064 | 0.714 ± 0.126 | 0.176 ± 0.091 | 0.78–0.84 (seed 45: 0.09) | −0.670 [−0.744, −0.592], Holm p < 0.001 |
 
-CNN per seed: .262 / .254 / .198 / **.103** / .222. Seed 45 collapsed. Early
+Source: `scripts/analyze_custom10_seeds.py` → `outputs/custom10/analysis/summary.md`, `comparisons.json`. Both CNN
+comparisons are in the same Holm family as the §5.2 comparisons; adding the fine-tuned CNN leaves every §5.2 Holm p
+unchanged. McNemar is significant (p < 0.001) on every seed for both CNNs: across seeds, the fine-tuned CNN gets
+3–5 clips right that the Transformer misses, and the Transformer gets 54–70 right that it misses.
+
+**Fine-tuning vs freezing** (secondary comparison, outside the Holm family): +0.197 top-1 [+0.148, +0.245], bootstrap
+p < 0.001; McNemar per seed p = 0.087, 0.026, < 0.001, < 0.001, < 0.001. Fine-tuning roughly doubles the CNN's
+accuracy, but it closes less than a third of the gap to the landmark Transformer.
+
+**Frozen CNN.** Per seed: .262 / .254 / .198 / **.103** / .222. Seed 45 collapsed. Early
 stopping picked epoch 2 (val loss is noisy with 46 clips) and the run never
 recovered. It is included in the mean; without it, the mean is 0.234. The
 CNN fits the training data (78–84%) but scores 30–37% on val and 20–26% on
@@ -320,7 +346,7 @@ test. Like the face, generic ImageNet features of a whole webcam frame
 encode the person and the room more than the hand shape. Per-class F1 ranges
 from 0.03 (*Really*) to 0.35 (*Go*).
 
-**Investigation of the collapsed seed (added 23 Oct).** In every CNN run, val
+*Investigation of the collapsed seed (added 23 Oct).* In every frozen-CNN run, val
 loss sits at ≈ 2.30 (= ln 10, chance) for the first 10–16 epochs before it
 falls. Seed 42 only leaves the plateau at epoch 17. In seed 45, the lowest val
 loss was at epoch 2 (2.295) and it was not beaten within the 15-epoch
@@ -328,42 +354,129 @@ patience, so training stopped at epoch 17 with train accuracy just starting to
 rise (0.28). The cause is the shared early-stopping rule meeting the CNN head's
 slow start on a 46-clip validation set; it is not a bug.
 
-**Post-hoc sensitivity check** (decided from validation-loss behaviour, *not*
+*Post-hoc sensitivity check* (decided from validation-loss behaviour, *not*
 from test results; reported separately, the primary result above is unchanged):
 the same 5 seeds with patience 30
 (`outputs/models/custom10/sensitivity/cnn_mobilenet_v3_small_patience30/`).
 
-| CNN run set | Top-1 per seed (42–46) | Top-1 | Macro-F1 | Top-5 |
+| Frozen-CNN run set | Top-1 per seed (42–46) | Top-1 | Macro-F1 | Top-5 |
 |---|---|---|---|---|
 | Primary (patience 15) | .262 / .254 / .198 / .103 / .222 | 0.208 ± 0.064 | 0.176 ± 0.091 | 0.714 |
 | Sensitivity (patience 30) | .262 / .254 / .262 / .278 / .222 | 0.256 ± 0.021 | 0.237 ± 0.027 | 0.787 |
 
-Seed 45 recovers. The CNN stays about 62 points below the landmark Transformer
+Seed 45 recovers. The frozen CNN stays about 62 points below the landmark Transformer
 either way, so the RQ2 conclusion does not depend on the stopping rule.
 
-### 7.2 Computational cost
+### 7.2 Fine-tuned CNN: tuning, training behaviour, results (added 1 Nov)
 
-Script: `scripts/benchmark_latency.py` → `outputs/custom10/latency/`. Each
-pipeline ran in its own process on an otherwise idle machine. CPU: AMD
-Family 25 (16 logical cores, 8 torch threads). 30 test clips after 2 warm-up
-clips (mean 72 frames). Times are milliseconds per clip, mean (p95).
+**Tuning budget, identical for both families** (`src/tuning.py`): learning rate {3e-4, 1e-3} × weight decay {1e-4, 1e-3},
+5 seeds each, trained with `--skip-test`. Rule fixed in advance: highest mean validation macro-F1; the default
+(1e-3, 1e-3) is kept unless beaten by more than 0.01. `scripts/select_custom10_configs.py` →
+`outputs/custom10/cnn_finetune/selection.json` (written before any test result existed).
+
+| Configuration (lr, wd) | Transformer (hand) mean val F1 | Fine-tuned CNN mean val F1 |
+|---|---|---|
+| 1e-3, 1e-3 (default) | **0.966** (selected) | 0.546 |
+| 1e-3, 1e-4 | 0.971 (within 0.01 of default) | 0.332 (3 of 5 seeds below 0.31) |
+| 3e-4, 1e-3 | 0.949 | **0.562** (selected, > default + 0.01) |
+| 3e-4, 1e-4 | 0.955 | 0.520 |
+
+So the hand Transformer's existing runs stay the baseline, and the CNN is reported at lr 3e-4, wd 1e-3.
+
+**Per seed (selected configuration):** test top-1 .341 / .381 / .421 / .405 / .476, macro-F1 .313 / .374 / .404 /
+.398 / .464. Best epoch 41 / 37 / 48 / 56 / 68 of 56 / 52 / 63 / 71 / 83 run. Train accuracy at the best checkpoint
+is 0.995–1.00, validation 0.48–0.65, test 0.34–0.48: the fine-tuned CNN memorises the 185 training clips and
+transfers only partly to unseen signers. Per-class F1 ranges from 0.10 (*Come*) to 0.57 (*Go*, *Wow*); the landmark
+Transformer's weakest class is 0.73 (*What*).
+
+**Training behaviour.** Before the grid, one diagnostic run (seed 42, default configuration, 100 epochs without
+early stopping, `outputs/custom10/cnn_finetune/diagnostic/`) reached train accuracy ≥ 0.9 at epoch 26, peak
+validation accuracy 0.61 at epoch 69, and its lowest validation loss at epoch 93. Validation loss is still slowly
+falling when patience 15 stops most grid runs (epochs 52–83), so the shared stopping rule may cut the CNN short.
+This is a limitation of the fixed protocol, not something tuned after seeing test results.
+
+**CPU/GPU inference parity.** The same weights give the same predictions on CPU, from the raw videos through the
+deployment path, as on the GPU from the pre-decoded frames: 0 of 46 validation predictions differ for every seed,
+largest probability difference ≤ 4.2 × 10⁻⁶ (`parity.json` per seed).
+
+### 7.3 Training device: CPU-trained vs GPU-trained (added 1 Nov)
+
+Each model was trained 5 times on the laptop CPU and 5 times on the L4 GPU at its selected configuration, and every
+run was scored on CPU on the same test clips. Same-seed runs on different devices are different models (different
+random streams and float order), so seeds are not paired; the comparison is of seed-averaged accuracy.
+`scripts/analyze_custom10_devices.py` → `outputs/custom10/analysis/device_comparison.md`.
+
+| Model (selected configuration) | CPU-trained top-1 | GPU-trained top-1 | GPU − CPU [95% signer-cluster CI] | Mann-Whitney p, 5 vs 5 seeds (Holm over 3) |
+|---|---|---|---|---|
+| Hand Transformer (lr 1e-3, wd 1e-3) | 0.878 ± 0.011 | 0.881 ± 0.027 | +0.003 [−0.014, +0.022] | 1.00 (1.00) |
+| Face + hand Transformer (same recipe) | 0.905 ± 0.024 | 0.863 ± 0.020 | −0.041 [−0.065, −0.020] | 0.036 (0.107) |
+| Fine-tuned CNN (lr 3e-4, wd 1e-3) | 0.417 ± 0.061 | 0.405 ± 0.050 | −0.013 [−0.039, +0.017] | 0.67 (1.00) |
+
+CPU-trained fine-tuned CNN per seed: test top-1 .341 / .421 / .389 / .508 / .429; best epoch 39 / 45 / 54 / 80 / 88 of
+54 / 60 / 69 / 95 / 100 run (seed 46 reached the 100-epoch cap); train accuracy 1.00 for every seed. CPU scoring of the
+CPU-trained weights matches their own validation predictions (0 of 46 differ per seed).
+
+The signer-cluster bootstrap resamples test signers with the 10 trained models held fixed, so it ignores training
+randomness. The Mann-Whitney U on the per-seed accuracies is the test of a device effect *across training runs*
+(smallest attainable two-sided p with 5 vs 5: 0.008).
+
+The CPU-trained Transformer runs used here are reruns made in one idle-laptop session for their timings. They
+reproduce the original runs exactly (all 10 runs: same best epoch, 0 of 126 test predictions differ).
+
+**Reading.** For the two RQ2 models the training device makes no detectable difference: the hand Transformer
+(+0.3 points) and the fine-tuned CNN (−1.3 points) are within their seed-to-seed spread. The RQ2 gap is therefore the
+same whichever device each model is trained on (CPU-trained CNN vs CPU-trained Transformer: 0.417 vs 0.878). The face
++ hand Transformer is the exception: its 5 GPU-trained runs score 4.1 points lower than its 5 CPU-trained runs. On
+these clips the 10 models differ reliably (CI excludes zero), but across training runs the evidence is weak
+(Mann-Whitney p = 0.036, 0.107 after Holm), so this may be chance. Either way, the size of this training-device swing
+(4 points) is larger than face + hand's +2.7-point advantage over hand-only in §5. Trained on GPU, face + hand
+(0.863) is *below* hand-only (0.881). This supports the §5 conclusion that the face adds no reliable improvement.
+
+### 7.4 Computational cost
+
+Script: `scripts/benchmark_latency.py` → `outputs/custom10/latency/`. All pipelines were re-measured on 1 Nov in one
+session on an otherwise idle laptop (on mains power; background apps closed; whole-system load logged). Each pipeline ran in its own
+process. CPU: AMD Ryzen 7 5800H (8 cores / 16 logical, 8 torch threads). 30 test clips after 2 warm-up clips (mean
+72 frames). Times are milliseconds per clip, mean (p95).
 
 | Pipeline | Detectors | Params (trainable) | Weights MB | Decode | Features | Model | **End-to-end** | Clips/s | Peak RSS MB |
 |---|---|---|---|---|---|---|---|---|---|
-| hand (production model) | hand | 219,691 (219,691) | 0.9 | 67 (108) | 1,198 (2,218) | 2 (3) | **1,267 (2,294)** | 0.79 | 997 |
-| hand, as app.py runs it | hand + face (face reported only) | 219,691 | 0.9 | 65 (110) | 1,747 (3,085) | 2 (3) | 1,814 (3,162) | 0.55 | 1,053 |
-| face + hand | face, hand | 483,563 | 1.9 | 66 (111) | 1,763 (3,114) | 3 (4) | 1,833 (3,192) | 0.55 | 1,058 |
-| face + hand + pose | face, hand, pose | 486,635 | 1.9 | 65 (110) | 2,771 (4,761) | 3 (4) | 2,839 (4,835) | 0.35 | 1,099 |
-| CNN | none (pixels) | 1,179,531 (252,523) | 4.6 | 68 (116) | 164 (231) | 2 (2) | **234 (348)** | 4.28 | 1,148 |
+| hand (production model) | hand | 219,691 (219,691) | 0.9 | 71 (122) | 1,321 (2,349) | 3 (3) | **1,395 (2,430)** | 0.72 | 995 |
+| hand, as app.py runs it | hand + face (face reported only) | 219,691 | 0.9 | 71 (123) | 2,032 (3,572) | 2 (3) | 2,106 (3,658) | 0.47 | 1,049 |
+| face + hand | face, hand | 483,563 | 1.9 | 69 (120) | 2,005 (3,305) | 4 (4) | 2,078 (3,385) | 0.48 | 1,008 |
+| face + hand + pose | face, hand, pose | 486,635 | 1.9 | 69 (116) | 2,853 (4,768) | 4 (4) | 2,926 (4,846) | 0.34 | 1,098 |
+| Frozen CNN | none (pixels) | 1,179,531 (252,523) | 4.6 | 69 (110) | 187 (252) | 2 (2) | **257 (366)** | 3.89 | 1,161 |
+| Fine-tuned CNN | none (pixels) | 1,179,531 (1,179,531) | 4.6 | 68 (111) | 189 (263) | 2 (2) | **259 (376)** | 3.86 | 1,153 |
 
-**Training cost:** landmark hand model 65–150 s per run on pre-extracted
-landmarks (one-off MediaPipe extraction of 363 clips: about 45–60 min). CNN
-head 6–15 s per run on cached embeddings (one-off embedding extraction of 357
-clips: 83 s; decode 53 ms, preprocessing 82 ms, CNN forward 95 ms per clip).
+The 22 Oct session measured every pipeline 3–16% faster (hand 1,267 vs 1,395 ms, frozen CNN 234 vs 257 ms). The
+1 Nov CPU Transformer training reruns were likewise 4–14% slower than the original runs, which they reproduce
+exactly (the exception, hand seed 42, was 21% faster; its original run shared the CPU with other jobs). Absolute CPU
+times therefore vary by roughly 10% between sessions on this laptop (1 Nov: Windows "Balanced" power mode; the
+22 Oct setting was not recorded). Ratios within a session are stable: the CNN is 5.4× faster than the hand
+Transformer in both.
+
+**Training cost** (train + validation per epoch, summed over each run; early stopping, so epochs differ):
+
+| Model | CPU s/epoch | CPU s/run, mean (epochs) | GPU s/epoch | GPU s/run, mean (epochs) | GPU speed-up per epoch |
+|---|---|---|---|---|---|
+| Hand Transformer | 1.80 | 91 (40–65) | 0.39 | 22 (39–84) | 4.7× |
+| Face + hand Transformer | 4.51 | 337 (57–100) | 0.60 | 35 (46–75) | 7.6× |
+| Fine-tuned CNN | 110.9 | 8,384 = 2.3 h (54–100) | 5.41 | 352 = 5.9 min (52–83) | 20.5× |
+| Frozen CNN (head only, cached embeddings) | — | 6–15 s | — | — | — |
+
+Source: `outputs/custom10/analysis/device_comparison.md`. CPU = the laptop above, 8 torch threads, one idle session
+(Transformers 1 Nov afternoon, CNN 1–2 Nov overnight, 11.7 h for its 5 runs; other processes averaged under half of
+one core, `idle_runner` load log). GPU = gpu-2c-l4-1g (NVIDIA L4). The sustained CPU rate for the CNN, 111 s/epoch, is
+1.7× the 66 s/epoch estimated from a short calibration on 29 Oct. The Transformer's time is the wall-clock of
+`src/train.py` `fit` (includes best-checkpoint saves); the CNN's excludes checkpoint writes.
+
+The GPU CNN grid (20 runs) took 1.71 h of compute (≈ RM8.6 at RM5.04/h, excluding set-up and data transfer). One-off
+pre-processing is separate: MediaPipe extraction of 363 clips took about 45–60 min; decoding and resizing the CNN's
+frames takes 0.10 s per clip.
 
 **Reading.** In the landmark pipelines, more than 94% of the time goes to MediaPipe.
-The Transformer itself takes 2–3 ms. Each extra detector adds about 0.55 s (face) or
-1.0 s (pose) per clip. The landmark extractor in `src/inference.py` creates its MediaPipe landmarkers
+The Transformer itself takes 2–4 ms. Each extra detector adds about 0.7 s (face) or
+0.9 s (pose) per clip. The landmark extractor in `src/inference.py` creates its MediaPipe landmarkers
 on every request. That cost was measured on 23 Oct: after the first landmarker
 in a process (0.77 s, one-off), a HandLandmarker takes ~24 ms to create,
 FaceLandmarker ~20 ms and PoseLandmarker ~85 ms. That is 2–5% of the per-clip
@@ -372,16 +485,18 @@ dominates. Landmarkers are deliberately not reused across clips: VIDEO-mode
 tracking carries state between frames, so sharing a tracker would make a
 prediction depend on the previous upload and diverge from the offline
 pipeline. The app warms MediaPipe once at startup (0.18 s), which saved
-0.06–0.19 s on the first request in two paired cold-start trials. The CNN pipeline is 5.4× faster end to end
-(4.28 vs 0.79 clips/s), but it is 67 points less accurate. Memory is about 1.0–1.15 GB for all
+0.06–0.19 s on the first request in two paired cold-start trials. Fine-tuning does not change the CNN's inference
+cost (same architecture: 259 vs 257 ms). Both CNNs are 5.4× faster end to end than the hand Transformer
+(3.86 vs 0.72 clips/s), but the fine-tuned CNN is 47 points less accurate. Memory is about 1.0–1.16 GB for all
 pipelines, dominated by the PyTorch/MediaPipe runtimes rather than the models.
 
-**Verdict for this project:** the landmark Transformer is the only one of
-the two that is accurate enough to use. The CNN's speed advantage does not
-matter for a record-then-predict prototype that already answers in about 1.3 s.
-This verdict holds for a *frozen, whole-frame* CNN. A fine-tuned or
-hand-cropped CNN was not tested (GPU access was pending, per the
-supervisor notes).
+**Verdict for this project:** the landmark Transformer is the only one of the models that is accurate enough to use.
+Fine-tuning the whole-frame CNN under a matched recipe and tuning budget doubles its accuracy (20.8% → 40.5%) but
+leaves it 47 points behind, with near-perfect training accuracy: on 185 training clips from a few signers, a pixel
+model learns the signers and rooms rather than the signs, while hand landmarks discard that information by
+construction. The CNN's 5.4× speed advantage does not matter for a record-then-predict prototype that already answers
+in about 1.4 s. Not tested: a hand-cropped CNN (it would need MediaPipe and lose the speed advantage), denser frame
+sampling, other backbones (protocol §10).
 
 ## 8. Prototype (RQ3) 🟡
 
@@ -396,7 +511,7 @@ API: `POST /api/predict`, `GET /api/health`.
 
 | Criterion | Status | Evidence |
 |---|---|---|
-| Latency | ✅ measured: 1.27 s mean / 2.29 s p95 (hand-only model), 1.81 s mean as configured (face detection for reporting) | §7.2 |
+| Latency | ✅ measured (1 Nov): 1.40 s mean / 2.43 s p95 (hand-only model), 2.11 s mean as configured (face detection for reporting); about 10% slower than the 22 Oct session (1.27 s / 1.81 s), see §7.4 | §7.4 |
 | Robustness / error handling | ✅ tested: missing file 400, wrong type 415, empty 400, too large 413, undecodable or over-long 422, inference failure 500, model missing 503 | `tests/test_app.py` |
 | Privacy | ✅ tested: each upload goes to a fresh OS temp directory, deleted on success *and* on every failure path; history is in memory only; nothing leaves the machine; host 127.0.0.1 | `tests/test_app.py` |
 | Concurrency | ✅ tested: predictions are serialized by a lock (Flask's dev server is threaded; the predictor is not thread-safe). The test fails if the lock is removed. | `tests/test_app.py::test_concurrent_requests_are_serialized` |
@@ -425,9 +540,15 @@ API: `POST /api/predict`, `GET /api/health`.
 - **Seeds:** 5 seeds measure training variability, not data variability.
   Training-time figures for the sweep were taken while light jobs (tests,
   diagnostics) shared the CPU, so treat them as approximate. The latency
-  benchmark ran on an idle machine.
-- **CNN fairness:** see the differences in §7. A fine-tuned or hand-cropped CNN could
-  narrow the gap, so the CNN result is a lower bound for "pixel CNN".
+  benchmark and the §7.4 training-cost figures come from idle-machine sessions;
+  even so, absolute CPU times differed by about 10% between sessions.
+- **Training device:** GPU-trained replicates matched the CPU runs for hand-only and the fine-tuned CNN,
+  but face + hand scored 4.1 points lower on GPU (§7.3). Differences of a few points between landmark models
+  are within training-run variation.
+- **CNN fairness:** see the differences in §7. The fine-tuned CNN had the same tuning budget and
+  stopping rule as the Transformer, but it sees the whole frame at 32 frames per clip. A hand-cropped CNN,
+  denser sampling or another backbone could narrow the gap. Patience 15 may also stop the CNN early: a
+  100-epoch diagnostic run's validation loss was still falling at epoch 93 (§7.2).
 - **Prototype:** not yet tried by another person or with a real browser
   camera on this machine.
 
@@ -444,7 +565,9 @@ API: `POST /api/predict`, `GET /api/health`.
 | Facial affect / question-marker classifiers | ⏳ question marker not implemented; affect: experimental FER-2013 pilot, not validated on signing (`docs/fer2013_results.md`) |
 | Test with another person | ⏳ planned (checklist ready; ethics question to the supervisor) |
 | Real-camera browser test, accessibility check with a screen reader | ⏳ planned |
-| Fine-tuned / hand-cropped CNN (needs GPU) | ⏳ optional |
+| Fine-tuned CNN: matched tuning grid, 5 seeds, CPU scoring, CPU/GPU parity (GPU-trained) | ✅ (§7.2) |
+| CPU-trained vs GPU-trained runs (hand, face + hand, fine-tuned CNN); idle-machine training cost and latency | ✅ (§7.3, §7.4) |
+| Hand-cropped CNN | ⏳ not done (protocol §10) |
 
 ## 11. Reproducing everything
 
@@ -455,8 +578,14 @@ python scripts/train_custom10_cnn.py --extract && python scripts/train_custom10_
 python scripts/train_custom10_cnn.py --patience 30 --output-root outputs/models/custom10/sensitivity/cnn_mobilenet_v3_small_patience30
 python scripts/diagnose_face_only.py --retrain-standardized 42 43 44
 python scripts/analyze_missing_data.py
+# fine-tuned CNN and CPU/GPU training comparison: full sequence in docs/cnn_finetune_protocol.md §11
+python scripts/train_custom10_cnn_finetune.py --device cpu --lrs 3e-4 --wds 1e-3   # CPU-trained CNN, ~12 h on this laptop
+python scripts/evaluate_custom10_cnn_finetune.py --source cpu
+python scripts/run_custom10_grid.py --modes hand face_hand --lrs 1e-3 --wds 1e-3 --root outputs/models/custom10/device_runs/cpu
+python scripts/run_custom10_grid.py --modes hand face_hand --lrs 1e-3 --wds 1e-3 --root outputs/models/custom10/device_runs/cpu --score-only
 python scripts/benchmark_latency.py                        # run on an idle machine
 python scripts/analyze_custom10_seeds.py                   # also writes analysis/experiment_summary.json
+python scripts/analyze_custom10_devices.py                 # CPU vs GPU training -> analysis/device_comparison.md
 python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py tests/test_stats.py tests/test_cnn_baseline.py tests/test_app.py tests/test_data_integrity.py tests/test_reported_metrics.py
 ```
 

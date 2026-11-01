@@ -1,0 +1,25 @@
+{
+  "profile": "custom10",
+  "mode": "face_hand",
+  "hparams": {
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.4
+  },
+  "num_classes": 10,
+  "target_length": 134,
+  "id_to_label": {
+    "0": "sorry",
+    "1": "what",
+    "2": "really",
+    "3": "ok",
+    "4": "fine",
+    "5": "wow",
+    "6": "no",
+    "7": "stop",
+    "8": "come",
+    "9": "go"
+  },
+  "feature_layout": "raw_face[0:1434] + hand[1434:1566] + pose[1566:1598]"
+}

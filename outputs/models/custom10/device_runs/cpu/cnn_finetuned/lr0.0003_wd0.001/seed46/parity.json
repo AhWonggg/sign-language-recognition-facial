@@ -1,0 +1,8 @@
+{
+  "split": "val",
+  "training_device": "cpu",
+  "n_clips": 46,
+  "argmax_differs": 0,
+  "max_abs_prob_diff": 7.435575866132638e-07,
+  "note": "same weights; CPU decodes the raw videos, the training device read the pre-decoded frames"
+}

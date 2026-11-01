@@ -1,0 +1,179 @@
+{
+  "model": "custom10_cnn_mobilenet_v3_small_finetuned",
+  "run_name": "device_runs/cpu/cnn_finetuned/lr0.0003_wd0.001/seed43",
+  "mode": "cnn_pixels_finetuned",
+  "params": 1179531,
+  "trainable_params": 1179531,
+  "num_frames": 32,
+  "splits": {
+    "train": 185,
+    "val": 46,
+    "test": 126
+  },
+  "best_epoch": 45,
+  "epochs_run": 60,
+  "training_time_seconds": 6624.649185499875,
+  "training_time_note": "sum of per-epoch train + validation seconds; checkpoint writes excluded",
+  "hardware": {
+    "device": "cpu",
+    "torch": "2.13.0+cpu",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch_threads": 8,
+    "cpu_count": 16
+  },
+  "train": {
+    "loss": 0.07966117653804013,
+    "accuracy": 1.0,
+    "top5_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0
+  },
+  "val": {
+    "loss": 1.2759298681303173,
+    "accuracy": 0.6086956521739131,
+    "top5_accuracy": 0.9565217391304348,
+    "macro_f1": 0.6142751039809864,
+    "macro_precision": 0.6466666666666667,
+    "macro_recall": 0.6190476190476191
+  },
+  "test": {
+    "loss": 1.787822573948164,
+    "accuracy": 0.42063492063492064,
+    "top5_accuracy": 0.873015873015873,
+    "macro_f1": 0.4172543603739256,
+    "macro_precision": 0.4665072672425613,
+    "macro_recall": 0.43270937395937403
+  },
+  "test_per_class": {
+    "sorry": {
+      "precision": 0.35,
+      "recall": 0.5833333333333334,
+      "f1-score": 0.4375,
+      "support": 12.0
+    },
+    "what": {
+      "precision": 0.5,
+      "recall": 0.14285714285714285,
+      "f1-score": 0.2222222222222222,
+      "support": 14.0
+    },
+    "really": {
+      "precision": 0.6,
+      "recall": 0.46153846153846156,
+      "f1-score": 0.5217391304347826,
+      "support": 13.0
+    },
+    "ok": {
+      "precision": 0.3333333333333333,
+      "recall": 0.4,
+      "f1-score": 0.36363636363636365,
+      "support": 10.0
+    },
+    "fine": {
+      "precision": 0.6,
+      "recall": 0.1875,
+      "f1-score": 0.2857142857142857,
+      "support": 16.0
+    },
+    "wow": {
+      "precision": 0.6153846153846154,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.64,
+      "support": 12.0
+    },
+    "no": {
+      "precision": 0.2727272727272727,
+      "recall": 0.5454545454545454,
+      "f1-score": 0.36363636363636365,
+      "support": 11.0
+    },
+    "stop": {
+      "precision": 0.625,
+      "recall": 0.4166666666666667,
+      "f1-score": 0.5,
+      "support": 12.0
+    },
+    "come": {
+      "precision": 0.23529411764705882,
+      "recall": 0.3076923076923077,
+      "f1-score": 0.26666666666666666,
+      "support": 13.0
+    },
+    "go": {
+      "precision": 0.5333333333333333,
+      "recall": 0.6153846153846154,
+      "f1-score": 0.5714285714285714,
+      "support": 13.0
+    }
+  },
+  "selected_config": "lr0.0003_wd0.001",
+  "config": {
+    "variant": "mobilenet_v3_small_finetuned",
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "seed": 43,
+    "backbone_lr": 2.9999999999999997e-05,
+    "batch_size": 16,
+    "micro_batch": 2,
+    "max_epochs": 100,
+    "patience": 15,
+    "early_stopping": true,
+    "label_smoothing": 0.1,
+    "hparams": {
+      "d_model": 96,
+      "nhead": 4,
+      "num_layers": 2,
+      "dropout": 0.4
+    },
+    "num_frames": 32,
+    "augmentation": {
+      "crop_scale": [
+        0.9,
+        1.0
+      ],
+      "brightness": [
+        0.9,
+        1.1
+      ],
+      "contrast": [
+        0.9,
+        1.1
+      ],
+      "time_mask_prob": 0.3,
+      "time_mask_max_frames": 2,
+      "clip_consistent": true,
+      "horizontal_flip": false
+    },
+    "subset": null,
+    "data_file": "frames_trainval.npy",
+    "data_sha256": "dab42d6f638b729b49776db5ccd5a350858122a9c12300d956196d15c00c4e3b",
+    "label_names": [
+      "sorry",
+      "what",
+      "really",
+      "ok",
+      "fine",
+      "wow",
+      "no",
+      "stop",
+      "come",
+      "go"
+    ],
+    "source_commit": "5de869138d98792d11f586d50afc2bcb055b0c7a",
+    "checkpoint_format": 1
+  },
+  "scored": {
+    "device": "cpu",
+    "path": "read_sampled_frames + preprocess_frames on the raw videos",
+    "val_parity": {
+      "split": "val",
+      "training_device": "cpu",
+      "n_clips": 46,
+      "argmax_differs": 0,
+      "max_abs_prob_diff": 1.076663208032791e-06,
+      "note": "same weights; CPU decodes the raw videos, the training device read the pre-decoded frames"
+    }
+  }
+}

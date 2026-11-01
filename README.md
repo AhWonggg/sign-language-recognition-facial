@@ -21,6 +21,7 @@ NumPy, pandas, scikit-learn, SciPy, Flask.
 | Modality comparison: hand / hand+pose / face / face+hand / face+hand+pose × 5 seeds, paired statistics | ✅ done | `scripts/run_custom10_seeds.py`, `scripts/analyze_custom10_seeds.py` |
 | Face-only failure analysis | ✅ done | `scripts/diagnose_face_only.py` |
 | CNN (frozen MobileNetV3-Small) vs Transformer: accuracy, size, training time, latency, memory | ✅ done | `scripts/train_custom10_cnn.py`, `scripts/benchmark_latency.py` |
+| Fine-tuned CNN (matched tuning grid, GPU-trained, CPU-scored) and CPU-vs-GPU training comparison | ✅ done (1–2 Nov) | `docs/cnn_finetune_protocol.md`, `scripts/train_custom10_cnn_finetune.py`, `scripts/analyze_custom10_devices.py` |
 | Web prototype: browser recording + upload, JSON API, error handling, temp-file privacy, timing display | ✅ implemented and covered by automated tests; 🟡 real-camera and user testing pending | `app.py`, `templates/index.html` |
 | Facial affect and question-marker classifiers | ⏳ question marker **not implemented** (no labelled data). Affect: **experimental FER-2013 pilot** (5 classes, ResNet-18, test macro-F1 0.754 ± 0.006 on FER-2013 itself), not validated on signing, **off by default** in the app (`SLR_FACIAL_AFFECT=1`) | `docs/fer2013_results.md`, `docs/facial_tasks_feasibility.md`, `src/facial_analysis.py`, `src/facial_affect.py` |
 | Test with an additional person | ⏳ planned | `docs/participant_test_checklist.md` |
@@ -30,17 +31,20 @@ NumPy, pandas, scikit-learn, SciPy, Flask.
 
 | Model | Top-1 | Macro-F1 | End-to-end latency per clip (CPU) |
 |---|---|---|---|
-| Hand-only Transformer (**production model**) | 0.878 ± 0.011 | 0.876 ± 0.011 | 1.27 s |
+| Hand-only Transformer (**production model**) | 0.878 ± 0.011 | 0.876 ± 0.011 | 1.40 s |
 | Hand + pose Transformer | 0.868 ± 0.016 | 0.864 ± 0.017 | — |
 | Face-only Transformer | 0.103 ± 0.017 (chance) | 0.019 ± 0.003 | — |
-| Hand + face joint Transformer | 0.905 ± 0.024 | 0.901 ± 0.027 | 1.83 s |
-| Hand + face + pose joint Transformer | 0.856 ± 0.018 | 0.850 ± 0.018 | 2.84 s |
-| Frozen MobileNetV3-Small + Transformer head (pixels) | 0.208 ± 0.064 | 0.176 ± 0.091 | 0.23 s |
+| Hand + face joint Transformer | 0.905 ± 0.024 | 0.901 ± 0.027 | 2.08 s |
+| Hand + face + pose joint Transformer | 0.856 ± 0.018 | 0.850 ± 0.018 | 2.93 s |
+| Fine-tuned MobileNetV3-Small + Transformer head (pixels) | 0.405 ± 0.050 | 0.391 ± 0.054 | 0.26 s |
+| Frozen MobileNetV3-Small + Transformer head (pixels) | 0.208 ± 0.064 | 0.176 ± 0.091 | 0.26 s |
 
 Hand + face vs hand-only: +2.7 points, signer-cluster bootstrap 95% CI [−0.0,
 +5.7], Holm p = 0.18. **Not a significant improvement**, so the prototype keeps
-the hand-only model. The CNN is 5.4× faster but 67 points less accurate. Full
-tables, per-class results and confusion analysis are in the report.
+the hand-only model; trained on a GPU, face + hand scored 0.863, below hand-only.
+The fine-tuned CNN is 5.4× faster but 47 points less accurate (frozen: 67). Latencies
+were measured on 1 Nov on an idle laptop. Full tables, per-class results, confusion
+analysis and the CPU/GPU training comparison are in the report.
 
 ## System flowchart (as implemented)
 
