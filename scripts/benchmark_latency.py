@@ -7,6 +7,8 @@ shared between them):
     hand            production hand-only Transformer, only the detectors it needs
     hand_app        same model, as app.py runs it (also runs FaceLandmarker to
                     report face detection - config.INFERENCE_REPORT_FACE_DETECTION)
+    face            face-only Transformer (face detector only)
+    hand_pose       hand + pose Transformer (hand and pose detectors only)
     face_hand       hand + face joint Transformer
     face_hand_pose  hand + face + pose joint Transformer
     cnn             frozen MobileNetV3-Small + Transformer head (seed 42 run)
@@ -52,6 +54,8 @@ OUT_DIR = config.CUSTOM10_REPORTS_DIR / "latency"
 LANDMARK_RUNS = {
     "hand": ("hand_only_transformer", False),
     "hand_app": ("hand_only_transformer", True),
+    "face": ("face_only_transformer", True),
+    "hand_pose": ("hand_pose_transformer", False),
     "face_hand": ("face_hand_joint_transformer", True),
     "face_hand_pose": ("face_hand_pose_joint_transformer", True),
 }
@@ -235,15 +239,18 @@ def main() -> None:
         (OUT_DIR / f"{args._child}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         return
 
-    results = []
+    ran = []
     for p in args.pipelines:
         print(f"benchmarking {p} ...", flush=True)
         cmd = [sys.executable, __file__, "--_child", p, "--clips", str(args.clips), "--warmup", str(args.warmup)]
         if subprocess.run(cmd, cwd=ROOT).returncode != 0:
             print(f"  {p} FAILED - left out of the summary")
             continue
-        results.append(json.loads((OUT_DIR / f"{p}.json").read_text(encoding="utf-8")))
-    if results:
+        ran.append(p)
+    # The summary lists every pipeline with a saved result, not only the ones
+    # run now, so benchmarking a subset does not drop the other rows.
+    results = [json.loads((OUT_DIR / f"{p}.json").read_text(encoding="utf-8")) for p in PIPELINES if (OUT_DIR / f"{p}.json").exists()]
+    if ran and results:
         write_summary(results)
 
 

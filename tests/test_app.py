@@ -84,6 +84,16 @@ def test_index_renders_and_shows_facial_tasks_as_not_available(client) -> None:
     assert res.headers["X-Content-Type-Options"] == "nosniff"
 
 
+def test_dashboard_is_served_with_its_assets_and_refuses_paths_outside_it(client) -> None:
+    assert client.get("/dashboard").status_code in (301, 308)  # -> /dashboard/ so relative paths resolve
+    page = client.get("/dashboard/")
+    assert page.status_code == 200 and "Interpret ASL with facial expression" in page.get_data(as_text=True)
+    for path in ("js/api.js", "css/dashboard.css", "assets/user.png", "vendor/chart.umd.min.js"):
+        assert client.get(f"/dashboard/{path}").status_code == 200, path
+    assert client.get("/dashboard/../app.py").status_code == 404
+    assert client.get("/dashboard/%2e%2e/app.py").status_code == 404
+
+
 def test_api_predict_returns_ranked_predictions_timings_and_cleans_up(client) -> None:
     res = client.post("/api/predict", data=_upload(), content_type="multipart/form-data")
     assert res.status_code == 200

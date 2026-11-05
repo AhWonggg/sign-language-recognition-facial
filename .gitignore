@@ -307,3 +307,6 @@ outputs/fer2013/data/
 outputs/fer2013/upload/
 outputs/fer2013/runs_smoke/
 outputs/fer2013/**/*.pt
+
+# Dashboard "Learn With Me" clips are copies of dataset videos (non-redistributable)
+dashboard/assets/videos/*.mp4

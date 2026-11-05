@@ -20,6 +20,7 @@ Routes:
     POST /clear-history    clears the in-memory history
     POST /api/predict      same pipeline, JSON response (used by the recorder)
     GET  /api/health       model status, JSON
+    GET  /dashboard/       Capstone dashboard (static; uses /api/predict)
 
 Privacy: each upload is written to a fresh OS temporary directory that is
 removed when the request finishes, success or failure. Nothing is uploaded
@@ -45,7 +46,7 @@ import time
 import uuid
 from pathlib import Path
 
-from flask import Flask, jsonify, redirect, render_template, request, url_for
+from flask import Flask, jsonify, redirect, render_template, request, send_from_directory, url_for
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from src import config, facial_analysis, interpretation
@@ -67,6 +68,9 @@ UPLOAD_PREFIX = "slr_upload_"
 # raises accuracy on accepted clips from 86.5% to 92.2%. It does not catch
 # confident errors or every out-of-vocabulary sign.
 MIN_CONFIDENCE = 0.55
+# Static Capstone dashboard (dashboard/index.html + css/js/assets). It calls
+# POST /api/predict for the Test Yourself tab; everything else is static.
+DASHBOARD_DIR = Path(__file__).resolve().parent / "dashboard"
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
@@ -212,6 +216,15 @@ def _too_large(_exc):
 @app.route("/")
 def index():
     return _page()
+
+
+@app.route("/dashboard/")
+@app.route("/dashboard/<path:filename>")
+def dashboard(filename: str = "index.html"):
+    """The Capstone dashboard. /dashboard redirects here (trailing slash) so
+    the page's relative css/js/assets paths resolve under /dashboard/.
+    send_from_directory refuses paths outside DASHBOARD_DIR."""
+    return send_from_directory(DASHBOARD_DIR, filename)
 
 
 @app.route("/predict", methods=["POST"])
