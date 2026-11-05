@@ -1,14 +1,18 @@
-"""Flask record/upload -> process -> predict prototype for the production
-sign recognition pipeline (src/inference.py). Loads the model selected by
-config.INFERENCE_PROFILE - by default the custom 10-sign hand-only model.
+"""Flask record/upload -> process -> predict website: the multimodal
+sign-interpretation prototype. Two independent models:
+
+* sign: the hand-only sign model selected by config.INFERENCE_PROFILE
+  (custom 10-sign hand_only_transformer, src/inference.py);
+* facial expression: the FER-2013 affect model (src/facial_affect.py), on
+  unless SLR_FACIAL_AFFECT=0 (config.WEBSITE_FACIAL_AFFECT_ENABLED). It has
+  not been validated on signing and is marked so.
 
 Record a sign in the browser (MediaRecorder, webcam) or upload a short video
-of a single sign -> ranked predictions for the ten signs with confidence,
-hand/face detection rates, a per-stage timing breakdown, and the status of
-the separate facial tasks (affect, question marker), which are shown as
-unavailable because no facial classifier has been validated. With
-SLR_FACIAL_AFFECT=1 the experimental FER-2013 affect label is shown in that
-panel instead, marked as not validated on signing (src/facial_affect.py).
+of a single sign -> the plain-paired interpretation ("REALLY · Facial
+expression: Surprise", src/interpretation.py), ranked predictions for the
+ten signs with scores, hand/face detection rates, a per-stage timing
+breakdown, and the facial panel (expression scores; the question marker is
+shown as not available - no classifier).
 
 Routes:
     GET  /                 page
@@ -31,7 +35,10 @@ Usage:
 
 from __future__ import annotations
 
+import functools
+import hashlib
 import logging
+import subprocess
 import tempfile
 import threading
 import time
@@ -41,7 +48,7 @@ from pathlib import Path
 from flask import Flask, jsonify, redirect, render_template, request, url_for
 from werkzeug.exceptions import RequestEntityTooLarge
 
-from src import config, facial_analysis
+from src import config, facial_analysis, interpretation
 from src.inference import PredictorLoadError, SignPredictor, VideoInputError
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -54,11 +61,12 @@ MAX_HISTORY = 20
 TOP_K = 5
 UPLOAD_PREFIX = "slr_upload_"
 # Below this top-1 score the clip is reported as "no sign result" and the
-# user is asked to record/upload again. On the 126 saved test predictions
-# (hand_only_transformer/pipeline_eval_test.csv) 0.5 rejects 8 clips - 6
-# errors, 2 correct - and raises accuracy on accepted clips from 86.5% to
-# 90.7%. It does not catch confident errors or every out-of-vocabulary sign.
-MIN_CONFIDENCE = 0.5
+# user is asked to record/upload again. Confirmed project threshold: 0.55.
+# On the 126 saved test predictions (hand_only_transformer/
+# pipeline_eval_test.csv) it rejects 10 clips - 8 errors, 2 correct - and
+# raises accuracy on accepted clips from 86.5% to 92.2%. It does not catch
+# confident errors or every out-of-vocabulary sign.
+MIN_CONFIDENCE = 0.55
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
@@ -69,7 +77,7 @@ app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
 _predictor: SignPredictor | None = None
 _predictor_error: str | None = None
 try:
-    _predictor = SignPredictor()
+    _predictor = SignPredictor(facial_affect=config.WEBSITE_FACIAL_AFFECT_ENABLED)
     logger.info("MediaPipe warm-up took %.2fs", _predictor.warm_up())
 except PredictorLoadError as exc:
     _predictor_error = str(exc)
@@ -130,6 +138,7 @@ def _run_prediction(file) -> dict:
     }
     if "seconds" in result.facial_analysis["affect"]:  # experimental affect stage ran (after the sign pipeline)
         timings["facial_affect_seconds"] = result.facial_analysis["affect"]["seconds"]
+    accepted = result.top1.confidence >= MIN_CONFIDENCE
 
     return {
         "source_name": file.filename,
@@ -138,8 +147,9 @@ def _run_prediction(file) -> dict:
         "top1_label": result.top1.gloss,
         "top1_confidence": result.top1.confidence,
         # top1_* stay the raw model output; accepted says whether to show it as the answer.
-        "accepted": result.top1.confidence >= MIN_CONFIDENCE,
+        "accepted": accepted,
         "min_confidence": MIN_CONFIDENCE,
+        "interpretation": interpretation.combine(result.top1.display, accepted, result.facial_analysis["affect"]),
         "predictions": [(p.display, p.confidence) for p in result.predictions],
         "num_frames": result.num_frames,
         "hand_detection_rate": result.hand_detection_rate,
@@ -174,7 +184,11 @@ def _page(status: int = 200, **kwargs):
 
 @app.context_processor
 def _model_context() -> dict:
-    return {"model_name": _predictor.model_name if _predictor else "(no model loaded)"}
+    affect = getattr(_predictor, "affect_predictor", None)
+    return {
+        "model_name": _predictor.model_name if _predictor else "(no model loaded)",
+        "expression_model_name": f"{affect.model_name}, not validated on signing" if affect else "off",
+    }
 
 
 @app.after_request
@@ -229,8 +243,65 @@ def api_health():
             "profile": config.INFERENCE_PROFILE,
             "error": _predictor_error,
             "facial_analysis": facial_analysis.facial_outputs(),
+            "configuration": _configuration(),
         }
     ), (200 if _predictor is not None else 503)
+
+
+@functools.lru_cache(maxsize=None)
+def _sha256(path: Path) -> str | None:
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
+def _relative(path: Path | None) -> str | None:
+    if path is None:
+        return None
+    try:
+        return Path(path).resolve().relative_to(config.PROJECT_ROOT.resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
+@functools.lru_cache(maxsize=1)
+def _git_state() -> dict:
+    def git(*args: str) -> str | None:
+        try:
+            out = subprocess.run(["git", *args], cwd=config.PROJECT_ROOT, capture_output=True, text=True, timeout=5)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return out.stdout.strip() if out.returncode == 0 else None
+
+    status = git("status", "--porcelain")
+    return {"commit": git("rev-parse", "HEAD"), "uncommitted_changes": None if status is None else bool(status)}
+
+
+def _configuration() -> dict:
+    """What the website is running, so a consistency check can compare it
+    with the files the offline pipeline uses (scripts/check_web_parity.py)."""
+    p = _predictor
+    sign_ckpt = getattr(p, "checkpoint_path", None)
+    affect = getattr(p, "affect_predictor", None)
+    labels = getattr(p, "id_to_label", None)
+    return {
+        "sign_model": {
+            "checkpoint": _relative(sign_ckpt),
+            "sha256": _sha256(Path(sign_ckpt)) if sign_ckpt else None,
+            "mode": getattr(p, "mode", None),
+            "target_length": getattr(p, "target_length", None),
+            "labels": [labels[str(i)] for i in range(len(labels))] if labels else None,
+        },
+        "facial_expression_model": {
+            "enabled": affect is not None,
+            "model": getattr(affect, "model_name", None),
+            "checkpoint": _relative(getattr(affect, "checkpoint_path", None)),
+            "sha256": getattr(affect, "checkpoint_sha256", None),
+            "error": getattr(p, "affect_error", None),
+        },
+        "min_confidence": MIN_CONFIDENCE,
+        "top_k": TOP_K,
+        "max_frames": MAX_FRAMES,
+        "git": _git_state(),
+    }
 
 
 @app.route("/clear-history", methods=["POST"])

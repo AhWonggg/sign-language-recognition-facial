@@ -22,26 +22,28 @@ NumPy, pandas, scikit-learn, SciPy, Flask.
 | Face-only failure analysis | ✅ done | `scripts/diagnose_face_only.py` |
 | CNN (frozen MobileNetV3-Small) vs Transformer: accuracy, size, training time, latency, memory | ✅ done | `scripts/train_custom10_cnn.py`, `scripts/benchmark_latency.py` |
 | Fine-tuned CNN (matched tuning grid, GPU-trained, CPU-scored) and CPU-vs-GPU training comparison | ✅ done (1–2 Nov) | `docs/cnn_finetune_protocol.md`, `scripts/train_custom10_cnn_finetune.py`, `scripts/analyze_custom10_devices.py` |
-| Web prototype: browser recording + upload, JSON API, error handling, temp-file privacy, timing display | ✅ implemented and covered by automated tests; 🟡 real-camera and user testing pending | `app.py`, `templates/index.html` |
-| Facial affect and question-marker classifiers | ⏳ question marker **not implemented** (no labelled data). Affect: **experimental FER-2013 pilot** (5 classes, ResNet-18, test macro-F1 0.754 ± 0.006 on FER-2013 itself), not validated on signing, **off by default** in the app (`SLR_FACIAL_AFFECT=1`) | `docs/fer2013_results.md`, `docs/facial_tasks_feasibility.md`, `src/facial_analysis.py`, `src/facial_affect.py` |
-| Test with an additional person | ⏳ planned | `docs/participant_test_checklist.md` |
+| Web prototype (multimodal): hand-only sign + separate facial expression, shown as a plain pair; browser recording + upload, JSON API, error handling, temp-file privacy, timing display, "no sign result" below a top-1 score of 0.55 | ✅ implemented and covered by automated tests; website-vs-offline consistency check (126 clips) in `outputs/custom10/web_parity/`; 🟡 real-camera self-test in progress | `app.py`, `templates/index.html`, `src/interpretation.py`, `scripts/check_web_parity.py` |
+| Facial affect and question-marker classifiers | ⏳ question marker **not implemented** (no labelled data). Affect: **experimental FER-2013 pilot** (5 classes, ResNet-18, test macro-F1 0.754 ± 0.006 on FER-2013 itself), not validated on signing; **on by default in the website** as the facial-expression half of the multimodal output (`SLR_FACIAL_AFFECT=0` turns it off), off by default for offline scripts | `docs/fer2013_results.md`, `docs/facial_tasks_feasibility.md`, `src/facial_analysis.py`, `src/facial_affect.py` |
+| Website self-test (developer's own recordings, functional check only, not a dataset) | 🟡 in progress (recorded 4 Nov; results not yet added) | — |
 | Repository audit: tensor integrity, train/inference parity, metric reproducibility, missing-hand robustness, CNN sensitivity, request serialization | ✅ done (23 Oct) | `docs/repository_audit.md` |
 
 ### Results so far (test split: 126 clips, 13 unseen signers; mean ± SD over 5 seeds)
 
 | Model | Top-1 | Macro-F1 | End-to-end latency per clip (CPU) |
 |---|---|---|---|
-| Hand-only Transformer (**production model**) | 0.878 ± 0.011 | 0.876 ± 0.011 | 1.40 s |
+| Hand-only Transformer (**baseline**, and the sign model of the multimodal website) | 0.878 ± 0.011 | 0.876 ± 0.011 | 1.40 s |
 | Hand + pose Transformer | 0.868 ± 0.016 | 0.864 ± 0.017 | — |
 | Face-only Transformer | 0.103 ± 0.017 (chance) | 0.019 ± 0.003 | — |
-| Hand + face joint Transformer | 0.905 ± 0.024 | 0.901 ± 0.027 | 2.08 s |
+| Hand + face joint Transformer (experimental comparison) | 0.905 ± 0.024 | 0.901 ± 0.027 | 2.08 s |
 | Hand + face + pose joint Transformer | 0.856 ± 0.018 | 0.850 ± 0.018 | 2.93 s |
 | Fine-tuned MobileNetV3-Small + Transformer head (pixels) | 0.405 ± 0.050 | 0.391 ± 0.054 | 0.26 s |
 | Frozen MobileNetV3-Small + Transformer head (pixels) | 0.208 ± 0.064 | 0.176 ± 0.091 | 0.26 s |
 
 Hand + face vs hand-only: +2.7 points, signer-cluster bootstrap 95% CI [−0.0,
 +5.7], Holm p = 0.18. **Not a significant improvement**, so the prototype keeps
-the hand-only model; trained on a GPU, face + hand scored 0.863, below hand-only.
+the hand-only model for the sign and uses the face for the separate facial-expression
+output; face + hand stays an experimental comparison. Trained on a GPU, face + hand
+scored 0.863, below hand-only.
 The fine-tuned CNN is 5.4× faster but 47 points less accurate (frozen: 67). Latencies
 were measured on 1 Nov on an idle laptop. Full tables, per-class results, confusion
 analysis and the CPU/GPU training comparison are in the report.
@@ -55,10 +57,11 @@ flowchart TD
     C --> D[MediaPipe HandLandmarker<br/>+ FaceLandmarker, reported only<br/>+ PoseLandmarker if the model uses pose]
     D --> E[Feature preparation<br/>hand features 132-d per frame<br/>zero-fill missing frames<br/>pad/truncate to 134 + mask]
     E --> F[Transformer encoder<br/>attention pooling → 10 logits]
-    F --> G[Top-5 ranked signs + confidence]
+    F --> G[Top-5 ranked signs + score<br/>top-1 below 0.55 → 'no sign result']
     D --> H[Detection rates + low-detection warnings]
-    B --> I[Facial affect / question marker:<br/>status 'not available', no label<br/>affect: experimental FER-2013 label only if SLR_FACIAL_AFFECT=1]
-    G & H & I --> J[Result page / JSON with per-stage timings]
+    C --> I[Facial-expression model, separate stage:<br/>16 sampled frames → face crop 48×48<br/>FER-2013 ResNet-18 → happy / angry / sad / surprise / neutral<br/>on by default in the website; SLR_FACIAL_AFFECT=0 turns it off]
+    G & I --> P["Plain pairing (src/interpretation.py)<br/>e.g. REALLY · Facial expression: Surprise<br/>no contextual meaning added"]
+    P & H --> J[Result page / JSON with per-stage timings<br/>question marker: 'not available']
     J --> K[Temp dir deleted]
 ```
 
@@ -75,12 +78,13 @@ flowchart TD
 | `src/models/model_factory.py`, `src/models/fusion_variants.py` | Landmark Transformer variants per modality mode |
 | `src/models/cnn_baseline.py` | Frozen MobileNetV3-Small frame encoder + Transformer head |
 | `src/inference.py` | Production predictor: video → landmarks → model → ranked signs, timings, detection rates |
-| `src/facial_analysis.py` | Status of the separate facial tasks (currently unavailable, not validated) |
+| `src/facial_analysis.py` | Status of the separate facial tasks (affect: experimental, not validated on signing; question marker: not available) |
+| `src/facial_affect.py`, `src/interpretation.py` | Facial-expression stage (FER-2013 model on face crops); plain sign + expression pairing shown by the website |
 | `src/stats.py` | McNemar, signer-cluster bootstrap, Holm, Wilcoxon, Wilson CI |
 | `scripts/` | Dataset build/audit, extraction, training, seed sweep, CNN, diagnosis, benchmarking, analysis |
 | `outputs/models/custom10/` | Trained runs (metrics, configs, per-clip predictions; seed/CNN checkpoints are git-ignored) |
 | `outputs/custom10/` | Dataset audit, detection report, analysis tables, latency benchmark, face diagnosis |
-| `docs/` | Reports. Capstone 2: `capstone2_evaluation_report.md`, `facial_tasks_feasibility.md`, `participant_test_checklist.md`; Capstone 1: `custom10_part1_report.md`, `custom10_part2_findings_and_roadmap.md` |
+| `docs/` | Reports. Capstone 2: `capstone2_evaluation_report.md`, `facial_tasks_feasibility.md`, `fer2013_results.md`, `cnn_finetune_protocol.md`; Capstone 1: `custom10_part1_report.md`, `custom10_part2_findings_and_roadmap.md` |
 | `tests/` | Automated tests (see below) |
 
 ## Setup
@@ -105,8 +109,10 @@ The videos are **not** in the repository. You need:
 
 Clips go to `dataset/videos/<video_id>.mp4`. `dataset/`, extracted landmarks,
 CNN embeddings and uploads are git-ignored. No self-recorded data is used
-(`config.SELF_RECORDED_ENABLED = False`); recording people would first need
-ethics approval.
+for training or quantitative evaluation (`config.SELF_RECORDED_ENABLED = False`).
+The developer's own recordings are used only to self-test the website (camera
+input, detection, displayed results); they are not a research dataset and are
+not distributed.
 
 ## Commands
 
@@ -132,8 +138,9 @@ python scripts/analyze_custom10_seeds.py                   # tables, paired test
 # End-to-end check of the production predictor on raw test videos
 python scripts/evaluate_custom10.py
 
-# Prototype
-python app.py                                              # http://127.0.0.1:5000
+# Prototype (multimodal website: sign + facial expression)
+python app.py                                              # http://127.0.0.1:5000 ; set SLR_FACIAL_AFFECT=0 for sign only
+python scripts/check_web_parity.py                         # with the website running: 126 test clips, website vs offline
 python scripts/run_webcam_demo.py                          # OpenCV window demo
 
 # Tests
@@ -154,7 +161,8 @@ checkouts; archived suites may touch data.
 - Variant mapping and exclusions were judged by a non-signer and need confirming by an ASL-fluent person.
 - Hands appear in only 43.8% of frames (rest periods). Face features mostly encode signer identity.
 - Facial affect and question marking: no labelled signer data. The FER-2013 affect pilot (`docs/fer2013_results.md`) is evaluated on FER-2013 only (non-signers); on signer clips its output has no ground truth. See `docs/facial_tasks_feasibility.md` for the question task (ASLLRP annotations).
-- The prototype is record-then-predict (~1.3 s per clip), not continuous real-time. It has not yet been tried with a real browser camera or by another person.
+- The prototype is record-then-predict (~1.3 s per clip), not continuous real-time. Real-camera self-testing of the website is in progress.
+- The website is multimodal: the hand-only model gives the sign, a separate FER-2013 model gives the facial expression, and the two are shown as a plain pair ("REALLY · Facial expression: Surprise"). The expression model has not been validated on signing faces. Combinations are never turned into contextual words ("doubtful"), because no sign × emotion table has been validated.
 - MediaPipe per-frame inference dominates latency. Landmarker start-up is only ~20–90 ms per request, and trackers are deliberately not reused across clips (VIDEO-mode state would leak between uploads). Not running FaceLandmarker for a hand-only model (`SLR_REPORT_FACE=0`) saves ~0.55 s per clip.
 - Removing 75% of hand detections drops hand-only accuracy to 56.7%. Hand + face and hand + pose degrade less (see report §5.4).
 - A fine-tuned or hand-cropped CNN (needs GPU) was not tested.

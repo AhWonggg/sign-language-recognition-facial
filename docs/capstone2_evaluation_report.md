@@ -20,9 +20,9 @@ re-generated. Nothing is estimated or filled in by hand.
 | RQ1: does face/pose information improve on hand-only? | **No reliable improvement.** Hand + face averages +2.7 points over hand-only (90.5% vs 87.8%, 5 seeds). The 95% signer-cluster CI [−0.0, +5.7] touches zero and the Holm-adjusted p is 0.18. Adding pose, alone or with face, is slightly worse (not significant). Face alone is at chance (10.3%). The same face + hand recipe trained on a GPU scored 86.3%, below hand-only (88.1% on GPU), so the face's advantage is smaller than the variation from changing the training device. | §5, §7.3 |
 | Why does face-only fail? | (1) The face-only Transformer **cannot even fit the training set** (train acc ≤ 16%). Its input differs very little from clip to clip compared with the mean face shape. Standardizing the input raises train acc to about 55% but test only to 13–17%. (2) Face features identify the **signer** (79% vs 3.4% chance), which cannot transfer to unseen test signers. (3) A face signal does exist but is weak: a linear probe reaches 24% (p < 10⁻⁵ vs chance). | §6 |
 | RQ2: ImageNet CNN vs landmark Transformer | The landmark Transformer is **much more accurate**: 87.8% ± 1.1 vs 40.5% ± 5.0 for a **fully fine-tuned** MobileNetV3-Small (difference −47 points, CI [−55, −39]) and 20.8% ± 6.4 for the frozen one. Both CNNs had the same tuning budget, stopping rule and seeds as the Transformer. Fine-tuning doubles the CNN's accuracy, but it reaches ≈ 100% train accuracy and transfers poorly to unseen signers. The gap is the same whether the models are trained on CPU or GPU. Both CNNs are **5.4× faster** end to end (259 vs 1,395 ms per clip) because MediaPipe hand tracking dominates the Transformer's latency. | §7 |
-| RQ3: is the prototype fast enough for practical use? | Record-then-predict: about 1.4 s per clip for the hand-only model and 2.1 s as the app currently runs it (face detection is also run, for reporting). Continuous real-time interpretation is not implemented. | §8 |
+| RQ3: is the prototype fast enough for practical use? | Record-then-predict: about 1.4 s per clip for the hand-only sign model alone. The multimodal website (hand-only sign + separate facial expression, shown as a plain pair) answers in **2.6 s per request** on average (0.27 s of it for the expression), and gives exactly the offline pipeline's outputs on all 126 test clips. Continuous real-time interpretation is not implemented. In the developer's self-test the expression matched the intended one on 22/43 attempts; it misses sad and surprise and is biased by dim light (§8.3). | §8 |
 | Robustness to missing hands | Removing 25% of hand detections barely matters (hand-only 87.8% → 87.1%). At 75% removed, hand-only falls to 56.7%, while face+hand (83.2%) and hand+pose (73.5%) degrade less. Face and pose information buys robustness to missing hands that clean accuracy does not show. Simulated, random drops only. | §5.4 |
-| Facial affect / question marker | Question marker **not implemented** (no labelled data). Affect: **experimental FER-2013 pilot added 29 Oct** (test macro-F1 0.754 ± 0.006 on FER-2013, not validated on signing); off by default in the prototype, which otherwise shows both tasks as "not available". | `docs/fer2013_results.md`, `docs/facial_tasks_feasibility.md` |
+| Facial affect / question marker | Question marker **not implemented** (no labelled data). Affect: **experimental FER-2013 pilot added 29 Oct** (test macro-F1 0.754 ± 0.006 on FER-2013, not validated on signing). Since 5 Nov it is the facial-expression half of the multimodal website, paired with the sign as plain text (§8.0). | `docs/fer2013_results.md`, `docs/facial_tasks_feasibility.md` |
 
 ---
 
@@ -500,28 +500,123 @@ sampling, other backbones (protocol §10).
 
 ## 8. Prototype (RQ3) 🟡
 
+### 8.0 Model roles and data used
+
+- **Intended prototype: multimodal interpretation.** The system is meant to report the sign recognised from the
+  hand gestures *together with* the facial expression, so that emotional meaning lost in isolated-sign
+  recognition is kept: REALLY with a surprised face and REALLY with a sad face carry different meanings. Facial-expression
+  interpretation is therefore a core part of the research objective, which is why the facial-affect pilot
+  (`docs/fer2013_results.md`) is within scope.
+- **Sign component: the hand-only sign model** (`hand_only_transformer`). It is also the baseline every other model
+  is compared against (§5, §7). The face + hand model's gain was not significant (§5.2), so the face is used for the
+  expression, not for the sign.
+- **Facial-expression component: the FER-2013 ResNet-18** (`docs/fer2013_results.md`). It runs independently of the
+  sign model on face crops from the same clip and gives one of happy, angry, sad, surprise, neutral.
+- **Combined output: plain pairing** (`src/interpretation.py`), e.g. "REALLY · Facial expression: Surprise". The pair
+  is never turned into a contextual word such as "doubtful" or "frustrated": no sign × emotion interpretation table
+  has been validated, so such readings are illustrative examples and future work only. A sign below the 0.55
+  threshold gives "no sign result" (the expression is still listed in the facial panel). With no face found, the
+  pair reads "Facial expression: no face detected".
+- **Face-inclusive sign models** (face + hand and the others in §5) answer RQ1: whether face *landmarks* help decide
+  *which sign* was made. They output a sign, not an emotion. The face + hand joint Transformer is kept as an
+  **experimental comparison**, not as the prototype's model.
+- **Implementation status: implemented and tested** (automated route tests, §8.2 consistency check). The
+  facial-expression model has **not been validated on signing faces**: FER-2013 is posed photos of non-signers, and
+  ASL grammar also moves the face. The website labels it accordingly. `SLR_FACIAL_AFFECT=0` runs the website as
+  sign only; offline scripts stay sign-only by default.
+- **Data.** WLASL and ASL Citizen are the only data used for training and quantitative evaluation (§2–§7). The
+  developer's own recordings are used only while self-testing the website, to check that camera input, detection
+  and the displayed results work. They are not a research dataset, are not used for training, and are not
+  distributed.
+
+### 8.1 Workflow and criteria
+
 `app.py` + `templates/index.html`. Workflow: record in the browser
 (MediaRecorder, WebM) or upload → validate (extension, non-empty, ≤ 100 MB,
 ≤ 450 frames) → decode (OpenCV) → MediaPipe → pad + mask → Transformer → top-5
-ranked signs. The page then shows the hand/face detection rates, a
-per-stage timing table, and the facial-task panel ("not available"; with
-`SLR_FACIAL_AFFECT=1`, an experimental FER-2013 affect label, see
-`docs/fer2013_results.md`). JSON
-API: `POST /api/predict`, `GET /api/health`.
+ranked signs; then, as a separate stage on the same decoded frames, the
+facial-expression model → plain pairing. The page shows the interpretation
+first, then the ranked signs, the hand/face detection rates, a per-stage timing
+table, and the facial panel (expression scores; question marker "not available").
+JSON API: `POST /api/predict` (adds an `interpretation` object), `GET /api/health`
+(adds a `configuration` block with checkpoint SHA-256s, label order, threshold and
+commit, used by the consistency check).
 
 | Criterion | Status | Evidence |
 |---|---|---|
-| Latency | ✅ measured (1 Nov): 1.40 s mean / 2.43 s p95 (hand-only model), 2.11 s mean as configured (face detection for reporting); about 10% slower than the 22 Oct session (1.27 s / 1.81 s), see §7.4 | §7.4 |
+| Latency | ✅ measured (1 Nov, idle machine): 1.40 s mean / 2.43 s p95 (hand-only model), 2.11 s mean with face detection; about 10% slower than the 22 Oct session (1.27 s / 1.81 s), see §7.4. **Multimodal website (5 Nov, 126 test clips through the website, machine not idle):** whole request 2.57 s mean / 2.41 s median / 3.92 s p95, of which the facial-expression stage is 0.27 s | §7.4, `outputs/custom10/web_parity/summary.json` |
+| Website = offline pipeline | ✅ tested 5 Nov: all 126 test clips uploaded to the running website; sign, ranked scores, frames, detection rates, accept/reject, facial expression and interpretation identical to the offline pipeline (score difference 0.0) and to the saved evaluation files; configuration hashes match; repeated requests identical (5/5) | §8.2 |
+| Multimodal output | ✅ implemented and tested: plain pairing, "no sign result" below 0.55, "no face detected" without a face | `src/interpretation.py`, `tests/test_app.py` |
 | Robustness / error handling | ✅ tested: missing file 400, wrong type 415, empty 400, too large 413, undecodable or over-long 422, inference failure 500, model missing 503 | `tests/test_app.py` |
-| Privacy | ✅ tested: each upload goes to a fresh OS temp directory, deleted on success *and* on every failure path; history is in memory only; nothing leaves the machine; host 127.0.0.1 | `tests/test_app.py` |
+| Privacy | ✅ tested: each upload goes to a fresh OS temp directory, deleted on success *and* on every failure path; history is in memory only; the app sends no video or result anywhere; host 127.0.0.1. 🟡 *Observed 5 Nov:* the MediaPipe library itself logged failed attempts to send its usage telemetry ("clearcut uploader: Failed to send"). What that telemetry contains, and how to switch it off, has not been checked yet | `tests/test_app.py` |
 | Concurrency | ✅ tested: predictions are serialized by a lock (Flask's dev server is threaded; the predictor is not thread-safe). The test fails if the lock is removed. | `tests/test_app.py::test_concurrent_requests_are_serialized` |
 | Missing landmarks | ✅ tested: a video with no hands returns a prediction plus a "Hand detected in only 0% of frames" warning, not an error | `tests/test_app.py` |
+| Rejection threshold | ✅ confirmed at **0.55**: a clip whose top-1 score is below 0.55 is shown as "no sign result" and the user is asked to record again. Rescored from the saved test predictions (126 clips, no re-run): hand-only rejects 10 (8 wrong, 2 correct), accuracy on accepted clips 86.5% → 92.2%; face + hand rejects 5 (3 wrong, 2 correct), 88.9% → 90.9%. Confident errors are not caught. | `app.py` (`MIN_CONFIDENCE`), `outputs/models/custom10/{hand_only,face_hand_joint}_transformer/pipeline_eval_test.csv` |
 | Score presentation | ✅ shown as "model score" with a note that softmax scores rank the ten signs but are not calibrated probabilities, and that an out-of-vocabulary sign still gets ten scores | `templates/index.html` |
 | Security | 🟡 basic: no user-supplied paths, Jinja autoescaping, `nosniff`/`DENY`/`no-referrer`/Permissions-Policy headers. No auth or CSRF (single-user local tool) | `app.py` |
 | Accessibility | 🟡 implemented, not user-tested: labelled controls, ARIA live status, `role=alert` errors, focus outlines, keyboard-operable, dark mode, reduced motion | `templates/index.html` |
 | Browser recording | 🟡 code done; WebM (VP8) decoding is tested. **Not tested with a real camera here** (no camera in this environment) | `tests/test_app.py::test_webm_recordings_can_be_decoded` |
-| Usability with another person | ⏳ not performed; checklist ready | `docs/participant_test_checklist.md` |
+| Website self-test (developer's own recordings; functional check, not a dataset) | 🟡 150 recorded clips run through the website (§8.3); functional tests with the browser camera still to do | §8.3 |
 | Real-time continuous interpretation | Not implemented, by design (record-then-predict) | — |
+
+### 8.2 Website consistency check (5 Nov)
+
+The website and the offline pipeline share the same code (`SignPredictor`, the FER-2013 `AffectPredictor`,
+`src/interpretation.py`), so the check targets the web route itself: upload, temporary directory, validation,
+loaded configuration, threshold and JSON response. `scripts/check_web_parity.py` uploads each of the 126 test clips
+to the running website (`POST /api/predict`, the same function as the page's `/predict`). It then runs the offline
+pipeline on the same file and compares every field.
+
+| Check | Result |
+|---|---|
+| Configuration (`/api/health` vs files on disk): sign checkpoint SHA-256, mode `hand`, label order, sequence length 134, expression checkpoint SHA-256, threshold 0.55 | 8/8 match |
+| Top-1 sign, ranked labels, frames, hand/face detection rates, accept/reject | 126/126 identical |
+| Sign scores, facial-expression scores | maximum difference 0.0 |
+| Facial expression, combined interpretation | 126/126 identical |
+| Against the saved offline files (`pipeline_eval_test.csv`, `affect_on_signer_test_clips.csv`) | 126/126 |
+| Same clip posted twice | 5/5 identical |
+
+On these clips the website gives 86.5% raw top-1, rejects 10 clips at 0.55, and is 92.2% correct on the 116 it
+accepts, which is the offline figure. Evidence: `outputs/custom10/web_parity/{parity.csv,summary.json}`. Not covered
+by the script: recording in the browser (WebM decoding is covered by a unit test) and how the page looks. Those are
+part of the self-test.
+
+### 8.3 Website self-test (developer, exploratory)
+
+The developer recorded 150 attempts of the ten signs: normal set-up (N, 50), 45° side angle (SA, 30), dim light (DL,
+30), busy background (BB, 30) and a final re-check (R, 10). Each clip was uploaded to the website. These are the
+developer's own posed recordings from one non-fluent signer. They check that the website behaves sensibly; they are
+not a dataset and do not measure model accuracy. All attempts are counted as valid (they have not yet been reviewed
+for performance mistakes).
+
+| Condition | n | Sign raw top-1 (Wilson 95%) | Accepted correct / wrong / rejected (0.55) |
+|---|---|---|---|
+| N | 50 | 78.0% (64.8–87.2) | 34 / 8 / 8 |
+| SA | 30 | 53.3% (36.1–69.8) | 16 / 9 / 5 |
+| DL | 30 | 63.3% (45.5–78.1) | 19 / 9 / 2 |
+| BB | 30 | 66.7% (48.8–80.8) | 18 / 8 / 4 |
+| R | 10 | 60.0% (31.3–83.2) | 6 / 3 / 1 |
+
+Experimental comparison (face + hand sign model, same clips, offline): 78.0 / 53.3 / 80.0 / 73.3 / 60.0%. With one
+signer and overlapping intervals, this is not evidence that the face helps the sign.
+
+**Facial expression.** In the N condition 43 attempts were performed with an intended expression. The website's
+expression matched it on **22/43 (51.2%, Wilson 36.8–65.4%)**. By intended expression:
+
+| Intended | Matched | Website said instead |
+|---|---|---|
+| Happy | 8/10 | neutral 2 |
+| Neutral | 10/11 | angry 1 |
+| Angry | 4/9 | neutral 5 |
+| Sad | 0/6 | neutral 3, angry 3 |
+| Surprise | 0/7 | neutral 6, angry 1 |
+
+Lighting changes the output strongly. Dim-light clips were labelled "sad" 29 times out of 30, and busy-background
+clips "sad" 17 times out of 30. No expression was specified for those attempts, so they can't be scored, but a
+near-uniform "sad" under dim light points to a lighting effect (the normal-light clips gave "sad" 0 times out of 50).
+So the expression output works for clear happy and neutral faces in good light, misses sad and surprise, and
+appears to be biased by lighting. This fits a FER-2013
+model that has not been validated on signing (§8.0, `docs/fer2013_results.md` §8).
 
 ## 9. Threats to validity and limitations
 
@@ -549,8 +644,9 @@ API: `POST /api/predict`, `GET /api/health`.
   stopping rule as the Transformer, but it sees the whole frame at 32 frames per clip. A hand-cropped CNN,
   denser sampling or another backbone could narrow the gap. Patience 15 may also stop the CNN early: a
   100-epoch diagnostic run's validation loss was still falling at epoch 93 (§7.2).
-- **Prototype:** not yet tried by another person or with a real browser
-  camera on this machine.
+- **Prototype:** testing is limited to the developer's own self-test of the
+  website (real camera, in progress). Single-signer results are functional
+  checks, not a measure of model accuracy.
 
 ## 10. Completed vs planned
 
@@ -563,7 +659,9 @@ API: `POST /api/predict`, `GET /api/health`.
 | CNN vs Transformer: accuracy, size, training time, latency, throughput, memory | ✅ |
 | Prototype: recording, JSON API, error handling, temp-file privacy, timing display | ✅ implemented and tested (automated) |
 | Facial affect / question-marker classifiers | ⏳ question marker not implemented; affect: experimental FER-2013 pilot, not validated on signing (`docs/fer2013_results.md`) |
-| Test with another person | ⏳ planned (checklist ready; ethics question to the supervisor) |
+| Website self-test (developer only) | 🟡 150 clips run through the website (§8.3); browser-camera functional tests still to do |
+| Multimodal website output (hand-only sign + facial expression, plain pairing) | ✅ implemented and tested (§8.0, §8.2) |
+| Website = offline pipeline consistency check (126 clips) | ✅ passed (§8.2) |
 | Real-camera browser test, accessibility check with a screen reader | ⏳ planned |
 | Fine-tuned CNN: matched tuning grid, 5 seeds, CPU scoring, CPU/GPU parity (GPU-trained) | ✅ (§7.2) |
 | CPU-trained vs GPU-trained runs (hand, face + hand, fine-tuned CNN); idle-machine training cost and latency | ✅ (§7.3, §7.4) |

@@ -1,6 +1,8 @@
 """Experimental facial-affect stage: the FER-2013 pilot model
-(docs/fer2013_results.md) applied to a sign clip. Off unless
-config.FACIAL_AFFECT_ENABLED (SLR_FACIAL_AFFECT=1).
+(docs/fer2013_results.md) applied to a sign clip. On in the website
+(config.WEBSITE_FACIAL_AFFECT_ENABLED), where src/interpretation.py pairs
+its label with the sign; off by default for SignPredictor elsewhere
+(config.FACIAL_AFFECT_ENABLED). SLR_FACIAL_AFFECT=0/1 sets both.
 
 Kept apart from sign prediction: it has its own FaceLandmarker (IMAGE mode,
 stateless between frames), runs only after the sign result exists, and its
@@ -77,6 +79,8 @@ class AffectPredictor:
         self.model.load_state_dict(ckpt["model"])
         self.model.eval()
         self.max_frames = max_frames
+        self.checkpoint_path = checkpoint
+        self.checkpoint_sha256 = selection["selected_checkpoint_sha256"]  # verified above
         self.model_name = f"FER-2013 {self.arch} (seed {selection['selected_seed']})"
         self._face = FaceLandmarkerModel(running_mode="IMAGE")
 

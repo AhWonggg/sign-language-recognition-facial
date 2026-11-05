@@ -1,0 +1,127 @@
+video_id,true,web_top1,offline_top1,top1_match,ranked_labels_match,max_score_diff,frames_match,detection_rates_match,web_accepted,accepted_match,web_expression,offline_expression,expression_match,max_expression_score_diff,web_interpretation,interpretation_match,matches_saved_sign_eval,matches_saved_expression_eval,web_request_seconds,web_pipeline_seconds,web_expression_seconds
+asl_citizen_P15_258135021561094-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,angry,angry,True,0.0,SORRY · Facial expression: Angry,True,True,True,3.125,2.831,0.275
+asl_citizen_P17_8594289353554898-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,SORRY · Facial expression: Neutral,True,True,True,2.461,2.176,0.272
+asl_citizen_P18_14951164356135682-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,SORRY · Facial expression: Neutral,True,True,True,1.775,1.491,0.271
+asl_citizen_P22_010369524824967558-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,SORRY · Facial expression: Neutral,True,True,True,1.884,1.592,0.272
+asl_citizen_P35_1812960858393966-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,SORRY · Facial expression: Neutral,True,True,True,2.858,2.566,0.264
+asl_citizen_P35_8284103400294454-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,SORRY · Facial expression: Neutral,True,True,True,2.561,2.231,0.305
+asl_citizen_P42_6724466474942836-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,SORRY · Facial expression: Neutral,True,True,True,3.6,3.276,0.297
+asl_citizen_P48_9645970507449169-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,sad,sad,True,0.0,SORRY · Facial expression: Sad,True,True,True,3.169,2.861,0.268
+asl_citizen_P49_7965960158855614-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,SORRY · Facial expression: Neutral,True,True,True,2.011,1.716,0.271
+asl_citizen_P6_5157432639091493-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,SORRY · Facial expression: Neutral,True,True,True,2.132,1.821,0.292
+asl_citizen_P6_5199425437483545-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,SORRY · Facial expression: Neutral,True,True,True,2.277,1.995,0.257
+asl_citizen_P9_7585555932220547-SORRY,sorry,sorry,sorry,True,True,0.0,True,True,True,True,angry,angry,True,0.0,SORRY · Facial expression: Angry,True,True,True,4.407,4.083,0.293
+62967,what,stop,stop,True,True,0.0,True,True,True,True,angry,angry,True,0.0,STOP · Facial expression: Angry,True,True,True,1.82,1.476,0.318
+asl_citizen_P15_8745067191819265-WHAT 2,what,what,what,True,True,0.0,True,True,True,True,angry,angry,True,0.0,WHAT · Facial expression: Angry,True,True,True,4.506,4.216,0.261
+asl_citizen_P17_46005351531190786-WHAT 2,what,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,2.2,1.915,0.261
+asl_citizen_P18_8880006166221515-WHAT 2,what,what,what,True,True,0.0,True,True,True,True,angry,angry,True,0.0,WHAT · Facial expression: Angry,True,True,True,2.401,2.114,0.264
+asl_citizen_P22_404671863993352-WHAT 2,what,what,what,True,True,0.0,True,True,True,True,sad,sad,True,0.0,WHAT · Facial expression: Sad,True,True,True,1.506,1.22,0.271
+asl_citizen_P22_6718223980213671-WHAT 2,what,fine,fine,True,True,0.0,True,True,True,True,angry,angry,True,0.0,FINE · Facial expression: Angry,True,True,True,1.611,1.23,0.365
+asl_citizen_P35_30590478365410667-WHAT 2,what,what,what,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WHAT · Facial expression: Neutral,True,True,True,2.25,1.965,0.268
+asl_citizen_P42_6451705780589494-WHAT 2,what,what,what,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WHAT · Facial expression: Neutral,True,True,True,2.695,2.352,0.315
+asl_citizen_P47_48553283978859585-WHAT 2,what,what,what,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WHAT · Facial expression: Neutral,True,True,True,3.329,3.046,0.259
+asl_citizen_P48_7084601978683813-WHAT 2,what,what,what,True,True,0.0,True,True,True,True,sad,sad,True,0.0,WHAT · Facial expression: Sad,True,True,True,2.511,2.211,0.281
+asl_citizen_P49_0902884729181257-WHAT 2,what,what,what,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WHAT · Facial expression: Neutral,True,True,True,1.562,1.262,0.283
+asl_citizen_P49_9155674205578053-WHAT 2,what,what,what,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WHAT · Facial expression: Neutral,True,True,True,2.554,2.262,0.268
+asl_citizen_P6_9031186843157322-WHAT 2,what,sorry,sorry,True,True,0.0,True,True,False,True,neutral,neutral,True,0.0,(no sign result),True,True,True,2.067,1.772,0.278
+asl_citizen_P9_16203881271680576-WHAT 2,what,sorry,sorry,True,True,0.0,True,True,False,True,angry,angry,True,0.0,(no sign result),True,True,True,3.939,3.63,0.285
+69445,really,really,really,True,True,0.0,True,True,True,True,happy,happy,True,0.0,REALLY · Facial expression: Happy,True,True,True,3.871,3.473,0.338
+asl_citizen_P15_6569272275713307-REALLY,really,really,really,True,True,0.0,True,True,True,True,angry,angry,True,0.0,REALLY · Facial expression: Angry,True,True,True,3.44,2.976,0.439
+asl_citizen_P17_5912119864011021-REALLY,really,go,go,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,GO · Facial expression: Neutral,True,True,True,2.134,1.843,0.273
+asl_citizen_P18_9407815519770177-REALLY,really,really,really,True,True,0.0,True,True,True,True,happy,happy,True,0.0,REALLY · Facial expression: Happy,True,True,True,2.35,2.06,0.272
+asl_citizen_P22_17947981022974036-REALLY,really,really,really,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,REALLY · Facial expression: Neutral,True,True,True,1.605,1.312,0.277
+asl_citizen_P35_5282378888311965-REALLY,really,really,really,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,REALLY · Facial expression: Neutral,True,True,True,1.938,1.652,0.27
+asl_citizen_P42_48057975889534643-REALLY,really,really,really,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,REALLY · Facial expression: Neutral,True,True,True,2.323,2.004,0.295
+asl_citizen_P47_20285956576490838-REALLY,really,really,really,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,REALLY · Facial expression: Neutral,True,True,True,3.21,2.903,0.287
+asl_citizen_P48_38972976252907654-REALLY,really,really,really,True,True,0.0,True,True,True,True,sad,sad,True,0.0,REALLY · Facial expression: Sad,True,True,True,2.501,2.222,0.259
+asl_citizen_P49_7501055819897349-REALLY,really,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,1.331,1.051,0.264
+asl_citizen_P6_2816661891091392-REALLY,really,come,come,True,True,0.0,True,True,False,True,neutral,neutral,True,0.0,(no sign result),True,True,True,1.41,1.115,0.277
+asl_citizen_P9_21728674123075908-REALLY,really,really,really,True,True,0.0,True,True,True,True,angry,angry,True,0.0,REALLY · Facial expression: Angry,True,True,True,3.087,2.806,0.261
+asl_citizen_P9_4730809052488725-REALLY,really,really,really,True,True,0.0,True,True,True,True,angry,angry,True,0.0,REALLY · Facial expression: Angry,True,True,True,3.808,3.525,0.259
+asl_citizen_P15_6266741051790852-OK,ok,ok,ok,True,True,0.0,True,True,True,True,angry,angry,True,0.0,OKAY · Facial expression: Angry,True,True,True,4.821,4.506,0.277
+asl_citizen_P17_9759813192587696-OK,ok,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,2.176,1.871,0.285
+asl_citizen_P18_017520927484665938-OK,ok,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,2.891,2.553,0.317
+asl_citizen_P22_2795008669013317-OK,ok,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,1.625,1.325,0.283
+asl_citizen_P35_14498064704076463-OK,ok,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,2.267,1.993,0.257
+asl_citizen_P42_7305424734559558-OK,ok,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,2.208,1.897,0.29
+asl_citizen_P47_8271131552601028-OK,ok,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,3.513,3.236,0.254
+asl_citizen_P48_2523790933236125-OK,ok,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,3.035,2.739,0.262
+asl_citizen_P49_5940829370614598-OK,ok,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,2.102,1.831,0.254
+asl_citizen_P9_7268076203273222-OK,ok,ok,ok,True,True,0.0,True,True,True,True,angry,angry,True,0.0,OKAY · Facial expression: Angry,True,True,True,2.975,2.694,0.258
+asl_citizen_P15_8329988968480724-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,angry,angry,True,0.0,FINE · Facial expression: Angry,True,True,True,2.971,2.694,0.254
+asl_citizen_P17_17156030645430365-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,angry,angry,True,0.0,FINE · Facial expression: Angry,True,True,True,1.992,1.712,0.263
+asl_citizen_P18_12191689555814977-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,FINE · Facial expression: Neutral,True,True,True,2.119,1.85,0.25
+asl_citizen_P22_2690912082374577-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,FINE · Facial expression: Neutral,True,True,True,1.64,1.371,0.254
+asl_citizen_P35_5298380938535534-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,FINE · Facial expression: Neutral,True,True,True,2.244,1.965,0.262
+asl_citizen_P35_7550465099881678-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,FINE · Facial expression: Neutral,True,True,True,2.426,2.151,0.251
+asl_citizen_P35_7839604835224319-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,FINE · Facial expression: Neutral,True,True,True,2.157,1.88,0.258
+asl_citizen_P42_5393407731733888-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,FINE · Facial expression: Neutral,True,True,True,2.045,1.748,0.276
+asl_citizen_P42_946484904568228-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,FINE · Facial expression: Neutral,True,True,True,2.835,2.526,0.281
+asl_citizen_P47_3913088846381303-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,FINE · Facial expression: Neutral,True,True,True,3.802,3.513,0.264
+asl_citizen_P48_6478807707974723-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,sad,sad,True,0.0,FINE · Facial expression: Sad,True,True,True,2.199,1.918,0.264
+asl_citizen_P49_28357839470280455-FINE,fine,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,1.266,0.993,0.259
+asl_citizen_P6_3827741794247175-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,happy,happy,True,0.0,FINE · Facial expression: Happy,True,True,True,1.9,1.627,0.256
+asl_citizen_P6_5817524945804566-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,sad,sad,True,0.0,FINE · Facial expression: Sad,True,True,True,1.61,1.343,0.252
+asl_citizen_P9_5630437733218496-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,angry,angry,True,0.0,FINE · Facial expression: Angry,True,True,True,3.089,2.813,0.253
+asl_citizen_P9_6759197415113356-FINE,fine,fine,fine,True,True,0.0,True,True,True,True,angry,angry,True,0.0,FINE · Facial expression: Angry,True,True,True,3.359,3.083,0.255
+63955,wow,wow,wow,True,True,0.0,True,True,True,True,happy,happy,True,0.0,WOW · Facial expression: Happy,True,True,True,2.035,1.706,0.301
+asl_citizen_P15_03945007591252714-WOW,wow,what,what,True,True,0.0,True,True,False,True,angry,angry,True,0.0,(no sign result),True,True,True,4.627,4.334,0.262
+asl_citizen_P17_42320422183529693-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,2.608,2.333,0.256
+asl_citizen_P18_5744417518874771-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,2.381,2.108,0.253
+asl_citizen_P22_19002120726939387-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,angry,angry,True,0.0,WOW · Facial expression: Angry,True,True,True,2.448,2.149,0.264
+asl_citizen_P35_665862690743207-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,2.592,2.316,0.257
+asl_citizen_P42_7571480950826832-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,2.242,1.937,0.28
+asl_citizen_P47_6053421818563727-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,3.533,3.259,0.251
+asl_citizen_P48_04482146862387171-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,sad,sad,True,0.0,WOW · Facial expression: Sad,True,True,True,2.339,2.059,0.26
+asl_citizen_P49_707808614524269-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,2.044,1.766,0.259
+asl_citizen_P6_9478695493211129-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,angry,angry,True,0.0,WOW · Facial expression: Angry,True,True,True,2.143,1.87,0.256
+asl_citizen_P9_9690538715878685-WOW,wow,wow,wow,True,True,0.0,True,True,True,True,angry,angry,True,0.0,WOW · Facial expression: Angry,True,True,True,3.349,3.068,0.257
+asl_citizen_P15_7525332129995586-NO,no,no,no,True,True,0.0,True,True,True,True,angry,angry,True,0.0,NO · Facial expression: Angry,True,True,True,2.826,2.544,0.26
+asl_citizen_P17_7931075492698656-NO,no,no,no,True,True,0.0,True,True,True,True,angry,angry,True,0.0,NO · Facial expression: Angry,True,True,True,2.194,1.924,0.253
+asl_citizen_P18_08228267952066615-NO,no,no,no,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,NO · Facial expression: Neutral,True,True,True,2.72,2.445,0.255
+asl_citizen_P22_6645554412949413-NO,no,wow,wow,True,True,0.0,True,True,False,True,sad,sad,True,0.0,(no sign result),True,True,True,1.534,1.265,0.252
+asl_citizen_P35_8920807082520505-NO,no,no,no,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,NO · Facial expression: Neutral,True,True,True,2.62,2.329,0.273
+asl_citizen_P42_46074251080029494-NO,no,no,no,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,NO · Facial expression: Neutral,True,True,True,2.547,2.228,0.281
+asl_citizen_P47_5278795760893484-NO,no,no,no,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,NO · Facial expression: Neutral,True,True,True,2.628,2.349,0.26
+asl_citizen_P48_9542027365188674-NO,no,no,no,True,True,0.0,True,True,True,True,sad,sad,True,0.0,NO · Facial expression: Sad,True,True,True,2.35,2.068,0.262
+asl_citizen_P49_2732741727030885-NO,no,no,no,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,NO · Facial expression: Neutral,True,True,True,1.948,1.678,0.253
+asl_citizen_P6_3247833356457248-NO,no,ok,ok,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,OKAY · Facial expression: Neutral,True,True,True,1.824,1.549,0.255
+asl_citizen_P9_5328649685588343-NO,no,no,no,True,True,0.0,True,True,True,True,angry,angry,True,0.0,NO · Facial expression: Angry,True,True,True,3.292,3.011,0.255
+asl_citizen_P15_31921160795841863-STOP,stop,stop,stop,True,True,0.0,True,True,True,True,angry,angry,True,0.0,STOP · Facial expression: Angry,True,True,True,4.964,4.671,0.263
+asl_citizen_P17_5495256812953944-STOP,stop,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,2.23,1.959,0.255
+asl_citizen_P18_38330302294288865-STOP,stop,come,come,True,True,0.0,True,True,False,True,angry,angry,True,0.0,(no sign result),True,True,True,2.427,2.153,0.254
+asl_citizen_P22_10938335699122836-STOP,stop,stop,stop,True,True,0.0,True,True,True,True,sad,sad,True,0.0,STOP · Facial expression: Sad,True,True,True,2.378,2.1,0.262
+asl_citizen_P35_21416838482074008-STOP,stop,stop,stop,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,STOP · Facial expression: Neutral,True,True,True,2.145,1.875,0.253
+asl_citizen_P42_680707762189654-STOP,stop,stop,stop,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,STOP · Facial expression: Neutral,True,True,True,2.834,2.53,0.277
+asl_citizen_P47_692674622436245-STOP,stop,stop,stop,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,STOP · Facial expression: Neutral,True,True,True,3.097,2.813,0.262
+asl_citizen_P48_19109474570600948-STOP,stop,stop,stop,True,True,0.0,True,True,True,True,sad,sad,True,0.0,STOP · Facial expression: Sad,True,True,True,3.113,2.831,0.262
+asl_citizen_P49_564285386999722-STOP,stop,wow,wow,True,True,0.0,True,True,False,True,sad,sad,True,0.0,(no sign result),True,True,True,1.8,1.523,0.259
+asl_citizen_P49_6864058804402533-STOP,stop,stop,stop,True,True,0.0,True,True,True,True,sad,sad,True,0.0,STOP · Facial expression: Sad,True,True,True,2.634,2.358,0.257
+asl_citizen_P6_975560309489212-STOP,stop,stop,stop,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,STOP · Facial expression: Neutral,True,True,True,1.929,1.66,0.252
+asl_citizen_P9_5241068902608812-STOP,stop,stop,stop,True,True,0.0,True,True,False,True,neutral,neutral,True,0.0,(no sign result),True,True,True,3.1,2.822,0.258
+69275,come,stop,stop,True,True,0.0,True,True,False,True,neutral,neutral,True,0.0,(no sign result),True,True,True,3.276,2.965,0.279
+asl_citizen_P15_7366178620686341-COME,come,come,come,True,True,0.0,True,True,True,True,angry,angry,True,0.0,COME · Facial expression: Angry,True,True,True,4.046,3.763,0.253
+asl_citizen_P17_34581625896023915-COME,come,come,come,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,COME · Facial expression: Neutral,True,True,True,1.712,1.439,0.257
+asl_citizen_P18_5556821084355537-COME,come,come,come,True,True,0.0,True,True,True,True,happy,happy,True,0.0,COME · Facial expression: Happy,True,True,True,2.303,2.023,0.256
+asl_citizen_P22_5602506471677693-COME,come,come,come,True,True,0.0,True,True,True,True,sad,sad,True,0.0,COME · Facial expression: Sad,True,True,True,2.284,1.998,0.268
+asl_citizen_P22_7634160961141707-COME,come,come,come,True,True,0.0,True,True,True,True,angry,angry,True,0.0,COME · Facial expression: Angry,True,True,True,1.169,0.887,0.265
+asl_citizen_P35_5170125336404756-COME,come,wow,wow,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,WOW · Facial expression: Neutral,True,True,True,2.192,1.896,0.263
+asl_citizen_P42_43531964221110075-COME,come,come,come,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,COME · Facial expression: Neutral,True,True,True,2.468,2.16,0.284
+asl_citizen_P47_21374230308157083-COME,come,come,come,True,True,0.0,True,True,False,True,neutral,neutral,True,0.0,(no sign result),True,True,True,3.183,2.909,0.252
+asl_citizen_P48_7399984921358038-COME,come,come,come,True,True,0.0,True,True,True,True,sad,sad,True,0.0,COME · Facial expression: Sad,True,True,True,2.706,2.437,0.248
+asl_citizen_P49_7403167170909308-COME,come,come,come,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,COME · Facial expression: Neutral,True,True,True,2.212,1.94,0.256
+asl_citizen_P6_5358275641298946-COME,come,come,come,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,COME · Facial expression: Neutral,True,True,True,1.911,1.64,0.255
+asl_citizen_P9_7589467495928648-COME,come,come,come,True,True,0.0,True,True,True,True,angry,angry,True,0.0,COME · Facial expression: Angry,True,True,True,3.8,3.527,0.252
+asl_citizen_P15_5446297670875129-GO,go,go,go,True,True,0.0,True,True,True,True,angry,angry,True,0.0,GO · Facial expression: Angry,True,True,True,2.692,2.393,0.269
+asl_citizen_P17_22762374635521176-GO,go,go,go,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,GO · Facial expression: Neutral,True,True,True,2.884,2.597,0.264
+asl_citizen_P18_032373382598848366-GO,go,go,go,True,True,0.0,True,True,True,True,sad,sad,True,0.0,GO · Facial expression: Sad,True,True,True,2.293,2.017,0.26
+asl_citizen_P18_8187982746646938-GO,go,go,go,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,GO · Facial expression: Neutral,True,True,True,2.515,2.236,0.259
+asl_citizen_P22_7100160952925088-GO,go,go,go,True,True,0.0,True,True,True,True,angry,angry,True,0.0,GO · Facial expression: Angry,True,True,True,1.602,1.328,0.258
+asl_citizen_P35_2791819246477536-GO,go,go,go,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,GO · Facial expression: Neutral,True,True,True,2.661,2.39,0.253
+asl_citizen_P42_3904115149763827-GO,go,go,go,True,True,0.0,True,True,True,True,angry,angry,True,0.0,GO · Facial expression: Angry,True,True,True,1.865,1.545,0.297
+asl_citizen_P47_8834363279772663-GO,go,go,go,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,GO · Facial expression: Neutral,True,True,True,3.793,3.474,0.294
+asl_citizen_P48_6413893522655711-GO,go,go,go,True,True,0.0,True,True,True,True,sad,sad,True,0.0,GO · Facial expression: Sad,True,True,True,2.958,2.679,0.253
+asl_citizen_P49_16923876012285466-GO,go,go,go,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,GO · Facial expression: Neutral,True,True,True,1.654,1.377,0.26
+asl_citizen_P6_19195912453679753-GO,go,go,go,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,GO · Facial expression: Neutral,True,True,True,2.489,2.202,0.269
+asl_citizen_P6_26737390960725627-GO,go,go,go,True,True,0.0,True,True,True,True,sad,sad,True,0.0,GO · Facial expression: Sad,True,True,True,2.085,1.805,0.262
+asl_citizen_P9_4795164850135014-GO,go,go,go,True,True,0.0,True,True,True,True,neutral,neutral,True,0.0,GO · Facial expression: Neutral,True,True,True,3.515,3.233,0.26

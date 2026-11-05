@@ -15,9 +15,10 @@ To enable a task later, a trained model must be registered here together
 with the path of its evaluation report; `validated` is never set by code.
 
 Affect has one such model: the FER-2013 pilot (EXPERIMENTAL_AFFECT,
-src/facial_affect.py, docs/fer2013_results.md). It is off by default
-(config.FACIAL_AFFECT_ENABLED); only when it is switched on does a result's
-affect entry become `status: experimental` with a label and scores, still
+src/facial_affect.py, docs/fer2013_results.md). It is on by default in the
+website (config.WEBSITE_FACIAL_AFFECT_ENABLED) and off by default elsewhere
+(config.FACIAL_AFFECT_ENABLED). Only when it runs does a result's affect
+entry become `status: experimental` with a label and scores, still
 `validated: False` because it has never been evaluated on signers.
 """
 

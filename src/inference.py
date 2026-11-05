@@ -22,9 +22,10 @@ are counted; they are never interpolated.
 A reported face detection means MediaPipe located a face mesh. This module
 does not classify facial expressions; every result carries the status of
 the separate facial tasks from src/facial_analysis.py (not available, no
-validated classifier). Only if the experimental FER-2013 affect stage is
-switched on (config.FACIAL_AFFECT_ENABLED) does src/facial_affect.py run
-after the sign prediction and fill in the affect entry.
+validated classifier). Only if the FER-2013 affect stage is switched on
+(facial_affect=True; default config.FACIAL_AFFECT_ENABLED, off - the website
+passes config.WEBSITE_FACIAL_AFFECT_ENABLED, on) does src/facial_affect.py
+run after the sign prediction and fill in the affect entry.
 """
 
 from __future__ import annotations
@@ -167,6 +168,7 @@ class SignPredictor:
 
     def _load_custom10(self, checkpoint_path: Path | None, id_to_label_path: Path | None) -> None:
         checkpoint_path = Path(checkpoint_path or CUSTOM10_CHECKPOINT)
+        self.checkpoint_path = checkpoint_path
         config_path = checkpoint_path.parent / "model_config.json"
         if not checkpoint_path.exists() or not config_path.exists():
             raise PredictorLoadError(
@@ -192,6 +194,7 @@ class SignPredictor:
 
     def _load_wlasl300(self, checkpoint_path: Path | None, id_to_label_path: Path | None) -> None:
         checkpoint_path = Path(checkpoint_path or WLASL300_CHECKPOINT)
+        self.checkpoint_path = checkpoint_path
         id_to_label_path = Path(id_to_label_path or config.WLASL300_ID_TO_LABEL_PATH)
         if not checkpoint_path.exists():
             raise PredictorLoadError(

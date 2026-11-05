@@ -45,7 +45,7 @@ marking is unchanged: not implemented.
 | D4 | Pretrained model: ImageNet ResNet-18 at 112×112; baseline: small CNN at 48×48 |
 | D5 | Never change the test split; remove duplicate copies from train/val |
 | D6 | Select on validation, save the choice, then evaluate both models on test in one pass |
-| D7 | App: off by default (`SLR_FACIAL_AFFECT=1` turns it on), labelled experimental |
+| D7 | App: off by default (`SLR_FACIAL_AFFECT=1` turns it on), labelled experimental. **Changed 5 Nov 2026:** the website is the multimodal prototype, so the stage is on by default there (`SLR_FACIAL_AFFECT=0` turns it off) and its label is paired with the sign (§7). Offline scripts stay off by default. |
 
 **Label deviation from the project brief.** The brief's affect classes are
 happy, angry, sad, fear and disgust. The pilot keeps 3 of these and adds
@@ -267,8 +267,12 @@ angry and surprise. Any of its outputs can therefore be a forced choice.
 
 ## 7. Prototype integration (F5)
 
-**How it works** (`src/facial_affect.py`). The stage is off by default; set
-`SLR_FACIAL_AFFECT=1` to turn it on. It then:
+**How it works** (`src/facial_affect.py`). Since 5 Nov 2026 the stage is on by
+default in the website (`config.WEBSITE_FACIAL_AFFECT_ENABLED`) and off by default
+for `SignPredictor` elsewhere (`config.FACIAL_AFFECT_ENABLED`); `SLR_FACIAL_AFFECT=0/1`
+sets both. The website pairs its label with the sign as plain text
+(`src/interpretation.py`, "REALLY · Facial expression: Surprise"), never as a
+contextual meaning. When it runs, it:
 - loads the checkpoint named in `selection.json`, after verifying its SHA-256;
 - runs **after** the sign prediction, with its own FaceLandmarker (IMAGE mode);
 - samples up to 16 frames uniformly from the clip;
@@ -364,7 +368,7 @@ python scripts/evaluate_fer2013.py val                        # CPU parity + lat
 python scripts/evaluate_fer2013.py select                     # validation-only selection
 python scripts/evaluate_fer2013.py test                       # test, once
 python scripts/check_facial_affect_isolation.py               # F5: sign outputs unchanged with the stage on
-set SLR_FACIAL_AFFECT=1 && python app.py                      # prototype with the experimental affect panel
+python app.py                                               # multimodal website (expression on by default; SLR_FACIAL_AFFECT=0 for sign only)
 ```
 
 ## 10. Files

@@ -1,0 +1,102 @@
+{
+  "created": "2026-11-05 12:25:57",
+  "url": "http://127.0.0.1:5000",
+  "clips": 126,
+  "passed": true,
+  "configuration": {
+    "website": {
+      "facial_expression_model": {
+        "checkpoint": "outputs/fer2013/runs/resnet18/seed44/best.pt",
+        "enabled": true,
+        "error": null,
+        "model": "FER-2013 resnet18 (seed 44)",
+        "sha256": "d65525dce336b8642803a0fd51c82bfa2d2eb081237fcfc525164a5cbc727386"
+      },
+      "git": {
+        "commit": "13205689b6cb4137e1d0a9e426a548b23c04e7ad",
+        "uncommitted_changes": true
+      },
+      "max_frames": 450,
+      "min_confidence": 0.55,
+      "sign_model": {
+        "checkpoint": "outputs/models/custom10/hand_only_transformer/checkpoint.pt",
+        "labels": [
+          "sorry",
+          "what",
+          "really",
+          "ok",
+          "fine",
+          "wow",
+          "no",
+          "stop",
+          "come",
+          "go"
+        ],
+        "mode": "hand",
+        "sha256": "b3e1db33f59b8afac6a511687a712115aa7cfb3bf2ad1fce00462385339d674f",
+        "target_length": 134
+      },
+      "top_k": 5
+    },
+    "checks": {
+      "sign_checkpoint_is_default_run": true,
+      "sign_checkpoint_sha256": true,
+      "sign_mode_hand": true,
+      "sign_target_length": true,
+      "sign_label_order": true,
+      "facial_expression_model_enabled": true,
+      "facial_expression_checkpoint_sha256": true,
+      "threshold": true
+    },
+    "all_ok": true
+  },
+  "exact_match_counts": {
+    "top1_match": 126,
+    "ranked_labels_match": 126,
+    "frames_match": 126,
+    "detection_rates_match": 126,
+    "accepted_match": 126,
+    "expression_match": 126,
+    "interpretation_match": 126,
+    "matches_saved_sign_eval": 126,
+    "matches_saved_expression_eval": 126
+  },
+  "max_sign_score_diff": 0.0,
+  "max_expression_score_diff": 0.0,
+  "score_tolerance": 1e-06,
+  "repeat_requests_identical": "5/5",
+  "website_results": {
+    "sign_top1_accuracy_raw": 0.8651,
+    "accepted": 116,
+    "rejected": 10,
+    "accuracy_on_accepted": 0.9224,
+    "expression_label_share": {
+      "neutral": 0.5714,
+      "angry": 0.246,
+      "sad": 0.1429,
+      "happy": 0.0397
+    }
+  },
+  "website_timing_seconds": {
+    "web_request_seconds": {
+      "mean": 2.565,
+      "median": 2.413,
+      "p95": 3.922
+    },
+    "web_pipeline_seconds": {
+      "mean": 2.274,
+      "median": 2.131,
+      "p95": 3.604
+    },
+    "web_expression_seconds": {
+      "mean": 0.269,
+      "median": 0.262,
+      "p95": 0.304
+    }
+  },
+  "environment": {
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.11.9",
+    "machine_shared_with_offline_reference": true
+  }
+}

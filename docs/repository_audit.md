@@ -31,8 +31,7 @@ repository confirms it. The evidence is named next to each item.
 
 ## 3. Planned or not implemented
 
-- Facial affect classifier and question-marker classifier: **not implemented by design**. There is no compatible labelled data (`docs/facial_tasks_feasibility.md`). The API and UI return `status: not_available`, `validated: false`, `prediction: null`.
-- Test with an additional person: checklist only (`docs/participant_test_checklist.md`). The ethics question for the supervisor is still open.
+- Facial affect classifier and question-marker classifier: **not implemented by design** at the time of this audit (23 Oct). There is no compatible labelled data (`docs/facial_tasks_feasibility.md`). The API and UI return `status: not_available`, `validated: false`, `prediction: null`. *Update:* an affect classifier was later added (FER-2013 pilot, 29 Oct, `docs/fer2013_results.md`), and since 5 Nov the website pairs its label with the sign. It is still `validated: false`. The question marker is unchanged.
 - Expert (ASL-fluent) confirmation of the variant mapping and of the 6 exclusions.
 - Hand-cropped or fine-tuned CNN (optional; GPU not available).
 
@@ -81,6 +80,6 @@ upload → 415, no `slr_upload_*` directory left in the OS temp dir.
 | Important | R4 missing-data analysis | ✅ done (analysis only) |
 | Important | R5 CNN sensitivity check | ✅ done (reported as post-hoc) |
 | Important | R6 prediction lock, R7 score wording | ✅ done, verified |
-| Important | Real-camera browser test; participant test | ⏳ needs a camera, a participant, and supervisor/ethics confirmation |
+| Important | Real-camera browser self-test (developer only) | 🟡 in progress (recorded 4 Nov) |
 | Important | ASL-fluent label check | ⏳ needs an external reviewer |
 | Optional | Hand-cropped CNN; contiguous-gap stress test; `SLR_REPORT_FACE` default | ⏳ not started |

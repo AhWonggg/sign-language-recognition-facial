@@ -4,6 +4,12 @@ Date: 2026-10-10 · Companion to `docs/custom10_part1_report.md`, which holds th
 
 All figures below were measured in this project on 2026-10-10 and trace to files under `outputs/custom10/` and `outputs/models/custom10/`. Anything not measured is marked **Pending**. Status labels: **Tested**, **Implemented**, **Partially implemented**, **Blocked**, **Planned**.
 
+> **Superseded in part (note added 5 Nov 2026).** This is the Capstone 1 snapshot. For current results use
+> `docs/capstone2_evaluation_report.md`: 5-seed figures replace the single-run 86.51% / 88.89%, and the facial-affect
+> pilot (`docs/fer2013_results.md`) now exists. Plans below to collect a self-recorded set or to run live tests with
+> other signers are no longer part of the project. The developer's own recordings are used only to self-test the website,
+> and the open datasets remain the only training and evaluation data.
+
 Contents: 1 Presentation summary · 2 Current system table · 3 Findings report · 4 Current-system flowchart · 5 Future-system flowchart · 6 Development roadmap · 7 Comparison framework
 
 ---

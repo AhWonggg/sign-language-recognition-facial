@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASL Sign Recognition Prototype</title>
+<title>ASL Sign and Facial Expression Prototype</title>
 <style>
   :root { color-scheme: light dark; --accent: #1f4fd1; --ok: #146c43; --muted: #5c5c5c; }
   @media (prefers-color-scheme: dark) { :root { --accent: #8fb0ff; --ok: #6fd3a0; --muted: #b0b0b0; } }
@@ -33,6 +33,7 @@
   .bar-pct { width: 55px; text-align: right; font-variant-numeric: tabular-nums; }
   .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; margin-top: 1rem; font-size: 0.88rem; color: var(--muted); }
   .stat-grid div b { display: block; color: CanvasText; font-size: 1.1rem; }
+  .interpretation { font-size: 1.35rem; margin: 0 0 0.5rem; }
   .badge { display: inline-block; font-size: 0.78rem; padding: 0.1rem 0.45rem; border-radius: 4px; background: #8884; }
   .note { font-size: 0.85rem; color: var(--muted); margin-top: 2rem; border-top: 1px solid #8884; padding-top: 1rem; }
   code { background: #8883; padding: 0.1rem 0.3rem; border-radius: 4px; }
@@ -41,8 +42,8 @@
 </head>
 <body>
   <header>
-    <h1>ASL Isolated Sign Recognition — Prototype</h1>
-    <p class="subtitle">Model: <b>{{ model_name }}</b> &middot; ten signs: Sorry, What, Really, Okay, Fine, Wow, No, Stop, Come, Go &middot; record or upload one sign, then predict</p>
+    <h1>ASL Sign and Facial Expression Interpretation — Prototype</h1>
+    <p class="subtitle">Sign model: <b>{{ model_name }}</b> &middot; facial expression model: <b>{{ expression_model_name }}</b> &middot; ten signs: Sorry, What, Really, Okay, Fine, Wow, No, Stop, Come, Go &middot; record or upload one sign, then predict</p>
   </header>
 
   <main>
@@ -78,11 +79,23 @@
   </section>
 
   {% if result %}
+  <section class="card" aria-labelledby="interp-h">
+    <h2 id="interp-h">2. Interpretation</h2>
+    {% if result.interpretation.text %}
+    <p class="interpretation" role="status"><strong>{{ result.interpretation.text }}</strong></p>
+    {% else %}
+    <p class="interpretation" role="status"><strong>No sign result</strong> - see below and record again.</p>
+    {% endif %}
+    <p style="margin-bottom:0;color:var(--muted)">The sign comes from the hand-gesture model. The facial expression is
+      identified independently by a separate model and shown alongside it; the pair is not turned into a contextual
+      meaning. The facial-expression model was trained on FER-2013 photos and has not been validated on signing.</p>
+  </section>
+
   <section class="card" aria-labelledby="result-h">
     {% if result.accepted %}
-    <h2 id="result-h">2. Sign prediction: {{ result.top1_gloss }} (model score {{ (result.top1_confidence * 100) | round(1) }}%)</h2>
+    <h2 id="result-h">3. Sign prediction: {{ result.top1_gloss }} (model score {{ (result.top1_confidence * 100) | round(1) }}%)</h2>
     {% else %}
-    <h2 id="result-h">2. Sign prediction: no sign result</h2>
+    <h2 id="result-h">3. Sign prediction: no sign result</h2>
     <div class="warning" role="alert">
       <b>Not confident enough to give a sign.</b> The highest score was {{ (result.top1_confidence * 100) | round(1) }}%
       ({{ result.top1_gloss }}), below the {{ (result.min_confidence * 100) | round(0) | int }}% needed for a result.
@@ -109,7 +122,7 @@
       <div><b>{{ result.num_frames }}</b>frames processed</div>
       <div><b>{{ (result.hand_detection_rate * 100) | round(0) | int }}%</b>frames with a hand</div>
       <div><b>{% if result.face_detection_rate is none %}not run{% else %}{{ (result.face_detection_rate * 100) | round(0) | int }}%{% endif %}</b>frames with a face</div>
-      <div><b>{{ result.modalities_used }}</b>used for prediction</div>
+      <div><b>{{ result.modalities_used }}</b>used for the sign</div>
     </div>
     <h3 style="font-size:1rem;margin-bottom:0.3rem">Processing time</h3>
     <table>
@@ -119,18 +132,18 @@
       <tr><td>Model (Transformer)</td><td>{{ '%.3f' % result.timings.model_seconds }}</td></tr>
       <tr><th scope="row">Pipeline total</th><th>{{ '%.3f' % result.timings.pipeline_seconds }}</th></tr>
       <tr><td>Whole request (incl. saving the upload)</td><td>{{ '%.3f' % result.timings.request_seconds }}</td></tr>{% if result.timings.facial_affect_seconds is defined %}
-      <tr><td>Facial affect - experimental, separate stage after the sign prediction</td><td>{{ '%.3f' % result.timings.facial_affect_seconds }}</td></tr>{% endif %}
+      <tr><td>Facial expression model - separate stage after the sign prediction</td><td>{{ '%.3f' % result.timings.facial_affect_seconds }}</td></tr>{% endif %}
     </table>
   </section>
   {% endif %}
 
   {% set facial = result.facial_analysis if result else facial_tasks %}{% set experimental = facial.affect.status == 'experimental' %}<section class="card" aria-labelledby="facial-h">
-    <h2 id="facial-h">3. Facial analysis <span class="badge">{% if experimental %}experimental{% else %}not available{% endif %}</span></h2>
-    <p style="margin-top:0">{% if experimental %}Shown separately from the sign prediction and never used by it. The facial-affect label comes from a FER-2013 model that has <strong>not been validated on signing</strong>; treat it as a demonstration, not a result. The question marker has no classifier.{% else %}Shown separately from the sign prediction. Neither facial task has a validated classifier, so no facial label is given.{% endif %}</p>
+    <h2 id="facial-h">4. Facial analysis <span class="badge">{% if experimental %}experimental{% else %}not available{% endif %}</span></h2>
+    <p style="margin-top:0">{% if experimental %}The facial expression is identified independently of the sign (the sign model never sees it) and paired with the sign in the interpretation. It comes from a FER-2013 model that has <strong>not been validated on signing</strong>; ASL grammar also moves the face, so a question brow raise can read as surprise. The question marker has no classifier.{% else %}The facial-expression model is switched off or could not be loaded, so no facial label is given. The question marker has no classifier.{% endif %}</p>
     <table>
       <tr><th scope="col">Task</th><th scope="col">Status</th><th scope="col">Reason</th></tr>
       {% for name, task in facial.items() %}
-      <tr><td>{{ 'Facial affect' if name == 'affect' else 'Question marker' }}</td><td>{{ task.status | replace('_', ' ') }}{% if task.status == 'experimental' %}: {% if task.prediction %}<strong>{{ task.prediction }}</strong> (model score {{ '%.0f' % (100 * task.scores[task.prediction]) }}%; face in {{ task.frames_with_face }}/{{ task.frames_sampled }} sampled frames)<br><small>{% for label, score in task.scores.items() %}{{ label }} {{ '%.0f' % (100 * score) }}%{% if not loop.last %} · {% endif %}{% endfor %}</small>{% else %}no face found in {{ task.frames_sampled }} sampled frames{% endif %}{% endif %}</td><td>{{ task.reason }}</td></tr>
+      <tr><td>{{ 'Facial expression (affect)' if name == 'affect' else 'Question marker' }}</td><td>{{ task.status | replace('_', ' ') }}{% if task.status == 'experimental' %}: {% if task.prediction %}<strong>{{ task.prediction }}</strong> (model score {{ '%.0f' % (100 * task.scores[task.prediction]) }}%; face in {{ task.frames_with_face }}/{{ task.frames_sampled }} sampled frames)<br><small>{% for label, score in task.scores.items() %}{{ label }} {{ '%.0f' % (100 * score) }}%{% if not loop.last %} · {% endif %}{% endfor %}</small>{% else %}no face found in {{ task.frames_sampled }} sampled frames{% endif %}{% endif %}</td><td>{{ task.reason }}</td></tr>
       {% endfor %}
     </table>
   </section>
@@ -142,12 +155,12 @@
     </div>
     {% if history %}
     <table>
-      <tr><th scope="col">Time</th><th scope="col">File</th><th scope="col">Top-1</th><th scope="col">Model score</th><th scope="col">Pipeline s</th></tr>
+      <tr><th scope="col">Time</th><th scope="col">File</th><th scope="col">Interpretation</th><th scope="col">Sign model score</th><th scope="col">Pipeline s</th></tr>
       {% for h in history %}
       <tr>
         <td>{{ h.timestamp }}</td>
         <td>{{ h.source_name }}</td>
-        <td>{% if h.accepted %}{{ h.top1_gloss }}{% else %}No sign result <span style="color:var(--muted)">({{ h.top1_gloss }})</span>{% endif %}</td>
+        <td>{% if h.accepted %}{{ h.interpretation.text }}{% else %}No sign result <span style="color:var(--muted)">({{ h.top1_gloss }})</span>{% endif %}</td>
         <td>{{ (h.top1_confidence * 100) | round(1) }}%</td>
         <td>{{ '%.2f' % h.timings.pipeline_seconds }}</td>
       </tr>

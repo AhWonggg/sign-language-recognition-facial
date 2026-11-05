@@ -25,7 +25,7 @@ from src.inference import InferenceResult, Prediction, SignPredictor, VideoInput
 class FakePredictor:
     model_name = "fake"
 
-    def __init__(self, error: Exception | None = None, top1_confidence: float = 0.5, affect: dict | None = None) -> None:
+    def __init__(self, error: Exception | None = None, top1_confidence: float = app_module.MIN_CONFIDENCE, affect: dict | None = None) -> None:
         self.error = error
         self.top1_confidence = top1_confidence
         self.affect = affect  # an experimental affect entry, as SignPredictor gives with SLR_FACIAL_AFFECT=1
@@ -80,7 +80,7 @@ def test_index_renders_and_shows_facial_tasks_as_not_available(client) -> None:
     res = client.get("/")
     assert res.status_code == 200
     html = res.get_data(as_text=True)
-    assert "Facial affect" in html and "Question marker" in html and "not available" in html
+    assert "Facial expression (affect)" in html and "Question marker" in html and "not available" in html
     assert res.headers["X-Content-Type-Options"] == "nosniff"
 
 
@@ -117,13 +117,68 @@ def test_experimental_affect_is_shown_apart_and_marked_not_validated(client) -> 
 
     html = client.post("/predict", data=_upload(), content_type="multipart/form-data").get_data(as_text=True)
     assert '<span class="badge">experimental</span>' in html and "<strong>happy</strong>" in html
-    assert "not been validated on signing" in html and "Facial affect - experimental" in html
+    assert "not been validated on signing" in html and "Facial expression model - separate stage" in html
 
 
 def test_experimental_affect_without_a_face_gives_no_label(client) -> None:
     client.fake.affect = _experimental_affect(None)
     html = client.post("/predict", data=_upload(), content_type="multipart/form-data").get_data(as_text=True)
     assert "no face found in 16 sampled frames" in html
+
+
+_HAPPY = {"angry": 0.1, "happy": 0.6, "neutral": 0.2, "sad": 0.05, "surprise": 0.05}
+
+
+def test_interpretation_pairs_sign_and_expression_plainly(client) -> None:
+    client.fake.affect = _experimental_affect(_HAPPY)
+    body = client.post("/api/predict", data=_upload(), content_type="multipart/form-data").get_json()
+    assert body["interpretation"] == {
+        "status": "sign_and_expression", "sign": "Sorry", "expression": "happy",
+        "expression_status": "detected", "text": "SORRY · Facial expression: Happy",
+    }
+    html = client.post("/predict", data=_upload(), content_type="multipart/form-data").get_data(as_text=True)
+    assert "<strong>SORRY · Facial expression: Happy</strong>" in html
+    # Plain pairing only: the history shows the same text, and no contextual reading is added.
+    assert html.count("SORRY · Facial expression: Happy") == 2 + 1  # card + history rows of both requests
+
+
+@pytest.mark.parametrize("affect, text, status", [
+    (None, "SORRY · Facial expression: not available", "unavailable"),  # stage off / not loaded
+    ("no_face", "SORRY · Facial expression: no face detected", "no_face"),
+])
+def test_interpretation_without_an_expression_still_gives_the_sign(client, affect, text, status) -> None:
+    client.fake.affect = _experimental_affect(None) if affect == "no_face" else None
+    body = client.post("/api/predict", data=_upload(), content_type="multipart/form-data").get_json()
+    assert body["interpretation"]["status"] == "sign_only" and body["interpretation"]["text"] == text
+    assert body["interpretation"]["expression_status"] == status
+
+
+def test_rejected_sign_gives_no_interpretation_but_keeps_the_expression(client) -> None:
+    client.fake.top1_confidence = app_module.MIN_CONFIDENCE - 0.01
+    client.fake.affect = _experimental_affect(_HAPPY)
+    body = client.post("/api/predict", data=_upload(), content_type="multipart/form-data").get_json()
+    assert body["accepted"] is False
+    assert body["interpretation"]["status"] == "no_sign_result" and body["interpretation"]["text"] is None
+    assert body["interpretation"]["expression"] == "happy"  # still reported, shown in the facial panel
+    html = client.post("/predict", data=_upload(), content_type="multipart/form-data").get_data(as_text=True)
+    assert "<strong>No sign result</strong>" in html and "Facial expression: Happy" not in html
+
+
+def test_health_reports_the_configuration_for_consistency_checks(client) -> None:
+    conf = client.get("/api/health").get_json()["configuration"]
+    assert conf["min_confidence"] == app_module.MIN_CONFIDENCE == 0.55
+    assert conf["top_k"] == app_module.TOP_K and conf["max_frames"] == app_module.MAX_FRAMES
+    assert set(conf["sign_model"]) == {"checkpoint", "sha256", "mode", "target_length", "labels"}
+    assert conf["facial_expression_model"]["enabled"] is False  # the fake predictor has no affect model
+    assert set(conf["git"]) == {"commit", "uncommitted_changes"}
+
+
+def test_website_runs_the_facial_expression_model_by_default() -> None:
+    # Unless SLR_FACIAL_AFFECT is set, the website is multimodal and offline code stays sign-only.
+    import os
+
+    if "SLR_FACIAL_AFFECT" not in os.environ:
+        assert config.WEBSITE_FACIAL_AFFECT_ENABLED is True and config.FACIAL_AFFECT_ENABLED is False
 
 
 def test_form_predict_renders_result_page(client) -> None:
