@@ -16,6 +16,21 @@ MODELS_DIR = PROJECT_ROOT / "models"
 MODEL_PATH = MODELS_DIR / "face_landmarker.task"
 HAND_MODEL_PATH = MODELS_DIR / "hand_landmarker.task"
 POSE_MODEL_PATH = MODELS_DIR / "pose_landmarker.task"
+# MediaPipe acceleration: "cpu" (default, what the app and every reported
+# number uses) or "gpu" (MediaPipe's GPU delegate - Linux/macOS only, needs
+# OpenGL ES/EGL). Only scripts/benchmark_latency.py's GPU runs set
+# SLR_MEDIAPIPE_DELEGATE=gpu; the GPU delegate can differ numerically.
+import os as _os_mp
+
+MEDIAPIPE_DELEGATE = _os_mp.environ.get("SLR_MEDIAPIPE_DELEGATE", "cpu").strip().lower()
+
+
+def mediapipe_base_options(model_path):
+    """BaseOptions for every landmarker, honouring MEDIAPIPE_DELEGATE."""
+    import mediapipe as mp
+
+    delegate = mp.tasks.BaseOptions.Delegate.GPU if MEDIAPIPE_DELEGATE == "gpu" else None
+    return mp.tasks.BaseOptions(model_asset_path=str(model_path), delegate=delegate)
 
 # --- Dataset (WLASL) ------------------------------------------------------
 # OLD (How2Sign): DATA_CLIPS_DIR = data/processed/clips

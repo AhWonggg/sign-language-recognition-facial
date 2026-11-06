@@ -15,13 +15,14 @@
 
   // Timing fields returned by /api/predict -> "timings" (app.py _run_prediction).
   // facial_affect_seconds is only present when the facial expression stage ran.
+  // short = axis label on phones (the full label stays in the tooltip)
   const TIMING_FIELDS = [
-    { key: "decode_seconds",              label: "Video decoding (OpenCV)" },
-    { key: "landmark_extraction_seconds", label: "Landmark extraction (MediaPipe)" },
-    { key: "model_seconds",               label: "Model (Transformer)" },
-    { key: "pipeline_seconds",            label: "Pipeline total" },
-    { key: "request_seconds",             label: "Whole request (incl. saving the upload)" },
-    { key: "facial_affect_seconds",       label: "Facial expression model" },
+    { key: "decode_seconds",              label: "Video decoding (OpenCV)",                 short: "Decoding" },
+    { key: "landmark_extraction_seconds", label: "Landmark extraction (MediaPipe)",         short: "Landmarks" },
+    { key: "model_seconds",               label: "Model (Transformer)",                     short: "Sign model" },
+    { key: "pipeline_seconds",            label: "Pipeline total",                          short: "Pipeline" },
+    { key: "request_seconds",             label: "Whole request (incl. saving the upload)", short: "Request" },
+    { key: "facial_affect_seconds",       label: "Facial expression model",                 short: "Expression" },
   ];
 
   const EXPRESSION_TEXT = { no_face: "no face detected", unavailable: "not available" };

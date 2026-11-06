@@ -310,3 +310,7 @@ outputs/fer2013/**/*.pt
 
 # Dashboard "Learn With Me" clips are copies of dataset videos (non-redistributable)
 dashboard/assets/videos/*.mp4
+
+# CPU-vs-GPU inference latency (2026-11): the upload bundle holds raw
+# validation videos (non-redistributable) and Linux wheels - never commit it.
+outputs/custom10/latency_device/upload/

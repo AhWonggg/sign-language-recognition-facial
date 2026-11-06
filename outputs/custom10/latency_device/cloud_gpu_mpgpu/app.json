@@ -1,0 +1,80 @@
+{
+  "pipeline": "app",
+  "detectors_run": [
+    "face",
+    "hand",
+    "face (expression crop)"
+  ],
+  "clips_measured": 30,
+  "warmup_clips": 2,
+  "mean_frames": 78.16666666666667,
+  "params": 219691,
+  "trainable_params": 219691,
+  "state_dict_mb": 0.8505191802978516,
+  "model_load_s": 17.61632497200003,
+  "latency_s": {
+    "decode_s": {
+      "mean": 0.07910965136668438,
+      "median": 0.06610637599999336,
+      "p95": 0.14494876234998622,
+      "max": 0.18227719900005468
+    },
+    "extract_s": {
+      "mean": 1.4007377974333395,
+      "median": 1.3553177955001274,
+      "p95": 1.894181119400059,
+      "max": 2.009741227999939
+    },
+    "forward_s": {
+      "mean": 0.0027015579666946603,
+      "median": 0.002641163499902177,
+      "p95": 0.002852208900037567,
+      "max": 0.003916658999969513
+    },
+    "affect_face_s": {
+      "mean": 0.1041790992000415,
+      "median": 0.09738978600000792,
+      "p95": 0.16585618399993773,
+      "max": 0.1938050880000901
+    },
+    "affect_model_s": {
+      "mean": 0.003984833699958775,
+      "median": 0.00392247449997285,
+      "p95": 0.004400447300042742,
+      "max": 0.00481743499994991
+    },
+    "total_s": {
+      "mean": 1.590891121366667,
+      "median": 1.5319646430000375,
+      "p95": 2.1908526006499636,
+      "max": 2.3045219749999433
+    }
+  },
+  "throughput_clips_per_s": 0.628578528454507,
+  "frames_per_s": 49.13388830752729,
+  "memory_mb": {
+    "process_start_rss": 311.34765625,
+    "after_load_rss": 752.51171875,
+    "end_rss": 1785.0390625,
+    "peak": 2226.15234375,
+    "gpu_peak_allocated": 79.0390625
+  },
+  "torch_threads": 2,
+  "hardware": {
+    "device": "cuda",
+    "mediapipe_delegate": "gpu",
+    "cpu": "AMD EPYC 7R13 Processor",
+    "cpu_count": 4,
+    "cpus_usable": 4,
+    "torch_threads": 2,
+    "platform": "Linux-6.14.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "torch": "2.14.1",
+    "opencv": "5.0.0",
+    "mediapipe": "0.10.35",
+    "gpu": "NVIDIA L4",
+    "cuda": "12.9"
+  },
+  "affect_params": 11179077,
+  "split": "val"
+}

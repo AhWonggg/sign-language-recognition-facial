@@ -62,7 +62,10 @@ class AffectPredictor:
     """Loads the checkpoint selected by scripts/evaluate_fer2013.py. Not
     thread-safe (one FaceLandmarker); app.py serializes predictions."""
 
-    def __init__(self, selection_path: Path = config.FACIAL_AFFECT_SELECTION_PATH, max_frames: int = config.FACIAL_AFFECT_MAX_FRAMES) -> None:
+    def __init__(
+        self, selection_path: Path = config.FACIAL_AFFECT_SELECTION_PATH, max_frames: int = config.FACIAL_AFFECT_MAX_FRAMES,
+        device: str | torch.device = "cpu",
+    ) -> None:
         if not selection_path.exists():
             raise AffectLoadError(f"{selection_path} not found - run scripts/evaluate_fer2013.py select.")
         selection = json.loads(selection_path.read_text(encoding="utf-8"))
@@ -77,7 +80,11 @@ class AffectPredictor:
         self.arch = ckpt["arch"]
         self.model = fer_affect.build_model(self.arch, fer_labels.NUM_CLASSES)
         self.model.load_state_dict(ckpt["model"])
-        self.model.eval()
+        self.device = torch.device(device)
+        self.model.to(self.device).eval()
+        # Seconds of the last predict(), split into face mesh + crop and the
+        # classifier forward (incl. host<->device copies); for the benchmark.
+        self.last_timing: dict[str, float] = {}
         self.max_frames = max_frames
         self.checkpoint_path = checkpoint
         self.checkpoint_sha256 = selection["selected_checkpoint_sha256"]  # verified above
@@ -102,11 +109,13 @@ class AffectPredictor:
                     crops.append(crop_face(frame, xy))
                 except ValueError:
                     pass
+        t1 = time.perf_counter()
         scores = None
         if crops:
-            x = fer_affect.to_model_input(fer_affect.to_unit_float(torch.from_numpy(np.stack(crops))), self.arch)
-            probs = torch.softmax(self.model(x), dim=1).mean(dim=0).numpy()
+            x = fer_affect.to_model_input(fer_affect.to_unit_float(torch.from_numpy(np.stack(crops))), self.arch).to(self.device)
+            probs = torch.softmax(self.model(x), dim=1).mean(dim=0).cpu().numpy()  # .cpu() waits for the GPU
             scores = {name: float(p) for name, p in zip(fer_labels.AFFECT_LABELS, probs)}
+        self.last_timing = {"face_s": t1 - t0, "model_s": time.perf_counter() - t1}
         return facial_analysis.experimental_affect_output(
             scores=scores, frames_sampled=len(idx), frames_with_face=len(crops),
             model_name=self.model_name, seconds=time.perf_counter() - t0,

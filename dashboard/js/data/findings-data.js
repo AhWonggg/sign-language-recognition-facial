@@ -40,8 +40,30 @@ window.FINDINGS = {
     // 5-seed means, all three models (device_comparison.md)
     speedupPerEpoch: { "Transformer (hand)": 4.7, "Transformer (hand + face)": 7.6, "CNN (fine-tuned)": 20.5 },
     accuracy: { cpu: 41.7, gpu: 40.5 }, // CNN test top-1 %, difference not significant
-    // The app's inference stages were only timed on CPU.
-    stageFill: "[FILL: CPU vs GPU time per pipeline stage (video decoding, landmark extraction, sign model, facial expression model). Inference was only benchmarked on CPU.]",
+    // Inference (using the models), website pipeline = hand-only Transformer + facial expression.
+    // Source: outputs/custom10/latency_device/summary.md + dashboard_inference.json
+    //         (scripts/benchmark_latency.py --split val, run 2026-11-06; summarize_latency_device.py)
+    // Same 30 validation clips in every set-up (2 warm-up clips first), ms per clip, mean.
+    // Cloud = one machine: 4-core AMD EPYC 7R13 + NVIDIA L4. Video decoding always on the CPU.
+    // "GPU: models" = sign model + ResNet-18 on the GPU, MediaPipe on the CPU;
+    // "GPU: models + MediaPipe" = MediaPipe's GPU delegate too (works on Linux only).
+    // Speed-ups = median over the same clips vs Cloud CPU.
+    inference: {
+      clips: 30,
+      configs: ["Laptop CPU", "Cloud CPU", "Cloud GPU: models", "Cloud GPU: models + MediaPipe"],
+      short:   ["Laptop CPU", "Cloud CPU", "GPU: models", "GPU: all"], // chart axis labels
+      stages: {
+        decode:     [77, 78, 80, 79],
+        landmarks:  [2535, 2788, 2789, 1401],
+        sign:       [2.2, 2.1, 4.3, 2.7],
+        expression: [249, 294, 186, 108], // face crop + ResNet-18
+      },
+      expressionModelOnly: [67.2, 103.7, 4.0, 4.0], // ResNet-18 forward pass alone
+      endToEnd: [2864, 3162, 3058, 1591],
+      speedupVsCloudCpu: [null, 1, 1.03, 2.05],
+      signOnly: { cloudCpu: 1897, gpuAll: 791, speedup: 2.54 }, // hand pipeline without the expression step
+      cnn: { cloudCpu: 225, gpu: 170, speedup: 1.33 },
+    },
   },
 
   // ---- Sub 3: How the model works ----------------------------------------

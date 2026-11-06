@@ -2,9 +2,9 @@
 
 **Scope:** ten isolated ASL signs (Sorry, What, Really, Okay, Fine, Wow, No,
 Stop, Come, Go); open data only (WLASL + ASL Citizen); CPU deployment (a GPU was used only to train the
-fine-tuned CNN and for the CPU/GPU training comparison).
+fine-tuned CNN, for the CPU/GPU training comparison and for the CPU/GPU inference timing).
 **Date of runs:** 22 October 2026 (Week 3–4 of the supervisor's plan); fine-tuned CNN, CPU/GPU training comparison
-and latency re-measurement 31 October – 2 November 2026 (§7).
+and latency re-measurement 31 October – 2 November 2026 (§7); CPU/GPU inference timing 6 November 2026 (§7.4).
 **Status key:** ✅ completed and measured · 🟡 partially done · ⏳ planned, not done.
 
 Every number below was produced by a script in this repository. The script and
@@ -20,7 +20,7 @@ re-generated. Nothing is estimated or filled in by hand.
 | RQ1: does face/pose information improve on hand-only? | **No reliable improvement.** Hand + face averages +2.7 points over hand-only (90.5% vs 87.8%, 5 seeds). The 95% signer-cluster CI [−0.0, +5.7] touches zero and the Holm-adjusted p is 0.18. Adding pose, alone or with face, is slightly worse (not significant). Face alone is at chance (10.3%). The same face + hand recipe trained on a GPU scored 86.3%, below hand-only (88.1% on GPU), so the face's advantage is smaller than the variation from changing the training device. | §5, §7.3 |
 | Why does face-only fail? | (1) The face-only Transformer **cannot even fit the training set** (train acc ≤ 16%). Its input differs very little from clip to clip compared with the mean face shape. Standardizing the input raises train acc to about 55% but test only to 13–17%. (2) Face features identify the **signer** (79% vs 3.4% chance), which cannot transfer to unseen test signers. (3) A face signal does exist but is weak: a linear probe reaches 24% (p < 10⁻⁵ vs chance). | §6 |
 | RQ2: ImageNet CNN vs landmark Transformer | The landmark Transformer is **much more accurate**: 87.8% ± 1.1 vs 40.5% ± 5.0 for a **fully fine-tuned** MobileNetV3-Small (difference −47 points, CI [−55, −39]) and 20.8% ± 6.4 for the frozen one. Both CNNs had the same tuning budget, stopping rule and seeds as the Transformer. Fine-tuning doubles the CNN's accuracy, but it reaches ≈ 100% train accuracy and transfers poorly to unseen signers. The gap is the same whether the models are trained on CPU or GPU. Both CNNs are **5.4× faster** end to end (259 vs 1,395 ms per clip) because MediaPipe hand tracking dominates the Transformer's latency. | §7 |
-| RQ3: is the prototype fast enough for practical use? | Record-then-predict: about 1.4 s per clip for the hand-only sign model alone. The multimodal website (hand-only sign + separate facial expression, shown as a plain pair) answers in **2.6 s per request** on average (0.27 s of it for the expression), and gives exactly the offline pipeline's outputs on all 126 test clips. Continuous real-time interpretation is not implemented. In the developer's self-test the expression matched the intended one on 22/43 attempts; it misses sad and surprise and is biased by dim light (§8.3). | §8 |
+| RQ3: is the prototype fast enough for practical use? | Record-then-predict: about 1.4 s per clip for the hand-only sign model alone. The multimodal website (hand-only sign + separate facial expression, shown as a plain pair) answers in **2.6 s per request** on average (0.27 s of it for the expression), and gives exactly the offline pipeline's outputs on all 126 test clips. On an NVIDIA L4 the same pipeline takes 1.6 s per clip, but only when MediaPipe also runs on the GPU (2.05× vs the same machine's CPU); putting just the neural networks on the GPU saves 3%, because MediaPipe dominates. Continuous real-time interpretation is not implemented. In the developer's self-test the expression matched the intended one on 22/43 attempts; it misses sad and surprise and is biased by dim light (§8.3). | §8 |
 | Robustness to missing hands | Removing 25% of hand detections barely matters (hand-only 87.8% → 87.1%). At 75% removed, hand-only falls to 56.7%, while face+hand (83.2%) and hand+pose (73.5%) degrade less. Face and pose information buys robustness to missing hands that clean accuracy does not show. Simulated, random drops only. | §5.4 |
 | Facial affect / question marker | Question marker **not implemented** (no labelled data). Affect: **experimental FER-2013 pilot added 29 Oct** (test macro-F1 0.754 ± 0.006 on FER-2013, not validated on signing). Since 5 Nov it is the facial-expression half of the multimodal website, paired with the sign as plain text (§8.0). | `docs/fer2013_results.md`, `docs/facial_tasks_feasibility.md` |
 
@@ -490,6 +490,39 @@ cost (same architecture: 259 vs 257 ms). Both CNNs are 5.4× faster end to end t
 (3.86 vs 0.72 clips/s), but the fine-tuned CNN is 47 points less accurate. Memory is about 1.0–1.16 GB for all
 pipelines, dominated by the PyTorch/MediaPipe runtimes rather than the models.
 
+**Inference on CPU vs GPU (added 6 Nov).** Scripts: `scripts/benchmark_latency.py --split val --device {cpu,cuda}`
+on each machine, merged by `scripts/summarize_latency_device.py` → `outputs/custom10/latency_device/summary.md`
+(cloud bundle and notebook: `scripts/prepare_latency_gpu_bundle.py`, `notebooks/latency_gpu.ipynb`). The pipeline timed
+is the website's: hand-only sign model plus the facial-expression stage (face detection on sampled frames, crop,
+FER-2013 ResNet-18). Four set-ups, each timing the same **30 validation clips** after 2 warm-up clips, so per-clip
+times are paired; test clips never left the laptop, and latency does not depend on labels. *Laptop CPU* = the laptop
+above, re-run on these clips; *Cloud CPU*, *Cloud GPU: models* (sign model and ResNet-18 on the GPU, MediaPipe on the
+CPU) and *Cloud GPU: models + MediaPipe* (MediaPipe's GPU delegate as well) all ran in one session on gpu-2c-l4-1g
+(4-core AMD EPYC 7R13, NVIDIA L4, Linux). MediaPipe's GPU delegate is not available in the Windows build used for the
+app; on the Linux machine a probe confirmed it ran on the L4 (OpenGL ES renderer "NVIDIA L4"), not a software fallback.
+Video decoding stays on the CPU in every set-up. Milliseconds per clip, mean (p95):
+
+| Stage (website pipeline) | Laptop CPU | Cloud CPU | Cloud GPU: models | Cloud GPU: models + MediaPipe |
+|---|---|---|---|---|
+| Video decoding | 77 (162) | 78 (154) | 80 (144) | 79 (145) |
+| Hand + face landmarks (MediaPipe) | 2,535 (3,941) | 2,788 (4,461) | 2,789 (4,483) | 1,401 (1,894) |
+| Sign model (Transformer) | 2 (3) | 2 (3) | 4 (6) | 3 (3) |
+| Facial expression: face detection + crop | 182 (213) | 190 (213) | 182 (195) | 104 (166) |
+| Facial expression: ResNet-18 | 67 (78) | 104 (118) | 4 (4) | 4 (4) |
+| **End-to-end** | **2,864 (4,277)** | **3,162 (4,891)** | **3,058 (4,796)** | **1,591 (2,191)** |
+| Speed-up vs Cloud CPU (median of per-clip ratios) | — | 1 | 1.03× | 2.05× |
+
+Other pipelines, end to end on the same clips: hand-only sign model alone 1,727 (laptop) / 1,897 (cloud CPU) /
+1,881 (GPU: models, 1.01×) / 791 ms (GPU: models + MediaPipe, 2.54×); fine-tuned CNN 260 / 225 / 170 ms (1.33×; it
+uses no MediaPipe). Moving only the neural networks to the GPU saves about 0.1 s per clip: the ResNet-18 drops from
+104 to 4 ms and the Transformer was already 2 ms, but 88–91% of the time is MediaPipe on the CPU. Only running MediaPipe on
+the GPU too changes the picture, halving the website's time to 1.6 s per clip (p95 2.2 s). The laptop CPU is about
+10% faster than the cloud machine's 4-core CPU, so the GPU set-up is roughly 1.8× faster than the deployed laptop.
+Limits: the GPU MediaPipe run was timed only; whether its landmarks, and therefore its predictions, match the CPU's was
+not checked. One session per set-up (session-to-session variation on the laptop is about 10%, see above). The laptop
+figure for this pipeline (2.86 s on validation clips, idle) differs from the website measurement in §8 (2.57 s on test
+clips, machine not idle) because the clips and conditions differ.
+
 **Verdict for this project:** the landmark Transformer is the only one of the models that is accurate enough to use.
 Fine-tuning the whole-frame CNN under a matched recipe and tuning budget doubles its accuracy (20.8% → 40.5%) but
 leaves it 47 points behind, with near-perfect training accuracy: on 185 training clips from a few signers, a pixel
@@ -544,7 +577,7 @@ commit, used by the consistency check).
 
 | Criterion | Status | Evidence |
 |---|---|---|
-| Latency | ✅ measured (1 Nov, idle machine): 1.40 s mean / 2.43 s p95 (hand-only model), 2.11 s mean with face detection; about 10% slower than the 22 Oct session (1.27 s / 1.81 s), see §7.4. **Multimodal website (5 Nov, 126 test clips through the website, machine not idle):** whole request 2.57 s mean / 2.41 s median / 3.92 s p95, of which the facial-expression stage is 0.27 s | §7.4, `outputs/custom10/web_parity/summary.json` |
+| Latency | ✅ measured (1 Nov, idle machine): 1.40 s mean / 2.43 s p95 (hand-only model), 2.11 s mean with face detection; about 10% slower than the 22 Oct session (1.27 s / 1.81 s), see §7.4. **Multimodal website (5 Nov, 126 test clips through the website, machine not idle):** whole request 2.57 s mean / 2.41 s median / 3.92 s p95, of which the facial-expression stage is 0.27 s. **CPU vs GPU (6 Nov, 30 validation clips):** 3.16 s cloud CPU → 3.06 s with the models on an L4 → 1.59 s with MediaPipe on the GPU too | §7.4, `outputs/custom10/web_parity/summary.json`, `outputs/custom10/latency_device/summary.md` |
 | Website = offline pipeline | ✅ tested 5 Nov: all 126 test clips uploaded to the running website; sign, ranked scores, frames, detection rates, accept/reject, facial expression and interpretation identical to the offline pipeline (score difference 0.0) and to the saved evaluation files; configuration hashes match; repeated requests identical (5/5) | §8.2 |
 | Multimodal output | ✅ implemented and tested: plain pairing, "no sign result" below 0.55, "no face detected" without a face | `src/interpretation.py`, `tests/test_app.py` |
 | Robustness / error handling | ✅ tested: missing file 400, wrong type 415, empty 400, too large 413, undecodable or over-long 422, inference failure 500, model missing 503 | `tests/test_app.py` |
@@ -640,6 +673,8 @@ model that has not been validated on signing (§8.0, `docs/fer2013_results.md` �
 - **Training device:** GPU-trained replicates matched the CPU runs for hand-only and the fine-tuned CNN,
   but face + hand scored 4.1 points lower on GPU (§7.3). Differences of a few points between landmark models
   are within training-run variation.
+- **GPU inference:** timed on validation clips in one session per set-up; MediaPipe's GPU delegate (Linux only)
+  was timed but its outputs were not compared with the CPU's (§7.4). The deployed app runs on the CPU.
 - **CNN fairness:** see the differences in §7. The fine-tuned CNN had the same tuning budget and
   stopping rule as the Transformer, but it sees the whole frame at 32 frames per clip. A hand-cropped CNN,
   denser sampling or another backbone could narrow the gap. Patience 15 may also stop the CNN early: a
@@ -665,6 +700,7 @@ model that has not been validated on signing (§8.0, `docs/fer2013_results.md` �
 | Real-camera browser test, accessibility check with a screen reader | ⏳ planned |
 | Fine-tuned CNN: matched tuning grid, 5 seeds, CPU scoring, CPU/GPU parity (GPU-trained) | ✅ (§7.2) |
 | CPU-trained vs GPU-trained runs (hand, face + hand, fine-tuned CNN); idle-machine training cost and latency | ✅ (§7.3, §7.4) |
+| CPU vs GPU inference time per pipeline stage (decoding, landmarks, sign model, facial expression) | ✅ timing (§7.4); GPU-MediaPipe output equivalence not checked |
 | Hand-cropped CNN | ⏳ not done (protocol §10) |
 
 ## 11. Reproducing everything
@@ -684,6 +720,10 @@ python scripts/run_custom10_grid.py --modes hand face_hand --lrs 1e-3 --wds 1e-3
 python scripts/benchmark_latency.py                        # run on an idle machine
 python scripts/analyze_custom10_seeds.py                   # also writes analysis/experiment_summary.json
 python scripts/analyze_custom10_devices.py                 # CPU vs GPU training -> analysis/device_comparison.md
+# CPU vs GPU inference: laptop run, then notebooks/latency_gpu.ipynb on the GPU machine (bundle below), then merge
+python scripts/benchmark_latency.py --pipelines app hand cnn_finetuned --split val --out-dir outputs/custom10/latency_device/laptop_cpu
+python scripts/prepare_latency_gpu_bundle.py               # -> latency_device/upload/ (validation clips only)
+python scripts/summarize_latency_device.py                 # -> latency_device/summary.md + dashboard_inference.json
 python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py tests/test_stats.py tests/test_cnn_baseline.py tests/test_app.py tests/test_data_integrity.py tests/test_reported_metrics.py
 ```
 

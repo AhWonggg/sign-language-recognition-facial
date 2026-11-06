@@ -1,0 +1,77 @@
+{
+  "pipeline": "app",
+  "detectors_run": [
+    "face",
+    "hand",
+    "face (expression crop)"
+  ],
+  "clips_measured": 30,
+  "warmup_clips": 2,
+  "mean_frames": 78.16666666666667,
+  "params": 219691,
+  "trainable_params": 219691,
+  "state_dict_mb": 0.8500919342041016,
+  "model_load_s": 2.974453700007871,
+  "latency_s": {
+    "decode_s": {
+      "mean": 0.07662998998227219,
+      "median": 0.06266609998419881,
+      "p95": 0.1618255099863743,
+      "max": 0.27340649999678135
+    },
+    "extract_s": {
+      "mean": 2.5352718466970448,
+      "median": 2.4011097500333562,
+      "p95": 3.9410755050485013,
+      "max": 4.423779200064018
+    },
+    "forward_s": {
+      "mean": 0.0021942499714593094,
+      "median": 0.002168850041925907,
+      "p95": 0.0025464450707659123,
+      "max": 0.0026451998855918646
+    },
+    "affect_face_s": {
+      "mean": 0.18205433667171747,
+      "median": 0.17761019989848137,
+      "p95": 0.21266494507435707,
+      "max": 0.21939129987731576
+    },
+    "affect_model_s": {
+      "mean": 0.06722718666618069,
+      "median": 0.06909009988885373,
+      "p95": 0.07843714002519846,
+      "max": 0.0822427999228239
+    },
+    "total_s": {
+      "mean": 2.8637910266406834,
+      "median": 2.735247549950145,
+      "p95": 4.276815809949766,
+      "max": 4.7763663998339325
+    }
+  },
+  "throughput_clips_per_s": 0.34918748983337355,
+  "frames_per_s": 27.294822121975365,
+  "memory_mb": {
+    "process_start_rss": 220.83203125,
+    "after_load_rss": 477.82421875,
+    "end_rss": 602.70703125,
+    "peak": 1189.29296875
+  },
+  "torch_threads": 8,
+  "hardware": {
+    "device": "cpu",
+    "mediapipe_delegate": "cpu",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count": 16,
+    "cpus_usable": 16,
+    "torch_threads": 8,
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9",
+    "torch": "2.13.0+cpu",
+    "opencv": "5.0.0",
+    "mediapipe": "0.10.35"
+  },
+  "affect_params": 11179077,
+  "split": "val"
+}

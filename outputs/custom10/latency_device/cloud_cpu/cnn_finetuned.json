@@ -1,0 +1,74 @@
+{
+  "pipeline": "cnn_finetuned",
+  "detectors_run": [
+    "none (pixels)"
+  ],
+  "clips_measured": 30,
+  "warmup_clips": 2,
+  "mean_frames": 78.16666666666667,
+  "params": 1179531,
+  "trainable_params": 1179531,
+  "state_dict_mb": 4.63796329498291,
+  "model_load_s": 13.25537526700009,
+  "latency_s": {
+    "decode_s": {
+      "mean": 0.07190976986665494,
+      "median": 0.059849100000064936,
+      "p95": 0.14220932774992434,
+      "max": 0.16613690600001974
+    },
+    "extract_s": {
+      "mean": 0.15158506653334977,
+      "median": 0.1318119234998676,
+      "p95": 0.25202943305002884,
+      "max": 0.3078532819999964
+    },
+    "forward_s": {
+      "mean": 0.0013112021666529471,
+      "median": 0.0012952209999639308,
+      "p95": 0.0013444749999507622,
+      "max": 0.001751259000002392
+    },
+    "affect_face_s": {
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "affect_model_s": {
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "total_s": {
+      "mean": 0.22489121646663837,
+      "median": 0.20592996200002744,
+      "p95": 0.37032691990002575,
+      "max": 0.4754215379998641
+    }
+  },
+  "throughput_clips_per_s": 4.446594294394533,
+  "frames_per_s": 347.5754540118393,
+  "memory_mb": {
+    "process_start_rss": 304.94140625,
+    "after_load_rss": 428.52734375,
+    "end_rss": 643.48828125,
+    "peak": 1056.3359375
+  },
+  "torch_threads": 2,
+  "hardware": {
+    "device": "cpu",
+    "mediapipe_delegate": "cpu",
+    "cpu": "AMD EPYC 7R13 Processor",
+    "cpu_count": 4,
+    "cpus_usable": 4,
+    "torch_threads": 2,
+    "platform": "Linux-6.14.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "torch": "2.14.1",
+    "opencv": "5.0.0",
+    "mediapipe": "0.10.35"
+  },
+  "split": "val"
+}

@@ -7,6 +7,7 @@
   const $ = (s) => document.querySelector(s);
   const API = window.DashboardAPI;
   const DC = window.DashCharts;
+  const M = window.DashMotion;
 
   const ALLOWED = [".mp4", ".mov", ".avi", ".mkv", ".webm"];
   const MAX_RECORD_MS = 8000;
@@ -47,7 +48,9 @@
       el.backend.textContent = `Sign model not loaded: ${s.error || "unknown error"}`;
     } else {
       modelReady = true;
-      el.backend.textContent = `Sign model: ${s.modelName} · Facial expression model: ${s.expressionModel || "off"}`;
+      // e.g. "FER-2013 resnet18 (seed 44)" -> "FER-2013 ResNet18 (seed 44)"
+      const fer = s.expressionModel ? s.expressionModel.replace(/resnet(\d+)/i, "ResNet$1") : "off";
+      el.backend.textContent = `Facial expression model: ${fer}`;
     }
     refreshButtons();
   }
@@ -69,7 +72,17 @@
   }
 
   // ---- webcam ------------------------------------------------------------------
-  const camSay = (msg) => { el.camStatus.textContent = msg; };
+  const camWindow = el.preview.closest(".window");
+  const camSay = (msg) => { el.camStatus.textContent = msg; el.camStatus.title = msg; }; // title: full text if the one line is cut
+
+  /* Size the preview from the real frame shape (live stream and recorded
+     playback alike), so the whole image shows with no bars (css .cam__video). */
+  function fitPreview() {
+    const w = el.preview.videoWidth, h = el.preview.videoHeight;
+    if (w && h) el.preview.style.setProperty("--cam-ar", (w / h).toFixed(4));
+  }
+  el.preview.addEventListener("loadedmetadata", fitPreview);
+  el.preview.addEventListener("resize", fitPreview); // camera switches resolution / orientation
 
   function showLive() {
     el.preview.removeAttribute("src");
@@ -99,6 +112,7 @@
     recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     recorder.onstop = () => {
       clearTimeout(stopTimer);
+      camWindow.classList.remove("is-recording");
       const blob = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
       recording = blob.size ? blob : null;
       if (recording) {
@@ -112,6 +126,7 @@
       refreshButtons();
     };
     recorder.start();
+    camWindow.classList.add("is-recording"); // title-bar circle pulses fast (css/motion.css)
     camSay("Recording… (stops by itself after 8 seconds)");
     stopTimer = setTimeout(() => recorder.state === "recording" && recorder.stop(), MAX_RECORD_MS);
     refreshButtons();
@@ -133,6 +148,32 @@
     if (el.preview.srcObject) { el.preview.srcObject = null; camSay("Camera off. Press Start camera to record again."); }
     refreshButtons();
   }
+
+  /** Webcam window X: camera fully off. Stops any recording (and discards
+      it), stops every track, clears the preview; only Start camera stays on. */
+  const CAM_DEFAULT_HINT = el.camStatus.textContent;
+  function cameraOff() {
+    clearTimeout(stopTimer);
+    if (recorder && recorder.state === "recording") {
+      recorder.onstop = null;          // discard: do not turn it into a playback
+      recorder.ondataavailable = null;
+      recorder.stop();
+    }
+    recorder = null;
+    chunks = [];
+    recording = null;
+    if (stream) stream.getTracks().forEach((t) => t.stop());
+    stream = null;
+    camWindow.classList.remove("is-recording");
+    el.preview.pause();
+    el.preview.srcObject = null;
+    el.preview.removeAttribute("src");
+    el.preview.controls = false;
+    el.preview.load(); // blank frame
+    camSay(CAM_DEFAULT_HINT);
+    refreshButtons();
+  }
+  document.getElementById("cam-off").addEventListener("click", cameraOff);
 
   if (!canRecord) camSay("This browser cannot record video here. Use the upload option instead.");
 
@@ -160,6 +201,13 @@
     el.result.setAttribute("aria-busy", String(state === "loading"));
     el.resultText.textContent = text;
     el.resultReason.textContent = reason || "";
+    // success: box pops and the text fades in; failure: small side-to-side shake
+    if (state === "success") {
+      M.pop(el.result, 1.05);
+      if (!M.reduced()) el.resultText.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: M.ease() });
+    } else if (state === "error") {
+      M.shake(el.result);
+    }
   }
 
   async function runPrediction(file, name) {
@@ -208,7 +256,7 @@
       r.predictions.slice(0, 5).map((p, i) =>
         h("li", { class: `bar${i === 0 ? " bar--top" : ""}` },
           h("span", {}, `${i + 1}. ${p.label}`),
-          h("span", { class: "bar__track", "aria-hidden": "true" }, h("span", { class: "bar__fill", style: `display:block;width:${(p.score * 100).toFixed(1)}%` })),
+          h("span", { class: "bar__track", "aria-hidden": "true" }, h("span", { class: "bar__fill", style: "display:block;width:100%;transform:scaleX(0)" })),
           h("span", { class: "bar__pct" }, pct(p.score))
         )
       )
@@ -227,6 +275,8 @@
       bars,
       stats
     ].filter(Boolean));
+    // Top 5 bars grow to their new values on every prediction; the top one pops
+    M.growBars(Array.from(bars.querySelectorAll(".bar__fill")), r.predictions.slice(0, 5).map((p) => p.score), bars.querySelector(".bar--top"));
   }
 
   // ---- processing-time chart --------------------------------------------------------
@@ -235,8 +285,8 @@
     decode_seconds: DC.ROLE.stageDecode,
     landmark_extraction_seconds: DC.ROLE.stageFeatures,
     model_seconds: DC.ROLE.stageModel,
-    pipeline_seconds: "#FFFFFF",
-    request_seconds: "#FFFFFF",
+    pipeline_seconds: DC.C.white,
+    request_seconds: DC.C.white,
     facial_affect_seconds: DC.ROLE.stageFacial,
   };
 
@@ -249,7 +299,9 @@
       type: "bar",
       data: {
         // wrap long labels onto two lines so the axis does not clip them
-        labels: fields.map((f) => (f.label.length > 24 && f.label.includes(" (") ? [f.label.slice(0, f.label.indexOf(" (")), f.label.slice(f.label.indexOf(" (") + 1)] : f.label)),
+        // phones: one short word per bar; otherwise long labels wrap onto two lines so the axis does not clip them
+        labels: fields.map((f) => (DC.narrow() ? f.short
+          : f.label.length > 24 && f.label.includes(" (") ? [f.label.slice(0, f.label.indexOf(" (")), f.label.slice(f.label.indexOf(" (") + 1)] : f.label)),
         datasets: [{
           label: "Seconds",
           data: fields.map((f) => lastTimings[f.key]),
@@ -291,23 +343,28 @@
     });
     history = history.slice(0, HISTORY_MAX);
     saveHistory();
-    renderHistory();
+    renderHistory(true);
   }
 
-  function renderHistory() {
+  function renderHistory(slideInNewest) {
     el.historyBody.replaceChildren(
       ...history.map((row) =>
+        // data-label: the column name shown beside each value in the phone layout (css)
         h("tr", {},
-          h("td", {}, row.time),
-          h("td", {}, row.file),
-          h("td", {}, row.interpretation),
-          h("td", { class: "num" }, pct(row.score)),
-          h("td", { class: "num" }, typeof row.pipeline === "number" ? row.pipeline.toFixed(2) : "n/a")
+          h("td", { "data-label": "Time" }, row.time),
+          h("td", { "data-label": "File" }, row.file),
+          h("td", { "data-label": "Result" }, row.interpretation),
+          h("td", { class: "num", "data-label": "Score" }, pct(row.score)),
+          h("td", { class: "num", "data-label": "Pipeline (s)" }, typeof row.pipeline === "number" ? row.pipeline.toFixed(2) : "n/a")
         )
       )
     );
     el.historyEmpty.hidden = history.length > 0;
     el.historyTable.hidden = history.length === 0;
+    const newest = el.historyBody.firstElementChild;
+    if (slideInNewest && newest && !M.reduced()) {
+      newest.animate([{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: M.ease() });
+    }
   }
 
   el.historyClear.addEventListener("click", () => { history = []; saveHistory(); renderHistory(); });
@@ -337,6 +394,7 @@
 
   renderHistory();
   refreshButtons();
+  DC.onNarrowChange(drawTimeChart); // phone <-> wider: relabel the processing-time chart
 
   window.DashTest = {
     onShow() { checkHealth(); },

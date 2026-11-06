@@ -1,0 +1,74 @@
+{
+  "pipeline": "cnn_finetuned",
+  "detectors_run": [
+    "none (pixels)"
+  ],
+  "clips_measured": 30,
+  "warmup_clips": 2,
+  "mean_frames": 78.16666666666667,
+  "params": 1179531,
+  "trainable_params": 1179531,
+  "state_dict_mb": 4.63796329498291,
+  "model_load_s": 1.954759799875319,
+  "latency_s": {
+    "decode_s": {
+      "mean": 0.07266753331447641,
+      "median": 0.05963034997694194,
+      "p95": 0.14698983503039909,
+      "max": 0.26104389992542565
+    },
+    "extract_s": {
+      "mean": 0.18579198336228728,
+      "median": 0.17534320009872317,
+      "p95": 0.26147587499581254,
+      "max": 0.34016999998129904
+    },
+    "forward_s": {
+      "mean": 0.00158374661890169,
+      "median": 0.0015120998723432422,
+      "p95": 0.0019430748885497446,
+      "max": 0.002053899923339486
+    },
+    "affect_face_s": {
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "affect_model_s": {
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "total_s": {
+      "mean": 0.26014127330854536,
+      "median": 0.23714934999588877,
+      "p95": 0.4101073900470506,
+      "max": 0.6033244000282139
+    }
+  },
+  "throughput_clips_per_s": 3.8440651392289125,
+  "frames_per_s": 300.47775838306,
+  "memory_mb": {
+    "process_start_rss": 220.96484375,
+    "after_load_rss": 332.90625,
+    "end_rss": 525.04296875,
+    "peak": 1155.49609375
+  },
+  "torch_threads": 8,
+  "hardware": {
+    "device": "cpu",
+    "mediapipe_delegate": "cpu",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count": 16,
+    "cpus_usable": 16,
+    "torch_threads": 8,
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9",
+    "torch": "2.13.0+cpu",
+    "opencv": "5.0.0",
+    "mediapipe": "0.10.35"
+  },
+  "split": "val"
+}

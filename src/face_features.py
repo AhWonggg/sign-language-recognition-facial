@@ -71,9 +71,7 @@ class FaceLandmarkerModel:
     def __init__(self, running_mode: str = "VIDEO", num_faces: int = 1):
         mode = self._RUNNING_MODES[running_mode]
         options = mp.tasks.vision.FaceLandmarkerOptions(
-            base_options=mp.tasks.BaseOptions(
-                model_asset_path=str(config.MODEL_PATH)
-            ),
+            base_options=config.mediapipe_base_options(config.MODEL_PATH),
             running_mode=mode,
             num_faces=num_faces,
             output_face_blendshapes=False,

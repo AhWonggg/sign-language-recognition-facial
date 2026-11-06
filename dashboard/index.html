@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/sign-language-asl.png">
 <link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
 <div class="shell">
@@ -17,18 +18,22 @@
   <nav class="rail" role="tablist" aria-orientation="vertical" aria-label="Dashboard sections">
     <button class="rail__tab" role="tab" id="tab-learn" data-route="learn" aria-controls="panel-learn"
             aria-selected="true" aria-label="ASL Learn with Me" data-tip="ASL Learn with Me">
+      <svg class="rail__shape" viewBox="0 0 84 120" preserveAspectRatio="none" aria-hidden="true"><path d="M9.9 12.4L74.1 1.6Q84 0 84 10V110Q84 120 74.1 118.4L9.9 107.6Q0 106 0 96V24Q0 14 9.9 12.4Z"/></svg>
       <img src="assets/sign-language-asl.png" alt="">
     </button>
     <button class="rail__tab" role="tab" id="tab-test" data-route="test" aria-controls="panel-test"
             aria-selected="false" tabindex="-1" aria-label="Test Yourself" data-tip="Test Yourself">
+      <svg class="rail__shape" viewBox="0 0 84 120" preserveAspectRatio="none" aria-hidden="true"><path d="M9.9 12.4L74.1 1.6Q84 0 84 10V110Q84 120 74.1 118.4L9.9 107.6Q0 106 0 96V24Q0 14 9.9 12.4Z"/></svg>
       <img src="assets/user.png" alt="">
     </button>
     <button class="rail__tab" role="tab" id="tab-findings" data-route="findings" aria-controls="panel-findings"
             aria-selected="false" tabindex="-1" aria-label="Findings of Research" data-tip="Findings of Research">
+      <svg class="rail__shape" viewBox="0 0 84 120" preserveAspectRatio="none" aria-hidden="true"><path d="M9.9 12.4L74.1 1.6Q84 0 84 10V110Q84 120 74.1 118.4L9.9 107.6Q0 106 0 96V24Q0 14 9.9 12.4Z"/></svg>
       <img src="assets/magnifier.png" alt="">
     </button>
     <button class="rail__tab" role="tab" id="tab-timeline" data-route="timeline" aria-controls="panel-timeline"
             aria-selected="false" tabindex="-1" aria-label="Timeline &amp; Future Work" data-tip="Timeline &amp; Future Work">
+      <svg class="rail__shape" viewBox="0 0 84 120" preserveAspectRatio="none" aria-hidden="true"><path d="M9.9 12.4L74.1 1.6Q84 0 84 10V110Q84 120 74.1 118.4L9.9 107.6Q0 106 0 96V24Q0 14 9.9 12.4Z"/></svg>
       <img src="assets/calendar.png" alt="">
     </button>
   </nav>
@@ -36,10 +41,12 @@
   <!-- ===================== Main card ===================== -->
   <main class="card">
     <div class="card__rule" aria-hidden="true"></div>
+    <div class="card__body" id="card-body">
 
     <!-- ========== Tab 1: Interpret ASL & Learn ========== -->
-    <section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn">
+    <section class="panel panel--center" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn">
       <h1 class="page-title">Interpret ASL with facial expression</h1>
+      <p class="page-intro">This is my final year project, focusing on multimodal sign language and facial expression interpretation.</p>
       <p class="page-subtitle" id="learn-subtitle">Tap &amp; Learn to try!!</p>
 
       <div class="learn" id="learn">
@@ -70,7 +77,6 @@
     <!-- ========== Tab 2: Test Yourself ========== -->
     <section class="panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
       <h1 class="page-title">Test Yourself</h1>
-      <p class="backend-status" id="backend-status" role="status" aria-live="polite"></p>
 
       <div class="test">
         <!-- Left column -->
@@ -80,14 +86,14 @@
             <div class="window__bar">
               <span class="window__dot" aria-hidden="true"></span>
               <h2 class="window__title">Record with your webcam</h2>
-              <span class="window__close window__close--deco" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg>
-              </span>
+              <button class="window__close" id="cam-off" type="button" aria-label="Turn the camera off">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>
+              </button>
             </div>
             <div class="window__body">
               <video id="cam-preview" class="cam__video" muted playsinline aria-label="Webcam preview and recorded playback"></video>
-              <p class="hint" id="cam-status" role="status" aria-live="polite">Sign one word with your hands and face in view. Recording stops by itself after 8 seconds.</p>
-              <div class="btn-row">
+              <p class="hint cam__status" id="cam-status" role="status" aria-live="polite">Hands and face in view · stops after 8 s.</p>
+              <div class="btn-row btn-row--center">
                 <button type="button" class="btn" id="cam-start">Start camera</button>
                 <button type="button" class="btn" id="cam-record" disabled>Record</button>
                 <button type="button" class="btn" id="cam-stop" disabled>Stop</button>
@@ -121,6 +127,7 @@
               <p class="result__reason" id="result-reason"></p>
             </div>
           </div>
+          <p class="result-caption" id="backend-status" role="status" aria-live="polite"></p>
 
           <!-- Sub 4: details with folder tabs -->
           <div class="folder" id="folder" data-active="sign">
@@ -266,6 +273,7 @@
             <li><time datetime="2026-11-01">1 Nov</time>Fine-tuned CNN with video augmentations; GPU training runs</li>
             <li><time datetime="2026-11-02">2 Nov</time>CPU vs GPU comparison of accuracy and training time</li>
             <li><time datetime="2026-11-05">5 Nov</time>Check that the website gives the same answers as offline testing; this dashboard</li>
+            <li><time datetime="2026-11-06">6 Nov</time>CPU vs GPU speed of the website pipeline, step by step</li>
             <li><time datetime="2026-11-14">14 Nov</time>Final report and submission</li>
           </ul>
         </li>
@@ -280,12 +288,14 @@
       </ol>
     </section>
 
+    </div>
     <div class="card__rule card__rule--bottom" aria-hidden="true"></div>
   </main>
 </div>
 
 <!-- Chart.js 4.4.1, vendored so the demo works offline -->
 <script src="vendor/chart.umd.min.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/api.js"></script>
 <script src="js/data/learn-data.js"></script>
 <script src="js/data/findings-data.js"></script>

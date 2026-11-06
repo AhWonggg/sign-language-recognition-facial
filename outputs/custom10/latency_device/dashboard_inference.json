@@ -1,0 +1,63 @@
+{
+  "source": "outputs/custom10/latency_device/summary.md",
+  "clips": 30,
+  "split": "val",
+  "configs": [
+    "Laptop CPU",
+    "Cloud CPU",
+    "Cloud GPU (models)",
+    "Cloud GPU (models + MediaPipe)"
+  ],
+  "stages": {
+    "Video decoding": [
+      77,
+      78,
+      80,
+      79
+    ],
+    "Landmarks (MediaPipe)": [
+      2535,
+      2788,
+      2789,
+      1401
+    ],
+    "Sign model": [
+      2.2,
+      2.1,
+      4.3,
+      2.7
+    ],
+    "Facial expression": [
+      249,
+      294,
+      186,
+      108
+    ]
+  },
+  "expressionModelOnly": [
+    67.2,
+    103.7,
+    4.0,
+    4.0
+  ],
+  "endToEnd": {
+    "Website (sign + expression)": {
+      "Laptop CPU": 2864,
+      "Cloud CPU": 3162,
+      "Cloud GPU (models)": 3058,
+      "Cloud GPU (models + MediaPipe)": 1591
+    },
+    "Sign model only": {
+      "Laptop CPU": 1727,
+      "Cloud CPU": 1897,
+      "Cloud GPU (models)": 1881,
+      "Cloud GPU (models + MediaPipe)": 791
+    },
+    "CNN (fine-tuned)": {
+      "Laptop CPU": 260,
+      "Cloud CPU": 225,
+      "Cloud GPU (models)": 170
+    }
+  },
+  "gpu": "NVIDIA L4"
+}

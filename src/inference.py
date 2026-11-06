@@ -160,7 +160,7 @@ class SignPredictor:
             from src.facial_affect import AffectPredictor
 
             try:
-                self.affect_predictor = AffectPredictor()
+                self.affect_predictor = AffectPredictor(device=self.device)
             except Exception as exc:
                 self.affect_error = f"Facial affect is switched on but its model could not be loaded: {exc}"
 

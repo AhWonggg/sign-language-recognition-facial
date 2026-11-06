@@ -1,0 +1,182 @@
+/* Motion layer for the dashboard. Every speed and easing is a variable here;
+   js/motion.js reads the same variables, so change a value once, here.
+   Only transform / opacity (and background-position for the dots) animate. */
+:root {
+  /* easing */
+  --ease-motion: cubic-bezier(.2, .8, .2, 1);   /* zooms, pops, fades */
+  --ease-splash: cubic-bezier(.65, 0, .35, 1);   /* paint layers sweeping */
+
+  /* 1. page change ("splash of colour"): 4 layers x stagger + layer time, twice */
+  --t-page-layer: 310ms;       /* one layer crossing in, or out (total ~ 2 x (3 x stagger + layer)) */
+  --t-page-stagger: 55ms;      /* gap between layers */
+  --t-content-in: 360ms;       /* each title / window fading up afterwards */
+  --t-content-stagger: 60ms;   /* gap between them */
+
+  /* 2. Learn with Me zoom */
+  --t-zoom: 520ms;             /* grid FLIP + window zoom in */
+  --t-zoom-out: 320ms;         /* window zooming back into its word */
+  --t-swap: 300ms;             /* video area 1 -> 0.92 -> 1 when changing word */
+  --t-pop: 320ms;              /* any "pop" (scale bounce) */
+  --t-wave-stagger: 45ms;      /* word buttons popping in on first load */
+
+  /* 3. ambient loops */
+  --t-dots-loop: 1s;           /* dotted lines move one dot-spacing per loop */
+  --dot-gap: 10px;             /* dot spacing */
+  --t-timeline-loop: 7s;       /* glowing dot travelling down the timeline */
+  --t-pulse: 3.2s;             /* title-bar circle, idle */
+  --t-pulse-rec: .8s;          /* title-bar circle while recording */
+
+  /* 4. charts, tables, flowchart */
+  --t-chart: 900ms;            /* Chart.js grow / draw */
+  --t-chart-stagger: 90ms;     /* per bar (stacked: per segment) */
+  --t-row-stagger: 70ms;       /* table rows */
+  --t-flow-step: 140ms;        /* flowchart boxes / arrows, in flow order */
+
+  /* 5. small touches */
+  --t-shake: 420ms;            /* failed result */
+  --t-press: 120ms;            /* buttons pressing down */
+  --t-hover: 200ms;            /* hover lift / wiggle */
+}
+
+/* ------------------------------------------------ 1. splash page change */
+.splash {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  visibility: hidden;
+}
+.splash.is-active { visibility: visible; }
+.splash__layer {
+  position: absolute;
+  top: -4%;
+  left: -20%;
+  width: 140%;
+  height: 108%;
+  transform: translateX(-101%);
+  will-change: transform;
+}
+
+/* ------------------------------------------------- 3. moving dotted lines */
+.card__rule {
+  border-top: 0;
+  height: 4px;
+  background-image: radial-gradient(circle at 2px 2px, var(--pink-mist) 2px, transparent 2.4px);
+  background-size: var(--dot-gap) 4px;
+  background-repeat: repeat-x;
+  animation: dots-travel var(--t-dots-loop) linear infinite;
+}
+@keyframes dots-travel { from { background-position: 0 0; } to { background-position: var(--dot-gap) 0; } }
+
+/* ------------------------------------------------- 3. timeline traveller */
+.timeline__progress {
+  position: absolute;
+  left: 21px;
+  top: 14px;
+  bottom: 34px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--baby-pink);
+  transform-origin: top;
+  transform: scaleY(0);
+  pointer-events: none;
+}
+.timeline__dot {
+  position: absolute;
+  left: 15.5px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--baby-pink);
+  border: 2px solid var(--burnt-rose);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--baby-pink) 45%, transparent), 0 0 16px 6px color-mix(in srgb, var(--baby-pink) 85%, transparent);
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+.timeline__node::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--baby-pink);
+  transform: scale(0);
+  transition: transform var(--t-pop) var(--ease-motion);
+}
+.timeline__item.is-reached .timeline__node::after { transform: scale(1); }
+.timeline__label { position: relative; display: inline-block; isolation: isolate; }
+.timeline__label::before {               /* soft pink marker behind the title */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -6px;
+  right: -6px;
+  top: 52%;
+  bottom: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--baby-pink) 70%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform calc(var(--t-pop) * 1.4) var(--ease-motion);
+}
+.timeline__item.is-reached .timeline__label::before { transform: scaleX(1); }
+@media (max-width: 600px) {
+  .timeline__progress { left: 13px; }
+  .timeline__dot { left: 7.5px; }
+}
+
+/* ------------------------------------------- 4. pre-hidden until animated */
+.flow .box { transform-box: fill-box; transform-origin: center; }
+.flow .edge { stroke-dasharray: 1; }
+.flow.is-pending [data-seq],
+.table.is-pending tbody tr { opacity: 0; }
+.bar__fill { transition: none; transform-origin: left center; }
+
+/* ------------------------------------------------------ 5. small touches */
+.word-btn { transition: background-color var(--t-fast) var(--ease), box-shadow var(--t-hover), transform var(--t-hover) var(--ease-motion); }
+.word-btn:hover { transform: translateY(-4px); box-shadow: 0 8px 0 color-mix(in srgb, var(--burnt-rose) 20%, transparent); }
+
+.rail__tab:hover img,
+.rail__tab:focus-visible img { animation: icon-wiggle calc(var(--t-hover) * 2.6) var(--ease-motion); }
+@keyframes icon-wiggle {
+  0% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 50% { transform: rotate(9deg); }
+  75% { transform: rotate(-4deg); } 100% { transform: rotate(0); }
+}
+
+.window__dot { position: relative; animation: dot-pulse var(--t-pulse) ease-in-out infinite; }
+@keyframes dot-pulse { 0%, 100% { opacity: .6; transform: scale(.88); } 50% { opacity: 1; transform: scale(1.06); } }
+.window.is-recording .window__dot { background: var(--burnt-rose); animation-duration: var(--t-pulse-rec); }
+.window.is-recording .window__dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--baby-pink);
+  animation: dot-ring var(--t-pulse-rec) ease-out infinite;
+}
+@keyframes dot-ring { from { opacity: .95; transform: scale(1); } to { opacity: 0; transform: scale(2.3); } }
+
+.btn, .pill, .folder__tab, .rail__tab { transition-property: background-color, color, transform, padding; }
+.btn:active:not(:disabled),
+.pill:active,
+.word-btn:active,
+.rail__tab:active { transform: scale(.96); transition-duration: var(--t-press); }
+.folder__tab:active { transform: translateY(3px) scale(.96); }
+
+/* --------------------------------------------------- reduced motion: off */
+@media (prefers-reduced-motion: reduce) {
+  .card__rule,
+  .window__dot,
+  .window.is-recording .window__dot::after,
+  .rail__tab:hover img,
+  .rail__tab:focus-visible img,
+  .folder__panel,
+  .view { animation: none !important; }
+  .timeline__dot, .timeline__progress { display: none; }
+  .word-btn:hover, .rail__tab:not([aria-selected="true"]):hover { transform: none; }
+  .flow.is-pending [data-seq], .table.is-pending tbody tr { opacity: 1; }
+  .flow__lens, .flow > svg { transition: none !important; } /* flowchart zoom: instant */
+}

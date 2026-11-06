@@ -1,11 +1,15 @@
-/* Tab 1: word grid -> "Learn With Me!" video window.
-   Grid moves between 5x2 (closed) and 2x5 (open) with a FLIP animation:
-   measure every button, change the layout, then animate each button from
-   its old box to its new one. */
+/* Tab 1: word grid -> "Learn With Me!" video window, as a zoom in/out.
+   Open:  the clicked word pops, the 5x2 grid glides into a 2-column list
+          (FLIP: measure, change layout, animate each button from its old box
+          to its new one) and the window zooms in out of the clicked word.
+   Close: the window zooms back into the selected word, then the grid
+          glides back to 5x2.
+   Swap:  the video area dips (1 -> 0.92 -> 1) while the video changes. */
 (function () {
   "use strict";
 
   const $ = (s) => document.querySelector(s);
+  const M = window.DashMotion;
   const words = window.LEARN_WORDS || [];
   const learn = $("#learn");
   const grid = $("#word-grid");
@@ -16,12 +20,11 @@
   const btnStart = $("#vid-start");
   const btnSlow = $("#vid-slow");
   const btnPause = $("#vid-pause");
-  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const FLIP_MS = 400;
 
   let selectedIndex = -1;
   let video = null;
   let slow = false;
+  let animating = false; // open/close in progress
 
   // ---- build the 10 buttons ------------------------------------------------
   const buttons = words.map((w, i) => {
@@ -34,66 +37,74 @@
     grid.appendChild(b);
     return b;
   });
+  M.wave(buttons); // pop in one by one on first load
 
+  /** FLIP around each button's centre, so a pop (scale) can layer on top. */
   function flip(mutate) {
-    if (reduceMotion()) { mutate(); return; }
+    if (M.reduced()) { mutate(); return Promise.resolve(); }
     const first = buttons.map((b) => b.getBoundingClientRect());
     mutate();
-    buttons.forEach((b, i) => {
-      const last = b.getBoundingClientRect();
-      const f = first[i];
-      const dx = f.left - last.left, dy = f.top - last.top;
-      const sx = f.width / last.width, sy = f.height / last.height;
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return;
-      b.animate(
+    const duration = M.ms("--t-zoom", 520), easing = M.ease();
+    return Promise.all(buttons.map((b, i) => {
+      const l = b.getBoundingClientRect(), f = first[i];
+      const dx = f.left + f.width / 2 - (l.left + l.width / 2);
+      const dy = f.top + f.height / 2 - (l.top + l.height / 2);
+      const sx = f.width / l.width, sy = f.height / l.height;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return null;
+      return M.done(b.animate(
         [{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }, { transform: "none" }],
-        { duration: FLIP_MS, easing: "cubic-bezier(.2,.7,.2,1)" }
-      );
-    });
+        { duration, easing }
+      ));
+    }));
   }
 
   const isOpen = () => learn.classList.contains("learn--open");
 
   function select(i) {
-    if (win.classList.contains("is-leaving")) return; // closing animation in progress
+    if (animating) return;
+    const prev = selectedIndex;
     selectedIndex = i;
     buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
-    loadVideo(words[i]);
-    if (!isOpen()) open();
+    if (!isOpen()) {
+      loadVideo(words[i]);
+      open(i);
+    } else if (prev !== i) {
+      M.pop(buttons[i]);
+      M.bounceSwap(slot, () => loadVideo(words[i]));
+    }
   }
 
-  function open() {
-    flip(() => {
+  async function open(i) {
+    animating = true;
+    const grow = flip(() => {
       subtitle.hidden = true;
       learn.classList.add("learn--open");
       win.hidden = false;
     });
-    if (!reduceMotion()) {
-      win.classList.add("is-entering");
-      win.addEventListener("animationend", () => win.classList.remove("is-entering"), { once: true });
-    }
+    M.pop(buttons[i]);                       // layered on the FLIP (composite add)
+    await Promise.all([grow, M.zoomFrom(win, buttons[i])]);
+    animating = false;
   }
 
-  function close() {
-    if (!isOpen()) return;
+  async function close() {
+    if (!isOpen() || animating) return;
+    animating = true;
     if (video) video.pause();
-    const finish = () => {
-      flip(() => {
-        win.hidden = true;
-        win.classList.remove("is-leaving");
-        learn.classList.remove("learn--open");
-        subtitle.hidden = false;
-      });
-      const back = buttons[selectedIndex];
-      buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
-      selectedIndex = -1;
-      slot.replaceChildren();
-      video = null;
-      if (back) back.focus({ preventScroll: true });
-    };
-    if (reduceMotion()) { finish(); return; }
-    win.classList.add("is-leaving");
-    win.addEventListener("animationend", finish, { once: true });
+    const back = buttons[selectedIndex];
+    await M.zoomInto(win, back);
+    const settle = flip(() => {
+      win.hidden = true;
+      learn.classList.remove("learn--open");
+      subtitle.hidden = false;
+    });
+    M.cancelAll(win); // drop the "zoomed out" end state now it is hidden
+    buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    selectedIndex = -1;
+    slot.replaceChildren();
+    video = null;
+    if (back) back.focus({ preventScroll: true, focusVisible: false }); // no ring after a mouse click
+    await settle;
+    animating = false;
   }
 
   // ---- video ----------------------------------------------------------------

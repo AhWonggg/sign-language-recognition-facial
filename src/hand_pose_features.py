@@ -75,7 +75,7 @@ class HandLandmarkerModel:
     def __init__(self, running_mode: str = "VIDEO", num_hands: int = 2):
         mode = self._RUNNING_MODES[running_mode]
         options = mp.tasks.vision.HandLandmarkerOptions(
-            base_options=mp.tasks.BaseOptions(model_asset_path=str(config.HAND_MODEL_PATH)),
+            base_options=config.mediapipe_base_options(config.HAND_MODEL_PATH),
             running_mode=mode,
             num_hands=num_hands,
         )
@@ -110,7 +110,7 @@ class PoseLandmarkerModel:
     def __init__(self, running_mode: str = "VIDEO", num_poses: int = 1):
         mode = self._RUNNING_MODES[running_mode]
         options = mp.tasks.vision.PoseLandmarkerOptions(
-            base_options=mp.tasks.BaseOptions(model_asset_path=str(config.POSE_MODEL_PATH)),
+            base_options=config.mediapipe_base_options(config.POSE_MODEL_PATH),
             running_mode=mode,
             num_poses=num_poses,
         )

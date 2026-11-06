@@ -1,0 +1,27 @@
+{
+  "time_utc": "2026-11-06T08:21:37Z",
+  "python": "3.12.16",
+  "executable": "/home/user/23020621/torch312/bin/python",
+  "platform": "Linux-6.14.0-1018-aws-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "cpus_usable": 4,
+  "cpu_model": "AMD EPYC 7R13 Processor",
+  "ram_total_gb": 16.1,
+  "disk_free_gb": 7.4,
+  "numpy": "2.5.4",
+  "torch": "2.14.1",
+  "torch_cuda_build": "12.9",
+  "cuda_available": true,
+  "gpu": "NVIDIA L4",
+  "nvidia_smi": "NVIDIA L4, 23034 MiB, 570.172.08",
+  "egl_lib": "libEGL.so.1",
+  "glesv2_lib": "libGLESv2.so.2",
+  "host_has": {
+    "cv2": false,
+    "mediapipe": false,
+    "matplotlib": false,
+    "pandas": true,
+    "psutil": true,
+    "PIL": true
+  }
+}
