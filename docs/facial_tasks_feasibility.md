@@ -9,9 +9,11 @@ both facial tasks as *not available*. That status is set in
 
 **Update 2026-10-29:** an affect-only pilot on FER-2013 was then run as the
 stretch goal named in §6 (`docs/fer2013_results.md`). It reports its
-classifier on FER-2013's own test set only. In the prototype it is off by
-default and, when switched on, labelled *experimental, not validated on
-signing*. The question-marker task is unchanged: not implemented.
+classifier on FER-2013's own test set only. In the prototype it was first off
+by default; **since 5 Nov 2026 it is on by default in the website** (the
+facial-expression half of the multimodal output, `SLR_FACIAL_AFFECT=0` turns
+it off), still labelled *not validated on signing*. The question-marker task
+is unchanged: not implemented.
 
 ## 1. Two tasks, not one
 

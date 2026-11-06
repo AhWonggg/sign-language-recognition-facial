@@ -117,7 +117,7 @@ SEQUENCE_LENGTH_PERCENTILE = 95
 
 def load_approved_video_ids() -> list[dict]:
     """WLASL300's approved scope: quality report rows with no exclude_reason,
-    i.e. every downloaded video that passed docs/wlasl_quality_policy.md's
+    i.e. every downloaded video that passed the archived WLASL quality policy's
     checks (see scripts/build_wlasl300_quality_report.py)."""
     if not QUALITY_REPORT_CSV.exists():
         raise SystemExit(f"{QUALITY_REPORT_CSV} not found - run scripts/build_wlasl300_quality_report.py first.")

@@ -17,7 +17,7 @@ sources are American Sign Language corpora; no clip from another sign
 language is mapped.
 
 The variant choices below were made by comparing frames of the clips (see
-docs/custom10_part1_report.md, "Label mapping"). They are a best effort by a
+docs/PROJECT_DOCUMENTATION.md §4.2, "Vocabulary mapping and exclusions"). They are a best effort by a
 non-signer and should be confirmed by someone fluent in ASL.
 """
 

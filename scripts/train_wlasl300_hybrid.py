@@ -1,5 +1,5 @@
 """Experiment 6 (Phase 6/7): the "best architecture selected from research"
-(docs/architecture_selection.md, Option C) - Transformer branches for face
+(archived architecture-selection note, Option C; docs/PROJECT_DOCUMENTATION.md §12.1) - Transformer branches for face
 and hand+pose, fused via either cross-modal attention or a joint Transformer
 (src/models/fusion_variants.py) - plus the regularization/augmentation/
 class-weighting toolkit from Phase 7, since the four prior WLASL300 baselines

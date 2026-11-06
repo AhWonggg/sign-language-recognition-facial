@@ -1,7 +1,7 @@
 """Training-time sequence/landmark augmentation for WLASL300's small-sample
 regime (~3.5 train videos/class). Recipe follows the skeleton-action-
 recognition augmentation literature reviewed in
-docs/research_existing_slr_facial_models.md (Phase 1, "Data augmentation for
+the archived literature note (docs/PROJECT_DOCUMENTATION.md §17.2; Phase 1, "Data augmentation for
 small skeleton/landmark datasets"): random rotation, scaling, jitter/noise,
 and temporal masking, applied on the fly per-sample so the underlying
 dataset/processed/wlasl300 files are never modified.

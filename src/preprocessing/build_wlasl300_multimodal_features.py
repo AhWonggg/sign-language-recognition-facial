@@ -18,7 +18,7 @@ masks, and labels byte-for-byte alignable with the raw_face ablation
 (src/preprocessing/build_wlasl300_raw_face_hand_pose.py), which is required
 since that script concatenates this fusion's hand+pose columns with the
 already-padded raw_face array frame-by-frame. A train-only p95 recomputation
-gives 116 vs. the existing 117 (see docs/wlasl300_migration_report.md-era
+gives 116 vs. the existing 117 (see the archived WLASL300 migration report-era
 data), a one-frame difference that is not worth breaking that alignment for.
 
 Input:  dataset/processed/wlasl300/{face,hand,pose}/<video_id>.npy
@@ -127,7 +127,7 @@ def build_dense_class_id_map(non_excluded_df: pd.DataFrame) -> dict[int, int]:
     """WLASL300's original class_id (0-299) is not contiguous over the active
     (non-excluded) classes: class 163 ("student") has zero extracted
     instances at all, and a handful of low-data classes are excluded by the
-    split builder (docs/wlasl300_migration_report.md - 296 active classes,
+    split builder (archived WLASL300 migration report - 296 active classes,
     not 299/300). Training a 296-way classifier directly on raw class_id
     values would let ids as high as 299 reach nn.CrossEntropyLoss, which
     requires targets in [0, num_classes). This builds a dense 0..295 mapping,

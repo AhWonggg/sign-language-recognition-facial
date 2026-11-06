@@ -179,7 +179,7 @@ def main() -> None:
         f"- Signers in more than one split: {len(audit['signers_in_more_than_one_split'])}",
         f"- Exact duplicate files across splits: {len(audit['exact_duplicates_across_splits'])} (any split: {audit['exact_duplicate_files_any_split']})",
         f"- Near-duplicate cross-split pairs (≤ {args.hamming}/512 bits): {len(near)}; closest cross-split pair: {audit['cross_split_hamming_distribution']['min']} bits, median {audit['cross_split_hamming_distribution']['median']:.0f}",
-        f"  - of which same word (need a visual check; reviewed 2026-10-22, see docs/repository_audit.md): {len(audit['near_duplicate_pairs_needing_manual_review'])}",
+        f"  - of which same word (need a visual check; reviewed 2026-10-22, see docs/PROJECT_DOCUMENTATION.md §4.3): {len(audit['near_duplicate_pairs_needing_manual_review'])}",
         f"- Training tensors checked: {audit['tensor_checks']['clips_checked']} (shape ({target_length}, {config.CUSTOM10_FEATURE_DIM}), finite, mask, zero padding, label agreement): {len(tensor_problems)} problem(s)",
         f"- Problems: {audit['problems'] or 'none'}",
         "",

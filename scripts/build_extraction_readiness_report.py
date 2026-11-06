@@ -1,4 +1,4 @@
-"""Applies docs/wlasl_quality_policy.md's video-level and temporal checks to
+"""Applies the archived WLASL quality policy's (docs/PROJECT_DOCUMENTATION.md §12.1) video-level and temporal checks to
 every downloaded WLASL video and produces a full-corpus readiness report and
 a proposed exclusion list, ahead of full extraction (Task 4 deliverable).
 

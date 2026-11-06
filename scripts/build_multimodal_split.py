@@ -28,7 +28,7 @@ data.
 
 Does not touch dataset/videos or dataset/processed, does not normalize
 features, does not build tensors, does not train anything - see
-docs/wlasl_quality_policy.md for the upstream quality gate this split
+the archived WLASL quality policy (docs/PROJECT_DOCUMENTATION.md §12.1) for the upstream quality gate this split
 inherits (0 hard-fail / too-short clips in the extracted set).
 
 Usage:

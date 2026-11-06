@@ -194,7 +194,7 @@ Tests (`src/stats.py`, all on the same 126 test clips):
 but no test shows a difference from hand-only at α = 0.05. Adding pose does
 not help. With 126 test clips from 13 signers, a 2–3 point effect is near the
 detection limit of this design. Showing it reliably would need more test signers.
-This matches the earlier WLASL300 finding (`docs/final_experiment_report.md`,
+This matches the earlier WLASL300 finding (`docs/PROJECT_DOCUMENTATION.md` §12.1,
 296 classes), where adding face *lowered* accuracy. Across both studies, there is
 no evidence that face landmarks help isolated-sign recognition with this
 architecture.
@@ -730,4 +730,4 @@ python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.
 `outputs/custom10/analysis/experiment_summary.json` lists every group's
 configuration, per-seed metrics and artifact paths, plus the sensitivity
 check and the other result files. The repository audit (status, bugs found,
-fixes) is `docs/repository_audit.md`.
+fixes) is summarised in `docs/PROJECT_DOCUMENTATION.md` §12.4.

@@ -3,17 +3,17 @@ production inference pipeline (src/inference.py - raw .mp4 in, prediction
 out, the same code path the Flask app and webcam demo use) end-to-end over
 every WLASL300 test-split video, and checks that its top-1/top-5 accuracy
 reproduces the offline-features evaluation reported in
-docs/final_experiment_report.md (Experiment A: 27.33% test acc, 55.00%
+the archived WLASL300 experiment report (docs/PROJECT_DOCUMENTATION.md §12.1; Experiment A: 27.33% test acc, 55.00%
 top-5) - a live-pipeline correctness check, not a re-run of training.
 
 This also doubles as an automated "unseen signer" evaluation: WLASL300's
-split is signer-disjoint (docs/wlasl300_migration_report.md), so every test
+split is signer-disjoint (archived WLASL300 migration report), so every test
 video here is from a signer the model never saw in training - exactly the
 generalization axis Milestone 7 Task 5 asks about. It does NOT cover
 lighting, camera-angle, or hand-position variation beyond what's naturally
 present across WLASL's source videos - those require a live human
 tester and are listed as a manual checklist in
-docs/system_integration_report.md instead of being simulated here.
+the archived WLASL300 system-integration report instead of being simulated here.
 
 Usage:
     python scripts/validate_inference_pipeline.py

@@ -10,7 +10,7 @@ Controls (shown on-screen):
 Not continuous streaming recognition - the model expects one complete clip
 per prediction (like every WLASL300 training clip), so this is a
 record-then-predict demo, not frame-by-frame live captioning. See
-docs/system_integration_report.md for why (Limitations).
+docs/PROJECT_DOCUMENTATION.md §11 and §13 for why.
 
 Usage:
     python scripts/run_webcam_demo.py

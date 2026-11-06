@@ -1,5 +1,5 @@
 """Applies the same video-level quality checks as
-scripts/build_extraction_readiness_report.py (docs/wlasl_quality_policy.md)
+scripts/build_extraction_readiness_report.py (archived WLASL quality policy, docs/PROJECT_DOCUMENTATION.md §12.1)
 to the WLASL300 subset, ahead of copying videos into this repo and running
 extraction.
 

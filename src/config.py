@@ -213,7 +213,7 @@ FACE_ONLY_OUTPUT_DIR = MODELS_OUTPUT_DIR / "face_only"
 RAW_FACE_OUTPUT_DIR = MODELS_OUTPUT_DIR / "raw_face_multimodal"
 
 # --- WLASL300: controlled-experiment re-run of Milestone 6 on the larger,
-# 299-class corpus (docs/wlasl300_migration_report.md). Per-modality engineered
+# 299-class corpus (archived WLASL300 migration report; docs/PROJECT_DOCUMENTATION.md §12.1). Per-modality engineered
 # features (dataset/processed/wlasl300/{face,hand,pose}/<video_id>.npy) and the
 # signer-safe split (wlasl300_split.csv) already exist from the migration; this
 # block adds the fused/padded training-ready tensors this milestone builds on
@@ -278,7 +278,7 @@ WLASL300_HYBRID_OUTPUT_DIR = MODELS_OUTPUT_DIR / "wlasl300_hybrid"
 # (asl_citizen_<participant>_<file stem> ids). "ASL-Lex" in the project brief
 # refers to ASL Citizen here: ASL-LEX itself is a lexical database with no
 # training video, and ASL Citizen is the video corpus annotated with ASL-LEX
-# glosses and codes - see src/vocabulary.py and docs/custom10_part1_report.md.
+# glosses and codes - see src/vocabulary.py and docs/PROJECT_DOCUMENTATION.md §4.
 # Everything below lives in its own tree so the archived WLASL100/WLASL300
 # tracks above are never read or overwritten by this one.
 import os as _os

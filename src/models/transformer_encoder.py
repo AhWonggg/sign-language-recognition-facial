@@ -1,5 +1,5 @@
 """Shared Transformer sequence-encoder block for the Phase 2/3 hybrid
-architecture (docs/architecture_selection.md): replaces the BiLSTM used in
+architecture (archived architecture-selection note; docs/PROJECT_DOCUMENTATION.md §12.1): replaces the BiLSTM used in
 the four earlier WLASL300 baselines with multi-head self-attention, per the
 Phase 1 research finding that non-manual/grammatical facial cues are carried
 by specific frames rather than smooth local transitions - self-attention can
