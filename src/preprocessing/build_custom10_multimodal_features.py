@@ -1,10 +1,9 @@
-"""Custom10 counterpart of build_wlasl300_multimodal_features.py /
-build_wlasl300_raw_face_hand_pose.py: fuses each included clip's per-modality
-arrays into one padded training tensor.
+"""Fuses each included custom10 clip's per-modality arrays into one padded
+training tensor.
 
-Column order matches WLASL300's raw_face_hand_pose layout exactly
-(raw_face[0:1434] + hand[1434:1566] + pose[1566:1598]), so every model in
-src/models/fusion_variants.py - hand-only, face-only and the face+hand fusion
+Column order: raw_face[0:1434] + hand[1434:1566] + pose[1566:1598]
+(config.CUSTOM10_*_SLICE), so every model built by
+src/models/model_factory.py - hand-only, face-only and the face+hand fusion
 models - reads this one tensor through its own slice.
 
 Missing modalities are carried through, never filled in: a frame with no
@@ -43,7 +42,7 @@ from tqdm import tqdm
 from src import config, custom10
 from src.face_features import is_valid_frame
 from src.hand_pose_features import HAND_FEATURE_COLUMNS, POSE_FEATURE_COLUMNS
-from src.preprocessing.build_multimodal_features import pad_or_truncate
+from src.sequence import pad_or_truncate
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)

@@ -65,7 +65,7 @@ CNN_WEIGHTS = "mobilenet_v3_small-047dcff4.pth"
 REQUIRED_WHEELS = ("mediapipe-0.10.35", "opencv_contrib_python_headless-5.0.0.93")
 BUNDLE_CODE = [
     "scripts/benchmark_latency.py",
-    "src/__init__.py", "src/config.py", "src/custom10.py", "src/vocabulary.py", "src/inference.py",
+    "src/__init__.py", "src/config.py", "src/custom10.py", "src/vocabulary.py", "src/inference.py", "src/sequence.py",
     "src/face_features.py", "src/hand_pose_features.py", "src/facial_affect.py", "src/facial_analysis.py",
     "src/fer_affect.py", "src/fer_labels.py",
     "src/models/__init__.py", "src/models/attention.py", "src/models/cnn_baseline.py", "src/models/face_encoder.py",

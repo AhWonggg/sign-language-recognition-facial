@@ -1,11 +1,13 @@
-"""Milestone 6 training/evaluation harness shared by scripts/train_baseline.py
-and scripts/train_multimodal.py.
+"""Training/evaluation harness for the landmark Transformers
+(scripts/train_custom10.py, run_custom10_seeds.py, run_custom10_grid.py) and
+shared helpers (seeding, metrics, prediction/confusion-matrix writers) used by
+the CNN scripts.
 
 Model-agnostic: takes a constructed nn.Module plus DataLoaders built from
-src.dataset.MultimodalSignDataset and drives the fit/evaluate loop. Feature
-selection (full 184-dim vs. the 164-dim hand+pose slice) is the caller's
-responsibility via the `feature_transform` hook, so this module has no
-knowledge of which columns belong to which modality.
+src.dataset.MultimodalSignDataset and drives the fit/evaluate loop. Each model
+selects its own input columns (config.CUSTOM10_*_SLICE); the optional
+`feature_transform` hook can still reshape a batch first, so this module has
+no knowledge of which columns belong to which modality.
 """
 
 from __future__ import annotations
@@ -20,7 +22,6 @@ from typing import Callable
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 from sklearn.metrics import (
     accuracy_score,
     confusion_matrix,
@@ -35,31 +36,9 @@ from torch.utils.data import DataLoader
 FeatureTransform = Callable[[torch.Tensor], torch.Tensor]
 
 
-class FocalLoss(nn.Module):
-    """Multi-class focal loss (Lin et al., 2017): down-weights well-classified
-    examples (1-p_t)^gamma so training focuses on hard/rare classes - useful
-    here because WLASL300's per-class sample counts are uneven (5-7 videos/
-    class on average, some classes far fewer) and plain cross-entropy lets
-    frequent-enough classes dominate the gradient."""
-
-    def __init__(self, gamma: float = 2.0, weight: torch.Tensor | None = None, label_smoothing: float = 0.0) -> None:
-        super().__init__()
-        self.gamma = gamma
-        self.weight = weight
-        self.label_smoothing = label_smoothing
-
-    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-        ce = F.cross_entropy(
-            logits, targets, weight=self.weight, label_smoothing=self.label_smoothing, reduction="none"
-        )
-        p_t = torch.exp(-ce)
-        focal = ((1 - p_t) ** self.gamma) * ce
-        return focal.mean()
-
-
 def compute_class_weights(labels: list[int] | np.ndarray, num_classes: int) -> torch.Tensor:
     """Inverse-frequency class weights (n_samples / (n_classes * count[c])),
-    for use with nn.CrossEntropyLoss(weight=...) or FocalLoss(weight=...)."""
+    for use with nn.CrossEntropyLoss(weight=...)."""
     counts = np.bincount(np.asarray(labels), minlength=num_classes).astype(np.float64)
     counts = np.maximum(counts, 1.0)  # classes with 0 train samples never get sampled; avoid div-by-zero
     weights = len(labels) / (num_classes * counts)
@@ -291,7 +270,7 @@ def fit(
     checkpoint to `checkpoint_path`. Restores the best weights into `model`
     before returning. Returns the per-epoch history plus the best epoch and
     wall-clock training_time_seconds. `criterion` defaults to plain
-    CrossEntropyLoss; pass a class-weighted CrossEntropyLoss or FocalLoss to
+    CrossEntropyLoss; pass a class-weighted CrossEntropyLoss to
     address class imbalance. `train_augment` (e.g.
     src.preprocessing.landmark_augmentation.SequenceAugmentor), if given, is
     applied to training batches only, after `feature_transform` and strictly

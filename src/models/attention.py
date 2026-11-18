@@ -1,6 +1,6 @@
-"""Masked additive attention pooling shared by both Milestone 6 models, so
-the baseline and multimodal comparison isolates the effect of the face
-branch rather than differences in how time is pooled."""
+"""Masked additive attention pooling shared by every landmark Transformer,
+so the hand-only vs face-inclusive comparison isolates the effect of the
+input rather than differences in how time is pooled."""
 
 from __future__ import annotations
 

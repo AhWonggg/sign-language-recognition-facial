@@ -74,7 +74,7 @@ recordings were used only to self-test the website and are not distributed.
 ```bash
 python -m venv .venv
 .venv\Scripts\activate                  # Windows; source .venv/bin/activate elsewhere
-pip install -r requirements-lock.txt    # exact versions (requirements.txt is unpinned)
+pip install -r requirements.txt         # exact versions, incl. pytest, ruff, Jupyter
 ```
 
 MediaPipe models are in `models/`. The deployed sign checkpoint
@@ -104,7 +104,7 @@ python scripts/benchmark_latency.py         # latency per pipeline (idle machine
 Tests (data-dependent tests skip without the local dataset):
 
 ```bash
-python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py tests/test_stats.py tests/test_cnn_baseline.py tests/test_cnn_finetune.py tests/test_fer2013.py tests/test_app.py tests/test_data_integrity.py tests/test_reported_metrics.py
+python -m pytest tests
 ```
 
 ## Repository layout
@@ -116,11 +116,11 @@ python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.
 | `scripts/` | Dataset build and audit, extraction, training, analysis, benchmarking |
 | `notebooks/` | GPU notebooks (fine-tuned CNN, FER-2013, latency) |
 | `outputs/` | Metrics, per-clip predictions, analysis tables, latency and parity results |
-| `tests/` | Automated tests (140) |
-| `docs/` | `PROJECT_DOCUMENTATION.md` and four evidence appendices |
+| `tests/` | Automated tests (139) |
+| `docs/` | `PROJECT_DOCUMENTATION.md`, four evidence appendices, and `figures/` (report figures + scripts that regenerate them from saved outputs) |
 
-Scripts and outputs named `wlasl300_*` belong to the archived earlier WLASL300 study (296 classes, 27.3% top-1),
-a different task from the ten-sign results above (history: documentation §12.1).
+Code and results of the earlier How2Sign and WLASL300 work (296 classes, 27.3% top-1 - a different task from the
+ten-sign results above) were moved out of the repository on 18 Nov 2026 and remain in git history (documentation §12.1).
 
 ## Known limitations
 

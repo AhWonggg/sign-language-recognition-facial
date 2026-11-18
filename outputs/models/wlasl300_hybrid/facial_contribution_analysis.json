@@ -1,9 +1,0 @@
-{
-  "total": 300,
-  "both_right": 22,
-  "only_hand_only_right": 25,
-  "only_face_hand_right": 26,
-  "both_wrong": 227,
-  "hand_only_accuracy": 0.15666666666666668,
-  "face_hand_accuracy": 0.16
-}

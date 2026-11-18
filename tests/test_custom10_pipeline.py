@@ -71,7 +71,6 @@ def test_real_sample_table_passes_every_integrity_check() -> None:
     included = samples[samples["included"]]
     assert sorted(included["gloss"].unique()) == sorted(vocabulary.TARGET_WORDS)
     assert set(included["source"]) == {vocabulary.SOURCE_WLASL, vocabulary.SOURCE_ASL_CITIZEN}
-    assert vocabulary.SOURCE_SELF_RECORDED not in set(samples["source"])
 
 
 @needs_samples
@@ -197,7 +196,7 @@ def _predictor():
 
     if not CUSTOM10_CHECKPOINT.exists():
         pytest.skip(f"no trained custom10 checkpoint at {CUSTOM10_CHECKPOINT}")
-    return SignPredictor(profile="custom10")
+    return SignPredictor()
 
 
 def test_predictor_returns_a_target_word_and_reports_both_detection_rates() -> None:
@@ -227,10 +226,9 @@ def test_predictor_warns_instead_of_crashing_when_nothing_is_detected() -> None:
     assert empty.num_frames == 0 and empty.warning
 
 
-def test_wlasl300_profile_fails_with_a_clear_message_when_its_metadata_is_gone() -> None:
-    from src.inference import PredictorLoadError, SignPredictor
-
-    if config.WLASL300_SEQUENCE_STATS_PATH.exists():
-        pytest.skip("WLASL300 metadata is present")
-    with pytest.raises(PredictorLoadError, match="WLASL300 metadata not found"):
-        SignPredictor(profile="wlasl300")
+def test_feature_layout_is_raw_face_then_hand_then_pose() -> None:
+    # Every trained checkpoint and the live predictor depend on these columns.
+    assert config.CUSTOM10_RAW_FACE_SLICE == slice(0, 1434)
+    assert config.CUSTOM10_HAND_SLICE == slice(1434, 1566)
+    assert config.CUSTOM10_HAND_POSE_SLICE == slice(1434, 1598)
+    assert config.CUSTOM10_FEATURE_DIM == 1598

@@ -9,15 +9,10 @@ If the two disagree, the label map or feature layout has drifted.
 
 Also records per-clip latency and hand/face detection rates.
 
-Self-recorded clips are evaluated only with --self-recorded, and only if
-config.SELF_RECORDED_ENABLED is on and the clips exist; otherwise the script
-says so and exits without inventing a result.
-
 Usage:
     python scripts/evaluate_custom10.py                      # default run, test split
     python scripts/evaluate_custom10.py --run-name face_hand_joint_transformer
     python scripts/evaluate_custom10.py --limit 10
-    python scripts/evaluate_custom10.py --self-recorded
 """
 
 from __future__ import annotations
@@ -44,31 +39,22 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--split", default="test", choices=["train", "val", "test"])
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--no-face-report", action="store_true", help="Skip face detection when the model does not use it")
-    parser.add_argument("--self-recorded", action="store_true", help="Evaluate the self-recorded clips instead")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
 
-    if args.self_recorded:
-        status = custom10.self_recorded_status()
-        if not status["available"]:
-            raise SystemExit(f"Self-recorded evaluation not run: {status['message']}.")
-        rows = pd.DataFrame(custom10.load_self_recorded_rows())
-        tag = "self_recorded"
-    else:
-        samples = custom10.load_included()
-        rows = samples[samples["split"] == args.split].reset_index(drop=True)
-        rows["video_path"] = [str(custom10.video_path_for(v)) for v in rows["video_id"]]
-        tag = args.split
+    samples = custom10.load_included()
+    rows = samples[samples["split"] == args.split].reset_index(drop=True)
+    rows["video_path"] = [str(custom10.video_path_for(v)) for v in rows["video_id"]]
+    tag = args.split
     if args.limit:
         rows = rows.head(args.limit)
 
     run_dir = config.CUSTOM10_MODELS_OUTPUT_DIR / args.run_name
     predictor = SignPredictor(
         checkpoint_path=run_dir / "checkpoint.pt",
-        profile="custom10",
         report_face_detection=False if args.no_face_report else None,
     )
     print(f"Model: {predictor.model_name} | modalities: {sorted(predictor.modalities)} | clips: {len(rows)}")

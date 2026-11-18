@@ -254,7 +254,6 @@ def build_report(samples: pd.DataFrame, failures: list[str]) -> dict:
             "records"
         ),
         "byte_identical_duplicates": int(samples["sha1"][samples["sha1"] != ""].duplicated().sum()),
-        "self_recorded": custom10.self_recorded_status(),
         "integrity_failures": failures,
     }
 
@@ -278,7 +277,6 @@ def print_summary(report: dict) -> None:
         print(f"  {word:<7} total={info['total']:<3} {info['by_split']}  {info['by_source']}  {info['source_annotations']}")
     for clip in report["excluded_clips"]:
         print(f"  EXCLUDED {clip['video_id']}: {clip['exclusion_reason']}")
-    print(f"Self-recorded dataset: {report['self_recorded']['message']}")
     if report["integrity_failures"]:
         print("INTEGRITY FAILURES:")
         for failure in report["integrity_failures"]:

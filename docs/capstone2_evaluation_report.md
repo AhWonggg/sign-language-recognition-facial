@@ -437,7 +437,7 @@ these clips the 10 models differ reliably (CI excludes zero), but across trainin
 Script: `scripts/benchmark_latency.py` → `outputs/custom10/latency/`. All pipelines were re-measured on 1 Nov in one
 session on an otherwise idle laptop (on mains power; background apps closed; whole-system load logged). Each pipeline ran in its own
 process. CPU: AMD Ryzen 7 5800H (8 cores / 16 logical, 8 torch threads). 30 test clips after 2 warm-up clips (mean
-72 frames). Times are milliseconds per clip, mean (p95).
+63 frames). Times are milliseconds per clip, mean (p95).
 
 | Pipeline | Detectors | Params (trainable) | Weights MB | Decode | Features | Model | **End-to-end** | Clips/s | Peak RSS MB |
 |---|---|---|---|---|---|---|---|---|---|

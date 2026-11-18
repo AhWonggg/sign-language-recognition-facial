@@ -226,10 +226,6 @@ dataset/videos/
 dataset/processed/
 dataset/metadata/
 
-# Archived How2Sign dataset/code, kept on disk for history but not tracked
-_archive_how2sign/data/
-_archive_how2sign/**/__pycache__/
-
 # Video files
 *.mp4
 *.avi

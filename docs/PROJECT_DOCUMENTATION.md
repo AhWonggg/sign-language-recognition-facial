@@ -16,7 +16,10 @@ next to the number. Four dated evidence documents stay in `docs/` as appendices 
 
 Earlier documents (How2Sign, WLASL100/WLASL300, the July report draft, working notes and progress reviews) were
 archived outside the repository on 6 Nov 2026 (`D:\School\SLR Interpret\Extra\Repo_Docs_Archive_2026-11-06\`)
-and remain in git history. What they record is summarised in §12.1 as research history only.
+and remain in git history. The code and results of that earlier work (35 scripts, 11 `src` modules, the
+`outputs/models/wlasl300_*` and How2Sign-era runs, the July 20-clip demo set) followed on 18 Nov 2026
+(`D:\School\SLR Interpret\Extra\Repo_Code_Archive_2026-11-18\`, with `MOVED_ITEMS.txt`) and are also in git history.
+What they record is summarised in §12.1 as research history only.
 
 Status labels: ✅ completed and measured · 🟡 partially done · ⏳ planned / not done · ❌ not implemented.
 
@@ -150,7 +153,7 @@ landmarks inside the sign classifier are a separate research question (RQ1).
 | `src/custom10.py`, `src/config.py` | Sample table, paths, feature-layout slices, feature flags |
 | `src/face_features.py`, `src/hand_pose_features.py` | MediaPipe wrappers, hand/pose feature engineering |
 | `src/preprocessing/build_custom10_multimodal_features.py` | Fuses face/hand/pose into (134, 1598) tensors + masks |
-| `src/dataset.py`, `src/train.py`, `src/tuning.py` | PyTorch dataset, training loop, early stopping, tuning grid |
+| `src/dataset.py`, `src/train.py`, `src/tuning.py`, `src/sequence.py` | PyTorch dataset, training loop, early stopping, tuning grid; the one pad/truncate rule shared by training tensors and live inference |
 | `src/models/model_factory.py`, `fusion_variants.py`, `transformer_encoder.py` | Transformer variants per input mode |
 | `src/models/cnn_baseline.py` | MobileNetV3-Small frame encoder (frozen / fine-tuned) + Transformer head |
 | `src/fer_affect.py`, `src/fer2013_data.py`, `src/fer_labels.py` | FER-2013 models, de-duplication, label set |
@@ -623,7 +626,7 @@ hand (0.863) is *below* hand-only (0.881). The CPU-trained Transformer reruns re
 
 ### 10.8 Computational cost
 
-**Per pipeline, laptop CPU, 1 Nov 2026, 30 test clips (mean 72 frames), ms per clip, mean (p95)**
+**Per pipeline, laptop CPU, 1 Nov 2026, 30 test clips (mean 63 frames), ms per clip, mean (p95)**
 (`outputs/custom10/latency/summary.md`):
 
 | Pipeline | Detectors | Params (trainable) | Weights MB | Decode | Features | Model | **End-to-end** | Clips/s | Peak RSS MB |
@@ -738,10 +741,10 @@ All 126 website test clips were processed without error (100%), and the automate
 | Errors | missing file 400, wrong type 415, empty 400, too large 413, undecodable or over-long 422, inference failure 500, model missing 503 | `tests/test_app.py` |
 | Concurrency | Predictions serialised by a lock (Flask's dev server is threaded; the predictor is not thread-safe); the test fails without the lock | `test_concurrent_requests_are_serialized` |
 | Privacy | Each upload in a fresh OS temp directory, deleted on success and every failure path; history in memory only; no video or result sent anywhere by the app; host 127.0.0.1. 🟡 MediaPipe itself logged failed attempts to send usage telemetry ("clearcut uploader") — content and opt-out **not yet checked** | `tests/test_app.py` |
-| Security | No user-supplied paths; Jinja autoescaping; `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`; `debug=False`. **Not implemented:** authentication, CSRF protection, request-rate limiting, content-based (magic-byte) file-type checking (`filetype` is installed but unused) | `app.py` |
+| Security | No user-supplied paths; Jinja autoescaping; `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`; `debug=False`. **Not implemented:** authentication, CSRF protection, request-rate limiting, content-based (magic-byte) file-type checking | `app.py` |
 | Accessibility | Labelled controls, ARIA live status, `role=alert` errors, focus outlines, keyboard operation, dark mode, reduced motion. 🟡 not checked with a screen reader or by users | `templates/index.html` |
 | Dashboard | Static single-page app at `/dashboard/`: "Learn With Me!" (sign videos; `dashboard/assets/videos/` is git-ignored), "Test Yourself" (webcam/upload via `/api/predict`), "Findings" (model comparison, how the model works, CPU vs GPU), data in `dashboard/js/data/` | `dashboard/` |
-| Feature flags | `SLR_FACIAL_AFFECT=0` website sign-only; `SLR_REPORT_FACE=0` skip face detection for reporting (~0.55 s saved); `SLR_INFERENCE_PROFILE=wlasl300` archived model; `SLR_MEDIAPIPE_DELEGATE` | `src/config.py` |
+| Feature flags | `SLR_FACIAL_AFFECT=0` website sign-only; `SLR_REPORT_FACE=0` skip face detection for reporting (~0.55 s saved); `SLR_MEDIAPIPE_DELEGATE` | `src/config.py` |
 | Not implemented | Continuous real-time interpretation (by design: record-then-predict); question marker; contextual sign × emotion meanings | — |
 | Open | 🟡 browser-camera functional tests on the final website; face-free screenshots of the result cards (crop out the webcam preview; no ASL Citizen frames, by licence) | — |
 
@@ -761,8 +764,8 @@ All 126 website test clips were processed without error (100%), and the automate
 | Facial expression (9–29 Oct) | Supervisor asked to reconsider facial expression; feasibility study; then FER-2013 pilot | Affect is feasible as a separate classifier; question marking stays unimplemented (no labelled signer data) |
 | Multimodal website (5 Nov) | Hand-only sign + separate expression, plain pairing, threshold 0.55; no participant testing; own recordings for self-test only | Decisions by the author, 5 Nov 2026 |
 
-The WLASL300 artefacts remain in `outputs/models/wlasl300_*`; the WLASL300 videos and metadata are no longer present,
-so the archived model loads only after that metadata is restored (`SLR_INFERENCE_PROFILE=wlasl300`). Its 27.3% is a
+The WLASL300 and How2Sign code and results were moved out of the repository on 18 Nov 2026 (see the note at the top of
+this document); the WLASL300 videos and metadata were already gone, so that code could no longer run. Its 27.3% is a
 different task and must not be compared directly with the ten-sign results.
 
 ### 12.2 July methodology (report draft) vs what was implemented
@@ -867,18 +870,17 @@ The Capstone 1 report (`Capstone Project_Doc.docx`, Chapters 1–3) still descri
 | `app.py`, `templates/index.html` | Flask website and page |
 | `dashboard/` | Static dashboard served at `/dashboard/` |
 | `src/` | Library code (§3); `src/models/`, `src/preprocessing/` |
-| `scripts/` | Dataset build/audit, extraction, training, seeds, CNN, FER, analysis, latency, parity. Scripts with `wlasl300`, `multimodal`, `train_baseline`, `train_face_only`, `train_raw_face`, `demo_dataset` in the name belong to the archived WLASL300/How2Sign work and still reproduce its outputs |
+| `scripts/` | Dataset build/audit, extraction, training, seeds, CNN, FER, analysis, latency, parity (27 scripts, all for the current work) |
 | `notebooks/` | GPU notebooks: `custom10_gpu.ipynb` (CNN grid, GPU Transformer runs), `fer2013_gpu.ipynb`, `latency_gpu.ipynb` |
 | `models/` | MediaPipe `hand/face/pose_landmarker.task` |
 | `outputs/models/custom10/` | Ten-sign runs: `hand_only_transformer/` (deployed, checkpoint tracked), `seeds/`, `cnn/`, `grid/`, `device_runs/`, `sensitivity/`; metrics, configs, histories, per-clip predictions (multi-seed checkpoints git-ignored) |
 | `outputs/custom10/` | Dataset audit, detection report, `analysis/`, `robustness/`, `latency/`, `latency_device/`, `web_parity/`, `cnn_finetune/` |
 | `outputs/fer2013/` | FER-2013 manifest, audit, selection, parity, test summary, isolation check, runs (checkpoints git-ignored) |
-| `outputs/models/wlasl300_*`, `face_only`, `multimodal_face_hand_pose`, `raw_face_multimodal`, `baseline_hand_pose` | Archived WLASL300/How2Sign-era results |
-| `data/metadata/demo_dataset_*.csv`, `results/demo_dataset_predictions.csv` | Archived 20-clip demo set (WLASL300 era) |
 | `dataset/manifest.csv`, `dataset/coverage.csv` | Clip manifest and coverage (videos and `dataset/metadata/` are git-ignored) |
-| `tests/` | 10 test modules (140 tests) + `smoke_test.py` (manual webcam check, no test functions) |
+| `tests/` | 10 test modules (139 tests) + `smoke_test.py` (manual webcam check, no test functions) |
 | `docs/` | This document and the four appendices |
-| `requirements.txt`, `requirements-lock.txt` | Dependencies (exact versions in the lock file) |
+| `docs/figures/` | Report figures (PNG, 300 dpi) and the scripts that regenerate them from saved outputs: `make_figures.py` (results; also writes `figure_data.json`) and `make_diagrams.py` (Figures 3.1, 3.2) |
+| `requirements.txt` | Exact versions of every package (incl. pytest, ruff, Jupyter) |
 
 ---
 
@@ -889,10 +891,10 @@ The Capstone 1 report (`Capstone Project_Doc.docx`, Chapters 1–3) still descri
 ```bash
 python -m venv .venv
 .venv\Scripts\activate              # Windows; source .venv/bin/activate elsewhere
-pip install -r requirements-lock.txt  # exact versions; requirements.txt is unpinned
+pip install -r requirements.txt      # exact versions, incl. pytest, ruff, Jupyter
 ```
 
-Python 3.11.9, torch 2.13.0 (CPU build), torchvision 0.28.0, mediapipe 0.10.35, opencv-python 5.0.0.93, Flask
+Python 3.11.9, torch 2.13.0 (CPU build), torchvision 0.28.0, mediapipe 0.10.35, opencv-contrib-python 5.0.0.93 (via mediapipe), Flask
 3.1.3, NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0, SciPy 1.17.1. torchvision downloads the ImageNet weights into
 the torch hub cache on first use. Install a CPU wheel of torch if pip selects a CUDA build.
 
@@ -946,11 +948,14 @@ python app.py                                              # http://127.0.0.1:50
 python scripts/check_web_parity.py                         # with the website running
 python scripts/evaluate_custom10.py                        # production predictor on raw test videos
 
+# Report figures from saved outputs (no training)
+python docs/figures/make_figures.py && python docs/figures/make_diagrams.py
+
 # Tests (data-dependent tests skip on a checkout without the data)
-python -m pytest tests/test_custom10_vocabulary.py tests/test_custom10_pipeline.py tests/test_frame_preprocessing.py tests/test_stats.py tests/test_cnn_baseline.py tests/test_cnn_finetune.py tests/test_fer2013.py tests/test_app.py tests/test_data_integrity.py tests/test_reported_metrics.py
+python -m pytest tests
 ```
 
-Do not run a bare `pytest tests/` from older checkouts: archived suites in them may write to data folders.
+Run the tests as `python -m pytest tests`. In checkouts older than 18 Nov 2026, archived test suites may write to data folders.
 
 ### 16.4 Provenance note
 

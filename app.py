@@ -1,8 +1,8 @@
 """Flask record/upload -> process -> predict website: the multimodal
 sign-interpretation prototype. Two independent models:
 
-* sign: the hand-only sign model selected by config.INFERENCE_PROFILE
-  (custom 10-sign hand_only_transformer, src/inference.py);
+* sign: the custom 10-sign hand-only model
+  (config.CUSTOM10_DEFAULT_RUN_NAME = hand_only_transformer, src/inference.py);
 * facial expression: the FER-2013 affect model (src/facial_affect.py), on
   unless SLR_FACIAL_AFFECT=0 (config.WEBSITE_FACIAL_AFFECT_ENABLED). It has
   not been validated on signing and is marked so.
@@ -253,7 +253,6 @@ def api_health():
         {
             "model_loaded": _predictor is not None,
             "model_name": _predictor.model_name if _predictor else None,
-            "profile": config.INFERENCE_PROFILE,
             "error": _predictor_error,
             "facial_analysis": facial_analysis.facial_outputs(),
             "configuration": _configuration(),

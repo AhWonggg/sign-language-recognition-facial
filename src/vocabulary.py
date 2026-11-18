@@ -27,7 +27,6 @@ from dataclasses import dataclass
 
 SOURCE_WLASL = "WLASL"
 SOURCE_ASL_CITIZEN = "ASL_Citizen"
-SOURCE_SELF_RECORDED = "self_recorded"
 
 # Class order is fixed: class_id == index in this tuple, everywhere.
 TARGET_WORDS: tuple[str, ...] = ("sorry", "what", "really", "ok", "fine", "wow", "no", "stop", "come", "go")

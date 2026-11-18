@@ -1,4 +1,4 @@
-"""Milestone 7: live webcam demonstration for the production sign
+"""Live webcam demonstration for the production sign
 recognition pipeline (src/inference.py, Hand-only Transformer).
 
 Controls (shown on-screen):
@@ -8,7 +8,7 @@ Controls (shown on-screen):
   q - quit
 
 Not continuous streaming recognition - the model expects one complete clip
-per prediction (like every WLASL300 training clip), so this is a
+per prediction (like every training clip), so this is a
 record-then-predict demo, not frame-by-frame live captioning. See
 docs/PROJECT_DOCUMENTATION.md §11 and §13 for why.
 

@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import build_custom10_dataset as builder
 
-from src import config, custom10, vocabulary
+from src import vocabulary
 
 EXPECTED_WORDS = ["sorry", "what", "really", "ok", "fine", "wow", "no", "stop", "come", "go"]
 
@@ -120,15 +120,3 @@ def test_byte_identical_clips_are_excluded_not_kept_twice() -> None:
     assert not duplicate["included"]
     assert duplicate["split"] == "excluded"
     assert "duplicate of train_sorry" in duplicate["exclusion_reason"]
-
-
-def test_self_recorded_dataset_is_off_and_reported_as_unavailable() -> None:
-    assert config.SELF_RECORDED_ENABLED is False
-    status = custom10.self_recorded_status()
-    assert status["available"] is False
-    assert status["clips"] == 0
-    assert custom10.load_self_recorded_rows() == []
-    # Its split name can never be selected by the training Dataset.
-    from src.dataset import VALID_SPLITS
-
-    assert custom10.SELF_RECORDED_SPLIT not in VALID_SPLITS

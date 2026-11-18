@@ -1,11 +1,11 @@
-"""PyTorch Dataset for the Milestone 5 training-ready multimodal
-(face+hand+pose) tensors built by
-src/preprocessing/build_multimodal_features.py.
+"""PyTorch Dataset for the padded custom10 training tensors built by
+src/preprocessing/build_custom10_multimodal_features.py.
 
-Reads dataset/metadata/multimodal_split.csv to decide which video_ids
-belong to a given split, then loads the corresponding padded feature/mask
-arrays and label from dataset/processed/multimodal/{features,masks,labels}.
-Rows with split == "excluded" are never selectable through this class.
+Reads dataset/metadata/custom10_split.csv to decide which video_ids belong to
+a given split, then loads the corresponding padded (target_length, 1598)
+feature/mask arrays and label from dataset/processed/custom10/
+{raw_face_hand_pose,masks,labels}. Rows with any other split value are never
+selectable through this class.
 """
 
 from __future__ import annotations
@@ -24,22 +24,22 @@ VALID_SPLITS = ("train", "val", "test")
 
 
 class MultimodalSignDataset(Dataset):
-    """One sample = one video's padded (target_length, 184) multimodal
-    feature tensor, its (target_length,) padding mask, and its gloss
-    class_id label."""
+    """One sample = one video's padded (target_length, 1598) feature tensor,
+    its (target_length,) padding mask, and its gloss class_id label."""
 
     def __init__(
         self,
         split: str,
-        split_csv: Path = config.MULTIMODAL_SPLIT_PATH,
-        features_dir: Path = config.MULTIMODAL_FEATURES_DIR,
-        masks_dir: Path = config.MULTIMODAL_MASKS_DIR,
-        labels_dir: Path = config.MULTIMODAL_LABELS_DIR,
+        split_csv: Path = config.CUSTOM10_SPLIT_PATH,
+        features_dir: Path = config.CUSTOM10_RAW_FACE_HAND_POSE_DIR,
+        masks_dir: Path = config.CUSTOM10_MASKS_DIR,
+        labels_dir: Path = config.CUSTOM10_LABELS_DIR,
     ) -> None:
         if split not in VALID_SPLITS:
             raise ValueError(f"split must be one of {VALID_SPLITS}, got {split!r}")
 
         self.split = split
+        self.split_csv = Path(split_csv)
         self.features_dir = Path(features_dir)
         self.masks_dir = Path(masks_dir)
         self.labels_dir = Path(labels_dir)
@@ -58,8 +58,8 @@ class MultimodalSignDataset(Dataset):
         if not path.exists():
             raise FileNotFoundError(
                 f"{self.split} split references video_id={video_id!r} in "
-                f"{config.MULTIMODAL_SPLIT_PATH}, but {path} is missing. "
-                "Run `python -m src.preprocessing.build_multimodal_features` first."
+                f"{self.split_csv}, but {path} is missing. "
+                "Run `python -m src.preprocessing.build_custom10_multimodal_features` first."
             )
         return path
 

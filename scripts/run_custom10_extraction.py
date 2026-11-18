@@ -1,9 +1,7 @@
 """MediaPipe landmark extraction and detection report for the custom 10-word
-dataset (WLASL + ASL Citizen) - the counterpart of
-scripts/run_wlasl300_extraction.py, writing to its own
-dataset/processed/custom10/ tree.
+dataset (WLASL + ASL Citizen), writing to dataset/processed/custom10/.
 
-Runs the same four unchanged stages as the earlier runners (facial landmarks
+Runs four stages from src/preprocessing/ (facial landmarks
 -> facial features, hand+pose landmarks -> hand+pose features) over every
 clip in dataset/metadata/custom10_samples.csv, including the clips that are
 excluded from training, so that every sample is accounted for. Each stage is

@@ -2,14 +2,12 @@
 
 Wraps MediaPipe's FaceLandmarker task and converts raw 3D landmarks into a
 small set of interpretable facial-expression features (eyebrows, eyes,
-mouth, head pose) intended as LSTM input for sign-language non-manual
-markers.
-
-Migrated unchanged from the How2Sign Milestone 3 project - landmark
-selection, feature formulas, and velocity calculations are identical.
+mouth, head pose). In the custom10 pipeline these engineered features are
+used only by the face-only diagnosis (scripts/diagnose_face_only.py); the
+sign models read the raw face mesh instead.
 
 FeatureExtractor works from two entry points:
-  - extract(result): live/video-mode MediaPipe results (see capture.py).
+  - extract(result): live/video-mode MediaPipe results.
   - extract_from_array(landmarks, transformation_matrix=None): raw landmark
     arrays already saved to disk (see src/preprocessing/extract_facial_features.py),
     where no transformation matrix is available and head pose is estimated
@@ -47,8 +45,8 @@ FEATURE_COLUMNS = [
     "head_velocity",
 ]
 
-# Appended by src/preprocessing/clean_facial_features.py: 1.0 when the frame
-# had a real MediaPipe detection, 0.0 for a Phase 2 zero-filled placeholder -
+# Appended by src/preprocessing/extract_facial_features.py: 1.0 when the frame
+# had a real MediaPipe detection, 0.0 for a zero-filled placeholder -
 # lets a downstream model distinguish "no facial data" from "genuinely
 # neutral expression" (both would otherwise look like a near-all-zero row).
 FACE_DETECTED_COLUMN = "face_detected"

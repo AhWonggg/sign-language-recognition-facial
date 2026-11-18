@@ -4,14 +4,10 @@ Video (file or a list of captured frames) -> MediaPipe landmark extraction ->
 the same feature layout the model was trained on -> pad/truncate ->
 Transformer forward pass -> ranked sign predictions.
 
-Which model is loaded is decided by a profile (config.INFERENCE_PROFILE):
-
-* "custom10" (current): a model trained by scripts/train_custom10.py on the
-  ten target signs. Its run directory's model_config.json says which
-  modalities it uses (hand only, or hand + face, ...), so only the MediaPipe
-  detectors that model needs feed the prediction.
-* "wlasl300" (archived): the Milestone 6 Experiment A hand-only Transformer.
-  It needs the WLASL300 metadata, which is no longer in dataset/metadata.
+The model is one trained by scripts/train_custom10.py on the ten target
+signs (default: config.CUSTOM10_DEFAULT_RUN_NAME). Its run directory's
+model_config.json says which modalities it uses (hand only, or hand + face,
+...), so only the MediaPipe detectors that model needs feed the prediction.
 
 Feature engineering is not reimplemented here: hands and pose go through
 src.hand_pose_features.BodyFeatureExtractor and the face mesh is used raw,
@@ -52,16 +48,11 @@ from src.hand_pose_features import (
     split_hands_by_side,
 )
 from src.models import model_factory
+from src.sequence import pad_or_truncate
 
-WLASL300_CHECKPOINT = config.WLASL300_HYBRID_OUTPUT_DIR / "exp_a_hand_only_transformer" / "checkpoint.pt"
 CUSTOM10_CHECKPOINT = config.CUSTOM10_MODELS_OUTPUT_DIR / config.CUSTOM10_DEFAULT_RUN_NAME / "checkpoint.pt"
-# Kept for callers that imported the old name.
-DEFAULT_CHECKPOINT = CUSTOM10_CHECKPOINT if config.INFERENCE_PROFILE == "custom10" else WLASL300_CHECKPOINT
 
-PROFILES = ("custom10", "wlasl300")
-RAW_FACE_DIM = 478 * 3
 _ZERO_POSE = np.zeros((config.NUM_POSE_LANDMARKS, 4), dtype=np.float32)
-_ZERO_FACE = np.zeros(RAW_FACE_DIM, dtype=np.float32)
 LOW_DETECTION_RATE_THRESHOLD = 0.2
 
 
@@ -128,19 +119,11 @@ class SignPredictor:
         checkpoint_path: Path | None = None,
         id_to_label_path: Path | None = None,
         device: str | None = None,
-        profile: str | None = None,
         report_face_detection: bool | None = None,
         facial_affect: bool | None = None,
     ) -> None:
-        self.profile = profile or config.INFERENCE_PROFILE
-        if self.profile not in PROFILES:
-            raise PredictorLoadError(f"Unknown inference profile {self.profile!r}; expected one of {PROFILES}")
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-
-        if self.profile == "custom10":
-            self._load_custom10(checkpoint_path, id_to_label_path)
-        else:
-            self._load_wlasl300(checkpoint_path, id_to_label_path)
+        self._load_custom10(checkpoint_path, id_to_label_path)
 
         self.modalities = model_factory.MODE_MODALITIES[self.mode]
         if report_face_detection is None:
@@ -191,31 +174,6 @@ class SignPredictor:
         self.display_names = vocabulary.DISPLAY_NAMES
         self.model_name = f"Custom 10-sign model - {self.mode.replace('_', ' + ')} ({checkpoint_path.parent.name})"
         self._build_and_load(checkpoint_path, model_config.get("hparams", {}))
-
-    def _load_wlasl300(self, checkpoint_path: Path | None, id_to_label_path: Path | None) -> None:
-        checkpoint_path = Path(checkpoint_path or WLASL300_CHECKPOINT)
-        self.checkpoint_path = checkpoint_path
-        id_to_label_path = Path(id_to_label_path or config.WLASL300_ID_TO_LABEL_PATH)
-        if not checkpoint_path.exists():
-            raise PredictorLoadError(
-                f"Checkpoint not found: {checkpoint_path}. Run "
-                "`python scripts/train_wlasl300_single_modality.py --mode hand "
-                "--run-name exp_a_hand_only_transformer --class-weighted --dropout 0.4 "
-                "--weight-decay 1e-3 --label-smoothing 0.1 --augment` first."
-            )
-        for required in (id_to_label_path, config.WLASL300_SEQUENCE_STATS_PATH):
-            if not required.exists():
-                raise PredictorLoadError(
-                    f"WLASL300 metadata not found: {required}. The WLASL300 dataset was replaced by the custom "
-                    "10-word dataset; restore its metadata from the backup archive to use this profile."
-                )
-        self.mode = "hand"
-        self.id_to_label = json.loads(id_to_label_path.read_text(encoding="utf-8"))
-        self.num_classes = len(self.id_to_label)
-        self.display_names = {}
-        self.target_length = json.loads(config.WLASL300_SEQUENCE_STATS_PATH.read_text(encoding="utf-8"))["target_length"]
-        self.model_name = "WLASL300 Hand-only Transformer (Milestone 6 Experiment A)"
-        self._build_and_load(checkpoint_path, {"d_model": 96, "nhead": 4, "num_layers": 2, "dropout": 0.4})
 
     def _build_and_load(self, checkpoint_path: Path, hparams: dict) -> None:
         self.model = model_factory.build_model(
@@ -269,7 +227,7 @@ class SignPredictor:
         face_flags = np.zeros(n, dtype=bool) if self.run_face else None
         extractor = BodyFeatureExtractor(fps=config.FPS_DEFAULT)
 
-        # Hands are always detected: every profile either uses them or
+        # Hands are always detected: every model either uses them or
         # reports their detection rate.
         hand_model = HandLandmarkerModel(running_mode="VIDEO")
         pose_model = PoseLandmarkerModel(running_mode="VIDEO") if use_pose else None
@@ -311,16 +269,9 @@ class SignPredictor:
         return features, hand_flags, face_flags
 
     def _pad_or_truncate(self, features: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Mirrors src/preprocessing/build_multimodal_features.py::pad_or_truncate
-        exactly, so live inference sees sequences shaped the same way training did."""
-        target = self.target_length
-        frames = features.shape[0]
-        if frames >= target:
-            return features[:target], np.ones(target, dtype=bool)
-        padded = np.zeros((target, features.shape[1]), dtype=np.float32)
-        padded[:frames] = features
-        mask = np.zeros(target, dtype=bool)
-        mask[:frames] = True
+        """The same src.sequence.pad_or_truncate the training tensors were
+        built with, so live inference sees sequences shaped the same way."""
+        padded, mask, _truncated = pad_or_truncate(features, self.target_length)
         return padded, mask
 
     @torch.no_grad()

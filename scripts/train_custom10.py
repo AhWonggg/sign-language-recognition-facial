@@ -1,6 +1,6 @@
 """Trains and evaluates one model on the custom 10-word dataset
-(WLASL + ASL Citizen), reusing the Milestone 6 harness (src/train.py) and
-models (src/models/fusion_variants.py) unchanged.
+(WLASL + ASL Citizen) with the training harness (src/train.py) and the
+models built by src/models/model_factory.py.
 
 --mode picks which part of the fused tensor the model sees (see
 src/models/model_factory.py): `hand` is the gesture-only baseline,

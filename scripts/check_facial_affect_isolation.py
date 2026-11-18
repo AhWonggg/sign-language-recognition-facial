@@ -43,8 +43,8 @@ def main() -> None:
     run_dir = config.CUSTOM10_MODELS_OUTPUT_DIR / config.CUSTOM10_DEFAULT_RUN_NAME
     saved = pd.read_csv(run_dir / "pipeline_eval_test.csv", keep_default_na=False).set_index("video_id")
 
-    off = SignPredictor(checkpoint_path=run_dir / "checkpoint.pt", profile="custom10", facial_affect=False)
-    on = SignPredictor(checkpoint_path=run_dir / "checkpoint.pt", profile="custom10", facial_affect=True)
+    off = SignPredictor(checkpoint_path=run_dir / "checkpoint.pt", facial_affect=False)
+    on = SignPredictor(checkpoint_path=run_dir / "checkpoint.pt", facial_affect=True)
     if on.affect_predictor is None:
         raise SystemExit(on.affect_error)
 

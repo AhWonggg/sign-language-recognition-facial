@@ -1,10 +1,11 @@
-"""Training-time sequence/landmark augmentation for WLASL300's small-sample
-regime (~3.5 train videos/class). Recipe follows the skeleton-action-
+"""Training-time sequence/landmark augmentation for small-sample training
+(written for WLASL300, ~3.5 train videos/class; used by --augment in
+scripts/train_custom10.py). Recipe follows the skeleton-action-
 recognition augmentation literature reviewed in
 the archived literature note (docs/PROJECT_DOCUMENTATION.md §17.2; Phase 1, "Data augmentation for
 small skeleton/landmark datasets"): random rotation, scaling, jitter/noise,
 and temporal masking, applied on the fly per-sample so the underlying
-dataset/processed/wlasl300 files are never modified.
+feature files are never modified.
 
 Operates directly on the already-padded (batch, time, dim) feature tensors
 MultimodalSignDataset returns, so it composes with the existing
@@ -42,7 +43,7 @@ class SequenceAugmentor:
       in-plane rotation (degrees, std of a zero-mean Gaussian) to the 3D
       points in that slice before the generic jitter/scale/time-mask steps.
     landmark_slice: slice into the feature dim covering a flattened
-      (n_points, 3) landmark block (e.g. config.WLASL300_RAW_FACE_SLICE) -
+      (n_points, 3) landmark block (e.g. config.CUSTOM10_RAW_FACE_SLICE) -
       required for rotation, ignored otherwise.
     num_landmark_points: number of (x, y, z) points in `landmark_slice`.
     """

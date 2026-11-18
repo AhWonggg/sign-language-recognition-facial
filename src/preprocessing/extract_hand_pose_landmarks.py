@@ -49,7 +49,6 @@ from src.hand_pose_features import (
     HandLandmarkerModel,
     PoseLandmarkerModel,
     is_valid_hand,
-    is_valid_pose,
     pose_landmarks_to_array,
     split_hands_by_side,
 )
